@@ -186,15 +186,18 @@ export function enterNode(story: Story, state: GameState, nodeId: string): GameS
 
 /**
  * Eşleşen koşullar "hatırlanacak" bir seçimin flag'ini okuyorsa
- * "Hatırlıyor musun? Gün 4'te: …" bildirimi üretir.
+ * "Hatırlıyor musun? Gün 4'te: …" bildirimi üretir. Seçimin hemen ardından değil,
+ * araya en az bir seçim ya da gün girdikten sonra gösterilir; aynı bildirim tekrarlanmaz.
  */
 function withRecall(state: GameState, conditions: Condition[]): GameState {
   for (const key of collectFlagKeys(conditions)) {
     const memory = state.memories[key];
-    if (memory && evaluate({ type: 'flag', key }, state)) {
-      const text = `Hatırlıyor musun? Gün ${withLocative(memory.day)}: “${memory.text}”`;
-      return { ...state, events: [...state.events, { type: 'recall', text }] };
-    }
+    if (!memory || !evaluate({ type: 'flag', key }, state)) continue;
+    const later = state.choiceLog.length > memory.choicesAt + 1 || state.stats.day > memory.day;
+    if (!later) continue;
+    const text = `Hatırlıyor musun? Gün ${withLocative(memory.day)}: “${memory.text}”`;
+    if (state.events.some((e) => e.type === 'recall' && e.text === text)) continue;
+    return { ...state, events: [...state.events, { type: 'recall', text }] };
   }
   return state;
 }

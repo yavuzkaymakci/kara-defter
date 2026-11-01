@@ -33,7 +33,7 @@ export function applyEffects(effects: Effect[] | undefined, state: GameState, ct
   if (remember) {
     const text = ctx.memoryText ?? remember.text;
     for (const e of effects) {
-      if (e.type === 'flag') s.memories[e.key] = { day: s.stats.day, text };
+      if (e.type === 'flag') s.memories[e.key] = { day: s.stats.day, text, choicesAt: s.choiceLog.length };
     }
   }
   return s;

@@ -167,6 +167,18 @@ describe('validateContent', () => {
     expect(errors.some((e) => e.startsWith('Tanınmayan içerik dosyası'))).toBe(true);
   });
 
+  it('bilinmeyen konuşmacı ve arka planı yakalar', () => {
+    const files = mutate(([c1]) => {
+      c1.nodes.c01_win.speaker = 'hayalet';
+      c1.nodes.c01_win.background = 'mars';
+    });
+    const r = validateContent(files, { backgroundKeys: ['door'] });
+    const errors = r.errors.map((e) => e.message);
+    expect(errors).toContain("Bilinmeyen konuşmacı: hayalet (characters.json'a ekle)");
+    expect(errors).toContain('Bilinmeyen arka plan: mars');
+    expect(validateContent(testFiles(), { backgroundKeys: ['door'] }).errors).toEqual([]);
+  });
+
   it('boş içerikte hata vermez', () => {
     expect(messages([]).errors).toEqual([]);
   });

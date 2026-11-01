@@ -29,6 +29,8 @@ export function testChapters(): Chapter[] {
     {
       id: 'c01_start',
       text: 'Kapı çalıyor.',
+      speaker: 'kenan',
+      background: 'door',
       onEnter: [{ type: 'stat', key: 'heat', add: 5 }],
       timer: { seconds: 8, timeoutChoiceId: 'silent' },
       choices: [
@@ -100,6 +102,7 @@ export function testFiles(chapters: Chapter[] = testChapters()): ContentFile[] {
   return [
     ...chapters.map((c) => ({ path: `content/${c.id}.json`, data: c })),
     { path: 'content/notebook.json', data: { entries: [{ id: 'hasan', title: 'Hasan Usta', text: 'Kayıp.' }] } },
+    { path: 'content/characters.json', data: { characters: [{ id: 'kenan', name: 'Kenan' }] } },
   ];
 }
 

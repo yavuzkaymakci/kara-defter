@@ -1,0 +1,142 @@
+{
+  "id": "s1c00",
+  "title": "Deneme Bölümü",
+  "startDay": 1,
+  "startNode": "d_start",
+  "nodes": {
+    "d_start": {
+      "id": "d_start",
+      "text": "Bu, hikaye ekranını denemek için kısa bir bölüm. Metin harf harf yazılır; dokunursan hemen tamamlanır.",
+      "background": "home_morning",
+      "mood": "calm",
+      "next": "d_door"
+    },
+    "d_door": {
+      "id": "d_door",
+      "text": "Kapı üç kez, sert vuruluyor. Açtığında karşında üç adam var. Ortadaki gülümsüyor ama gözleri gülmüyor.",
+      "background": "doorway",
+      "mood": "tense",
+      "next": "d_kenan"
+    },
+    "d_kenan": {
+      "id": "d_kenan",
+      "speaker": "kenan",
+      "text": "Abin bize yedi yüz elli bin borçlu, evlat. Abin ortada yok. Ama sen buradasın.",
+      "background": "doorway",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "warning" }],
+      "timer": { "seconds": 8, "timeoutChoiceId": "silent" },
+      "choices": [
+        {
+          "id": "beg",
+          "text": "Lütfen... Biraz zaman verin.",
+          "effects": [{ "type": "relation", "key": "kenan_trust", "add": -5 }],
+          "next": "d_after"
+        },
+        {
+          "id": "defy",
+          "text": "Abim borçluysa abimi bulun.",
+          "effects": [
+            { "type": "stat", "key": "rep_street", "add": 5 },
+            { "type": "stat", "key": "heat", "add": 10 },
+            { "type": "relation", "key": "kenan_trust", "add": 5 },
+            { "type": "haptic", "style": "heavy" }
+          ],
+          "next": "d_after"
+        },
+        {
+          "id": "deal",
+          "text": "Faizi dondurun, parayı bulurum.",
+          "effects": [
+            { "type": "relation", "key": "kenan_trust", "add": 10 },
+            { "type": "flag", "key": "deal_with_kenan", "value": true },
+            { "type": "remember", "text": "Kenan bu anlaşmayı unutmayacak." }
+          ],
+          "next": "d_after"
+        },
+        { "id": "silent", "text": "...", "next": "d_after" }
+      ]
+    },
+    "d_after": {
+      "id": "d_after",
+      "text": "Adamlar merdivenlerden iniyor. Ayak sesleri uzun süre kulağında kalıyor.",
+      "background": "doorway",
+      "mood": "tense",
+      "branches": [{ "conditions": [{ "type": "flag", "key": "deal_with_kenan" }], "next": "d_recall" }],
+      "next": "d_test"
+    },
+    "d_recall": {
+      "id": "d_recall",
+      "speaker": "kenan",
+      "text": "Bir şey unuttum.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "deal_with_kenan" }],
+          "text": "Kapıdan dönüp bakıyor: “Faiz yedi gün donuk. Sekizinci gün kapını yine ben çalarım.”"
+        }
+      ],
+      "background": "doorway",
+      "mood": "tense",
+      "next": "d_test"
+    },
+    "d_test": {
+      "id": "d_test",
+      "text": "Deneme: kilitli seçenek, sıradan seçenek ve heat'i 100'e çıkaran seçenek. Sonuncusu baskın sahnesini tetikler.",
+      "background": "street_night",
+      "mood": "calm",
+      "choices": [
+        {
+          "id": "rich",
+          "text": "Borcun bir kısmını hemen öde",
+          "conditions": [{ "type": "stat", "key": "money", "op": ">=", "value": 50000 }],
+          "lockedHint": "50.000 TL gerekiyor",
+          "next": "d_day"
+        },
+        { "id": "walk", "text": "Sokağa çık, kafanı topla", "next": "d_day" },
+        {
+          "id": "provoke",
+          "text": "Mahallede olay çıkar (heat +100)",
+          "effects": [{ "type": "stat", "key": "heat", "add": 100 }],
+          "next": "d_day"
+        }
+      ]
+    },
+    "d_heat_overflow": {
+      "id": "d_heat_overflow",
+      "text": "Gece yarısı kapın kırılıyor. Ev aranıyor, cebindeki para gidiyor. Sabaha kadar bir karakolda bekletiliyorsun.",
+      "background": "blackout",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "set": 40 },
+        { "type": "stat", "key": "money", "add": -500 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "@resume"
+    },
+    "d_day": {
+      "id": "d_day",
+      "text": "Ertesi gün. Kerem'in odasında, yatağın altında deri kaplı bir defter buluyorsun.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "deal_with_kenan" }],
+          "text": "Ertesi gün. Kenan'ın verdiği yedi gün işlemeye başladı. Kerem'in odasında, yatağın altında deri bir defter buluyorsun."
+        }
+      ],
+      "background": "kerem_room",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "advanceDay", "days": 1 },
+        { "type": "notebook", "entryId": "demo_page" }
+      ],
+      "next": "d_end"
+    },
+    "d_end": {
+      "id": "d_end",
+      "text": "Pencerenin karşısındaki çatıda biri duruyor. Sana bakıyor.",
+      "background": "rooftop",
+      "mood": "mystery",
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    }
+  }
+}

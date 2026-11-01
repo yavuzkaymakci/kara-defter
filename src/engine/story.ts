@@ -1,4 +1,4 @@
-import type { Chapter, NotebookEntry, Story, StoryNode } from './types';
+import type { Chapter, Character, NotebookEntry, Story, StoryNode } from './types';
 
 /** İçerik dosyası: yol + ayrıştırılmış JSON. Hem uygulama (Vite glob importu) hem doğrulayıcı (fs) bunu üretir. */
 export interface ContentFile {
@@ -12,23 +12,29 @@ export function isChapterData(data: unknown): data is Chapter {
   return isRecord(data) && typeof data.startNode === 'string' && isRecord(data.nodes);
 }
 
-function isNotebookData(data: unknown): data is { entries: NotebookEntry[] } {
+export function isNotebookData(data: unknown): data is { entries: NotebookEntry[] } {
   return isRecord(data) && Array.isArray(data.entries);
+}
+
+export function isCharactersData(data: unknown): data is { characters: Character[] } {
+  return isRecord(data) && Array.isArray(data.characters);
 }
 
 /**
  * İçerik dosyalarından hikayeyi derler. `nodes` + `startNode` içeren dosyalar bölümdür,
- * `entries` içeren dosyalar defter girişleridir. Bölümler startDay'e, sonra id'ye göre sıralanır.
+ * `entries` içeren dosyalar defter girişleri, `characters` içerenler karakter listesidir. Bölümler startDay'e, sonra id'ye göre sıralanır.
  */
 export function buildStory(files: ContentFile[]): Story {
   const chapters: Chapter[] = [];
   const notebook: NotebookEntry[] = [];
+  const characters: Character[] = [];
   for (const f of files) {
     if (isChapterData(f.data)) chapters.push(f.data);
     else if (isNotebookData(f.data)) notebook.push(...f.data.entries);
+    else if (isCharactersData(f.data)) characters.push(...f.data.characters);
   }
   chapters.sort((a, b) => a.startDay - b.startDay || a.id.localeCompare(b.id));
-  return { chapters, notebook };
+  return { chapters, notebook, characters };
 }
 
 interface StoryIndex {

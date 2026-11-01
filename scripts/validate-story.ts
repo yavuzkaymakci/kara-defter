@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { validateContent, type Issue } from '../src/engine/validator';
 import type { ContentFile } from '../src/engine/story';
+import { BACKGROUND_KEYS } from '../src/theme/backgrounds';
 
 const root = join(import.meta.dirname, '..');
 const contentDir = join(root, 'content');
@@ -25,7 +26,7 @@ for (const p of paths) {
   }
 }
 
-const report = validateContent(files);
+const report = validateContent(files, { backgroundKeys: BACKGROUND_KEYS });
 
 const print = (label: string, list: Issue[]) => {
   for (const i of list) console.log(`${label} ${i.file}${i.where ? ` [${i.where}]` : ''}: ${i.message}`);

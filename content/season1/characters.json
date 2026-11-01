@@ -1,0 +1,14 @@
+{
+  "characters": [
+    { "id": "ege", "name": "Ege" },
+    { "id": "kerem", "name": "Kerem" },
+    { "id": "kenan", "name": "Kenan" },
+    { "id": "leyla", "name": "Leyla Aras" },
+    { "id": "rizza", "name": "Rıza Usta" },
+    { "id": "nil", "name": "Nil" },
+    { "id": "aksoy", "name": "Mehmet Aksoy" },
+    { "id": "stranger", "name": "Yabancı" },
+    { "id": "radio", "name": "Radyodaki Ses" },
+    { "id": "thug", "name": "İri Adam" }
+  ]
+}

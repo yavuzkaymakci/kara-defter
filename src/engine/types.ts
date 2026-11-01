@@ -81,6 +81,11 @@ export type HapticStyle = 'light' | 'heavy' | 'warning';
 export type Stats = Record<StatKey, number>;
 export type Relations = Record<RelationKey, number>;
 
+export interface Character {
+  id: string;
+  name: string;
+}
+
 export interface NotebookEntry {
   id: string;
   title: string;
@@ -93,6 +98,7 @@ export interface Story {
   /** startDay'e göre sıralı. */
   chapters: Chapter[];
   notebook: NotebookEntry[];
+  characters: Character[];
 }
 
 /** `next` alanında kullanılabilen özel hedef: heat_overflow sahnesinden kesilen yere dönüş. */
@@ -108,6 +114,8 @@ export type Location =
 export interface Memory {
   day: number;
   text: string;
+  /** Kaydedildiği andaki seçim sayısı; hatırlatma ancak sonraki bir seçimden sonra gösterilir. */
+  choicesAt: number;
 }
 
 export interface ChoiceRecord {

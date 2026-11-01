@@ -1,0 +1,30 @@
+.timerbar {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(138, 147, 166, 0.2);
+  overflow: hidden;
+}
+
+.timerbar__fill {
+  height: 100%;
+  transform-origin: left;
+  background: var(--c-accent);
+  animation-name: timer-drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes timer-drain {
+  0% {
+    transform: scaleX(1);
+    background: var(--c-accent);
+  }
+  65% {
+    background: var(--c-accent);
+  }
+  100% {
+    transform: scaleX(0);
+    background: var(--c-danger);
+  }
+}
+

@@ -95,10 +95,10 @@ describe('applyEffects', () => {
       start,
       { memoryText: 'Kabul et' },
     );
-    expect(s.memories).toEqual({ night_shift: { day: 4, text: 'Kabul et' } });
+    expect(s.memories).toEqual({ night_shift: { day: 4, text: 'Kabul et', choicesAt: 0 } });
 
     const noCtx = applyEffects([{ type: 'flag', key: 'x', value: 1 }, { type: 'remember', text: 'Not' }], start);
-    expect(noCtx.memories.x).toEqual({ day: 4, text: 'Not' });
+    expect(noCtx.memories.x).toEqual({ day: 4, text: 'Not', choicesAt: 0 });
 
     const noRemember = applyEffects([{ type: 'flag', key: 'y', value: 1 }], start);
     expect(noRemember.memories).toEqual({});

@@ -1,0 +1,97 @@
+.story-bg {
+  position: absolute;
+  inset: -12px; /* titreme sırasında kenar görünmesin */
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.story-bg > * {
+  position: absolute;
+  inset: 0;
+}
+
+.story-bg__base,
+.story-bg__glow {
+  transition: background 0.8s ease;
+}
+
+.story-bg__prop {
+  top: calc(var(--safe-top) + 64px);
+  left: 0;
+  width: 100%;
+  height: 62%;
+  opacity: 0.95;
+}
+
+.story-bg__rain {
+  left: -20%;
+  top: -100%;
+  width: 140%;
+  height: 200%;
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0px,
+    transparent 9px,
+    rgba(180, 196, 230, 0.1) 9px,
+    rgba(180, 196, 230, 0.1) 10px,
+    transparent 10px,
+    transparent 26px
+  );
+  background-size: 100% 90px;
+  animation: story-rain 1s linear infinite;
+  will-change: transform;
+}
+
+@keyframes story-rain {
+  to {
+    transform: translate3d(-4%, 50%, 0);
+  }
+}
+
+.story-bg__mood {
+  transition: background 0.6s ease;
+}
+
+.mood-tense .story-bg__mood {
+  background: radial-gradient(ellipse at 50% 120%, rgba(242, 153, 74, 0.12), transparent 60%);
+}
+
+.mood-danger .story-bg__mood {
+  background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(229, 72, 77, 0.28) 100%);
+  animation: danger-pulse 1.6s ease-in-out infinite;
+}
+
+.mood-mystery .story-bg__mood {
+  background: radial-gradient(ellipse at 50% 30%, rgba(90, 110, 200, 0.18), transparent 65%);
+}
+
+@keyframes danger-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.story-bg__vignette {
+  background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+.story-bg.is-shaking {
+  animation: shake 0.35s linear infinite;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3px, 1px);
+  }
+  50% {
+    transform: translate(2px, -2px);
+  }
+  75% {
+    transform: translate(-1px, 2px);
+  }
+}

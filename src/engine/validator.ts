@@ -2,7 +2,7 @@
 // JSON şemaya güvenmez; her alanı tek tek denetler ki bozuk içerik çalışma zamanına ulaşmasın.
 
 import { collectFlagKeys } from './conditions';
-import { HEAT_OVERFLOW_SUFFIX, isChapterData, type ContentFile } from './story';
+import { HEAT_OVERFLOW_SUFFIX, isChapterData, isCharactersData, isNotebookData, type ContentFile } from './story';
 import {
   COMPARE_OPS,
   MINIGAME_TYPES,
@@ -36,6 +36,8 @@ export interface ValidatorOptions {
   codeWrittenFlags?: string[];
   /** Kodun okuduğu flag'ler: "yazılan ama okunmayan" uyarısından muaf. */
   codeReadFlags?: string[];
+  /** UI'nın çizebildiği arka plan anahtarları; verilirse bilinmeyen anahtar hata olur. */
+  backgroundKeys?: readonly string[];
 }
 
 /** Yazım Rehberi (11): seçenek ~50 karakter, ekranda en fazla 3–4 satır. */
@@ -57,11 +59,18 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   // --- Dosyaları ayır -------------------------------------------------------
   const chapters: { file: string; ch: Chapter }[] = [];
   const notebookIds = new Set<string>();
+  const characterIds = new Set<string>();
   for (const f of files) {
     if (isChapterData(f.data)) {
       chapters.push({ file: f.path, ch: f.data });
-    } else if (isObj(f.data) && Array.isArray(f.data.entries)) {
-      f.data.entries.forEach((e, i) => {
+    } else if (isCharactersData(f.data)) {
+      f.data.characters.forEach((c: unknown, i) => {
+        if (!isObj(c) || !isStr(c.id) || !isStr(c.name)) add('error', f.path, `characters[${i}]`, 'Karakter id ve name içermeli.');
+        else if (characterIds.has(c.id)) add('error', f.path, `characters[${i}]`, `Yinelenen karakter id'si: ${c.id}`);
+        else characterIds.add(c.id);
+      });
+    } else if (isNotebookData(f.data)) {
+      f.data.entries.forEach((e: unknown, i) => {
         if (!isObj(e) || !isStr(e.id) || !isStr(e.title) || typeof e.text !== 'string') {
           add('error', f.path, `entries[${i}]`, 'Defter girişi id, title ve text içermeli.');
         } else if (notebookIds.has(e.id)) {
@@ -211,6 +220,12 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
       if (typeof node.text !== 'string' || node.text.trim() === '') add('error', file, where, 'Düğüm metni boş.');
       else if (node.text.length > MAX_NODE_TEXT) add('warning', file, where, `Metin uzun (${node.text.length} > ${MAX_NODE_TEXT} karakter); düğümü böl.`);
       if (node.mood !== undefined && !MOODS.includes(node.mood)) add('error', file, where, `Geçersiz mood: ${node.mood}`);
+      if (node.speaker !== undefined && node.speaker !== null && !characterIds.has(node.speaker)) {
+        add('error', file, where, `Bilinmeyen konuşmacı: ${node.speaker} (characters.json'a ekle)`);
+      }
+      if (node.background !== undefined && options.backgroundKeys && !options.backgroundKeys.includes(node.background)) {
+        add('error', file, where, `Bilinmeyen arka plan: ${node.background}`);
+      }
       if (node.cliffhanger) hasCliffhanger = true;
 
       checkEffects(node.onEnter, file, `${where} › onEnter`);

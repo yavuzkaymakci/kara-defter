@@ -1,0 +1,144 @@
+.story {
+  overflow: hidden;
+}
+
+.story > .statbar,
+.story__bottom,
+.story__end {
+  position: relative;
+  z-index: 2;
+}
+
+.story__plain-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #05070d 0%, #0b0f1a 60%, #151b2b 100%);
+}
+
+/* Ekranın boş kısmına dokunmak metni tamamlar / ilerletir. */
+.story__tap {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.story__bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  pointer-events: none;
+}
+
+.story__bottom > * {
+  pointer-events: auto;
+}
+
+/* Metin kutusu dokunuşu alttaki dokunma katmanına geçsin. */
+.story__bottom > .textbox {
+  pointer-events: none;
+}
+
+.story__choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.story__continue {
+  align-self: flex-end;
+  min-height: var(--touch-min);
+  min-width: 140px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-accent);
+  font-family: var(--font-title);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: right;
+  cursor: pointer;
+  /* Metin bitene kadar yer tutar ama görünmez; böylece kutu zıplamaz. */
+  visibility: hidden;
+}
+
+.story__continue.is-ready {
+  visibility: visible;
+}
+
+.story__continue.is-ready span {
+  animation: continue-blink 1.8s ease-in-out infinite;
+}
+
+@keyframes continue-blink {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.story__minigame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  border: 1px dashed rgba(242, 153, 74, 0.5);
+  background: rgba(11, 15, 26, 0.9);
+}
+
+.story__minigame p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--c-text-dim);
+}
+
+.story__minigame strong {
+  color: var(--c-text);
+}
+
+.story__minigame-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.story__minigame-row .menu-btn {
+  font-size: 0.85rem;
+  padding: 0 var(--space-1);
+}
+
+.story__end {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.story__end-label {
+  font-family: var(--font-title);
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.story__end h2 {
+  font-size: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.story__end p {
+  margin: 0;
+  color: var(--c-text-dim);
+}
+
+.story-empty {
+  justify-content: center;
+  gap: var(--space-4);
+  text-align: center;
+}

@@ -1,5 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import type { ComponentType } from 'react';
+import { useEffect, type ComponentType } from 'react';
+import { debugEnabled } from './platform/debug';
+import { setHapticsEnabled } from './platform/haptics';
+import { DebugPanel } from './screens/DebugPanel';
 import { ChaptersScreen } from './screens/ChaptersScreen';
 import { HubScreen } from './screens/HubScreen';
 import { MainMenu } from './screens/MainMenu';
@@ -23,7 +26,10 @@ const screens: Record<ScreenId, ComponentType> = {
 
 export function App() {
   const screen = useGameStore((s) => s.screen);
+  const haptics = useGameStore((s) => s.settings.haptics);
   const Screen = screens[screen];
+
+  useEffect(() => setHapticsEnabled(haptics), [haptics]);
 
   return (
     <div className="app-frame">
@@ -39,6 +45,7 @@ export function App() {
           <Screen />
         </motion.div>
       </AnimatePresence>
+      {debugEnabled && <DebugPanel />}
     </div>
   );
 }

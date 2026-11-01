@@ -575,3 +575,14 @@ Her aşama sonunda: `npm run validate`, `npm test`, `npm run build`, GitHub'a pu
 - 8.5'teki kontrollere ek olarak şunları da denetler: yinelenen bölüm, düğüm ve seçenek id'leri; düğüm anahtarı ile id uyuşmazlığı; mini oyun tipi, zorluk değeri ve `skipIf`/`skipTo` tutarlılığı; defterde olmayan `notebook` girişleri; heat_overflow kuralları; `@resume`'un yalnızca heat_overflow zincirinde kullanılması.
 - Yetim düğümler hata sayılır. Flag tutarsızlıkları, eksik cliffhanger ve Yazım Rehberi uzunlukları (seçenek 50, düğüm metni 240 karakteri geçerse) yalnızca uyarı verir.
 - Hub gibi kodun kendisinin okuduğu/yazdığı flag'ler, doğrulayıcının `codeReadFlags`/`codeWrittenFlags` seçenekleriyle uyarıdan muaf tutulur.
+
+**Hikaye ekranı ve geliştirici menüsü (3. aşama)**
+- Konuşmacı adları `content/season1/characters.json` dosyasından gelir (`{ "characters": [{ "id", "name" }] }`). Düğümdeki `speaker` bu listede olmalıdır; doğrulayıcı bilinmeyen konuşmacıyı hata sayar.
+- Arka plan anahtarları `src/theme/backgrounds.ts` dosyasında tanımlıdır (gradyan, ışık, silüet, yağmur). Doğrulayıcı bilinmeyen anahtarı hata sayar. Yeni bir mekân için önce oraya anahtar eklenir.
+- `mood` görsel tonu belirler: `tense` turuncu alt ışık, `danger` kırmızı nabız gibi atan kenar, `mystery` mavi sis.
+- Ekrana dokunmak önce yazılmakta olan metni tamamlar, sonra seçimsiz düğümlerde hikayeyi ilerletir. Seçenekler belirdikten sonraki ilk 350 ms dokunmalar yok sayılır; böylece metni geçmek için yapılan hızlı ikinci dokunuş yanlışlıkla bir seçim yapmaz.
+- Zamanlı seçimde geri sayım metin bittikten sonra başlar. Geri sayım boyunca ekran hafifçe titrer ve saniyede bir kalp atışı titreşimi olur (yalnızca Android).
+- "Hatırlıyor musun?" bildirimi, ilgili seçimden sonra en az bir seçim daha yapılınca ya da gün değişince gösterilir; seçimin hemen ardından gösterilmez. Aynı geçişte tekrarlanmaz.
+- Otomatik kayıt her motor adımında yapılır. Ana menüde "Devam Et" butonu kayıt etiketini gösterir ("Gün 4 · Liman"). Kayıt varken "Yeni Oyun" önce onay ister.
+- Geliştirici menüsü: DEV butonu üst çubuğun ortasındadır. Sekmeler: Düğüm (arama, düğüme ya da bölüm başına atlama), Durum (stat, ilişki, gün), Flag (ekle, düzenle, sil), Kayıt (sıfırla, durumu JSON olarak gör). `?debug=0` menüyü kapatır.
+- `__tests__/content.test.ts`, gerçek içeriği her testte rastgele kararlarla 150 kez baştan sona oynar ve hiçbir yolun motoru çökertmediğini denetler.

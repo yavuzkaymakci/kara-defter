@@ -1,0 +1,36 @@
+.textbox {
+  position: relative;
+  padding: var(--space-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: rgba(11, 15, 26, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.textbox__speaker {
+  position: absolute;
+  top: 0;
+  left: var(--space-4);
+  transform: translateY(-55%);
+  padding: 2px var(--space-3);
+  border-radius: 6px;
+  background: var(--c-accent);
+  color: var(--c-bg);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.textbox__text {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  min-height: calc(1.6em * 3);
+}
+
+.textbox__ghost {
+  visibility: hidden;
+}

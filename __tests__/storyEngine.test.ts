@@ -27,6 +27,7 @@ describe('buildStory', () => {
     const s = buildStory(files);
     expect(s.chapters.map((c) => c.id)).toEqual(['s1c01', 's1c02']);
     expect(s.notebook.map((e) => e.id)).toEqual(['hasan']);
+    expect(s.characters.map((c) => c.id)).toEqual(['kenan']);
     expect(nextChapterId(s, 's1c01')).toBe('s1c02');
     expect(nextChapterId(s, 's1c02')).toBeUndefined();
   });
@@ -102,10 +103,19 @@ describe('textVariants ve "Hatırlıyor musun?"', () => {
     expect(getNodeText(getCurrentNode(story, plain)!, plain)).toBe('Anlaşma.');
   });
 
-  it('hatırlanan bir flag dallanmayı belirleyince recall olayı üretir', () => {
+  it('seçimin hemen ardından hatırlatmaz; sonraki seçimden ya da günden sonra bir kez hatırlatır', () => {
+    const recalls = (st: GameState) => st.events.filter((e) => e.type === 'recall');
     const s = choose(story, createInitialState(story), 'deal');
-    expect(s.memories.deal_with_kenan).toEqual({ day: 1, text: 'Faizi dondurun.' });
-    expect(s.events).toContainEqual({ type: 'recall', text: 'Hatırlıyor musun? Gün 1\'de: “Faizi dondurun.”' });
+    expect(s.memories.deal_with_kenan).toEqual({ day: 1, text: 'Faizi dondurun.', choicesAt: 0 });
+    expect(recalls(s)).toEqual([]);
+
+    // Bir seçim daha yapılmış gibi: dal + metin varyantı aynı flag'i okur, bildirim tek kez çıkar.
+    const later = { ...s, events: [], choiceLog: [...s.choiceLog, { ...s.choiceLog[0], choiceId: 'x' }] };
+    const again = enterNode(story, later, 'c01_after');
+    expect(recalls(again)).toEqual([{ type: 'recall', text: 'Hatırlıyor musun? Gün 1\'de: “Faizi dondurun.”' }]);
+
+    const nextDay = enterNode(story, { ...s, events: [], stats: { ...s.stats, day: 2 } }, 'c01_after');
+    expect(recalls(nextDay)).toHaveLength(1);
   });
 
   it('withLocative Türkçe bulunma ekini doğru seçer', () => {

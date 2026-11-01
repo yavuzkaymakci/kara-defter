@@ -1,0 +1,75 @@
+.toasts {
+  position: absolute;
+  top: calc(var(--safe-top) + 96px);
+  left: var(--space-4);
+  right: var(--space-4);
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 10px;
+  border: 1px solid var(--c-line);
+  background: rgba(11, 15, 26, 0.92);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  font-size: 0.85rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.toast strong {
+  font-family: var(--font-title);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-size: 0.95rem;
+}
+
+.toast span {
+  color: var(--c-text-dim);
+}
+
+.toast--remember {
+  border-color: rgba(242, 153, 74, 0.6);
+}
+.toast--remember strong {
+  color: var(--c-accent);
+}
+
+.toast--recall {
+  border-color: rgba(138, 147, 166, 0.5);
+}
+.toast--recall strong {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.toast--notebook strong {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  letter-spacing: 0;
+}
+
+.toast--day strong {
+  font-size: 1.2rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.toast--danger {
+  border-color: rgba(229, 72, 77, 0.7);
+}
+.toast--danger strong {
+  color: var(--c-danger);
+}

@@ -105,8 +105,9 @@ h3 {
   margin: 0;
 }
 
+/* Geri sayım çubuğu bilgi taşır (kalan süre); hareket azaltılsa da çalışmalı. */
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.timerbar__fill),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
