@@ -91,6 +91,25 @@ export interface NotebookEntry {
   title: string;
   date?: string;
   text: string;
+  /** Verilirse Hub'daki "Defteri incele" aksiyonu, koşullar sağlandığında bu girişi açabilir. */
+  hubUnlock?: { conditions?: Condition[] };
+}
+
+export type HubEventAction = 'info' | 'radio';
+
+/** Hub'da "Bilgi topla" ya da "Radyoyu dinle" ile tetiklenen kısa olay (hub_events.json). */
+export interface HubEvent {
+  id: string;
+  action: HubEventAction;
+  title: string;
+  text: string;
+  speaker?: string;
+  conditions?: Condition[];
+  effects?: Effect[];
+  /** true ise oyun boyunca bir kez görülür. */
+  once?: boolean;
+  /** Rastgele seçimde ağırlık (varsayılan 1). */
+  weight?: number;
 }
 
 /** Tüm içerik dosyalarından derlenmiş hikaye. */
@@ -99,6 +118,7 @@ export interface Story {
   chapters: Chapter[];
   notebook: NotebookEntry[];
   characters: Character[];
+  hubEvents: HubEvent[];
 }
 
 /** `next` alanında kullanılabilen özel hedef: heat_overflow sahnesinden kesilen yere dönüş. */
@@ -133,7 +153,19 @@ export type EngineEvent =
   | { type: 'haptic'; style: HapticStyle }
   | { type: 'notebook'; entryId: string }
   | { type: 'dayAdvanced'; day: number }
-  | { type: 'heatOverflow' };
+  | { type: 'heatOverflow' }
+  /** Hub'da gösterilecek kısa sahne kartı (bilgi, radyo, defter, baskın, maaş). */
+  | { type: 'message'; title: string; text: string; speaker?: string };
+
+/** Hub'ın kendi takip ettiği, içerikten bağımsız durum. */
+export interface HubState {
+  /** Bir kez görülen Hub olaylarının id'leri. */
+  seen: string[];
+  /** Radyonun en son dinlendiği gün. */
+  radioDay: number;
+  /** Gece vardiyasının en son yapıldığı gün. */
+  nightShiftDay: number;
+}
 
 export interface GameState {
   stats: Stats;
@@ -150,6 +182,7 @@ export interface GameState {
   completedChapters: string[];
   choiceLog: ChoiceRecord[];
   lastMiniGame: { type: MiniGameType; result: MiniGameResult; score: number } | null;
+  hub: HubState;
   events: EngineEvent[];
 }
 

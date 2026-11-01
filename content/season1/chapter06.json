@@ -1,0 +1,138 @@
+{
+  "id": "s1c06",
+  "title": "Karanlık Gece",
+  "startDay": 18,
+  "startNode": "c06_evening",
+  "nodes": {
+    "c06_evening": {
+      "id": "c06_evening",
+      "text": "Akşam. Hasan'ın evi limanın üst tarafında, terk edilmiş bir sokakta. Saat 23.30. Radyonun dediği saate on dakika var.",
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c06_door"
+    },
+    "c06_door": {
+      "id": "c06_door",
+      "text": "Kapının önündesin. 23.39. Sokak lambası titriyor. 23.40'ta bütün şehir kararıyor.",
+      "background": "street_night",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "next": "c06_blackout"
+    },
+    "c06_blackout": {
+      "id": "c06_blackout",
+      "text": "Zifiri karanlık. Telefonunun feneri bir kibrit kadar. Yedi dakikan var. Kapı kilitli.",
+      "background": "blackout",
+      "mood": "danger",
+      "minigame": {
+        "type": "lockpick",
+        "difficulty": 3,
+        "params": { "dark": true },
+        "outcomes": { "success": "c06_in_success", "partial": "c06_in_partial", "fail": "c06_in_fail" }
+      }
+    },
+    "c06_in_success": {
+      "id": "c06_in_success",
+      "text": "Kilit açılıyor. Hasan'ın masasında, bir çerçevenin arkasında katlanmış bir kâğıt: konteyner numarasının devamı. Elektrik gelmeden çıkıyorsun.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "not", "condition": { "type": "flag", "key": "clue_container_a" } }],
+          "text": "Kilit açılıyor. Çerçevenin arkasında Hasan'ın el yazısı: önce \"47\", sonra numaranın devamı. Dükkânda bulamadığın şey buradaymış."
+        }
+      ],
+      "background": "blackout",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "flag", "key": "clue_container_a", "value": true },
+        { "type": "flag", "key": "clue_container_b", "value": true },
+        { "type": "notebook", "entryId": "nb_container_b" },
+        { "type": "haptic", "style": "light" }
+      ],
+      "next": "c06_check"
+    },
+    "c06_in_partial": {
+      "id": "c06_in_partial",
+      "text": "Kilit gürültüyle açılıyor; karanlıkta bir köpek havlamaya başlıyor. Kâğıdı buluyorsun, numaranın devamı. Ama birileri sesi duydu.",
+      "background": "blackout",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "flag", "key": "clue_container_a", "value": true },
+        { "type": "flag", "key": "clue_container_b", "value": true },
+        { "type": "notebook", "entryId": "nb_container_b" },
+        { "type": "stat", "key": "heat", "add": 10 }
+      ],
+      "next": "c06_check"
+    },
+    "c06_in_fail": {
+      "id": "c06_in_fail",
+      "text": "Kilit direniyor. Son dakikada pencereden giriyorsun ama vakit yok. Masadan yırtık bir kâğıt kapıyorsun: numaranın sadece ilk yarısı.",
+      "background": "blackout",
+      "mood": "danger",
+      "onEnter": [{ "type": "flag", "key": "clue_container_a", "value": true }],
+      "next": "c06_check"
+    },
+    "c06_check": {
+      "id": "c06_check",
+      "text": "Elektrik geliyor. Şehir bir anda yeniden yanıyor.",
+      "background": "street_night",
+      "mood": "tense",
+      "branches": [
+        { "conditions": [{ "type": "flag", "key": "notebook_home" }], "next": "c06_home_raid" },
+        { "conditions": [{ "type": "flag", "key": "notebook_nil" }], "next": "c06_nil_call" },
+        { "conditions": [], "next": "c06_split_ok" }
+      ]
+    },
+    "c06_home_raid": {
+      "id": "c06_home_raid",
+      "text": "Telefon çalıyor. Komşun: \"Evine girdiler!\" Koşuyorsun. Döşeme sökülmüş. Defter orada ama birkaç sayfası yok.",
+      "background": "home_night",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "flag", "key": "pages_stolen", "value": true },
+        { "type": "remember", "text": "Defterden sayfalar çalındı." },
+        { "type": "haptic", "style": "warning" }
+      ],
+      "next": "c06_news"
+    },
+    "c06_nil_call": {
+      "id": "c06_nil_call",
+      "speaker": "nil",
+      "text": "Ege? İyiyim. İyiyim... Eczanenin kepengini zorladılar ama giremediler. Defter yerinde. Ama çok korktum, Ege.",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [{ "type": "relation", "key": "nil_trust", "add": 5 }],
+      "next": "c06_news"
+    },
+    "c06_split_ok": {
+      "id": "c06_split_ok",
+      "text": "İlk iş evine koşuyorsun. Tavan arası, ayakkabı kutusu. İkisi de yerinde. Bölmek işe yaradı. Ya da bu gece kimse gelmedi.",
+      "background": "home_night",
+      "mood": "tense",
+      "next": "c06_news"
+    },
+    "c06_news": {
+      "id": "c06_news",
+      "text": "Haberler: \"Yedi dakikalık kesintide üç kişiden haber alınamıyor.\" Üç isim okunuyor. Defteri açıyorsun. Üçü de orada. Bugünün tarihiyle.",
+      "background": "home_night",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "notebook", "entryId": "nb_three_names" },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    },
+    "c06_heat_overflow": {
+      "id": "c06_heat_overflow",
+      "text": "Karanlıkta bir devriye feneri yüzünü buluyor: \"Kesintide burada ne arıyordun?\" Sabaha kadar karakoldasın. Cebin boşaltılıyor.",
+      "background": "blackout",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "set": 50 },
+        { "type": "stat", "key": "money", "add": -6000 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "@resume"
+    }
+  }
+}

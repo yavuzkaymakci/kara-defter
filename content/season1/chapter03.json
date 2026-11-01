@@ -1,0 +1,236 @@
+{
+  "id": "s1c03",
+  "title": "Liman",
+  "startDay": 4,
+  "startNode": "c03_morning",
+  "nodes": {
+    "c03_morning": {
+      "id": "c03_morning",
+      "text": "Cüzdanında iki bin lira bile yok. Borç saymakla bitmez ama karnın da doymak zorunda. İş bulmalısın.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "deal_with_kenan" }],
+          "text": "Kenan'ın verdiği faizsiz yedi günün üçü bitti. Cüzdanında iki bin lira bile yok. İş bulmalısın."
+        }
+      ],
+      "background": "home_morning",
+      "mood": "calm",
+      "next": "c03_port"
+    },
+    "c03_port": {
+      "id": "c03_port",
+      "text": "Liman. Vinçlerin gölgesi asfaltı çiziyor. Gündelikçilerin kulübesinin önünde kalın bıyıklı, yaşlı bir adam kimseye bakmadan çay içiyor.",
+      "background": "port_day",
+      "mood": "calm",
+      "next": "c03_rizza"
+    },
+    "c03_rizza": {
+      "id": "c03_rizza",
+      "speaker": "rizza",
+      "text": "Kerem'in kardeşisin. Aynı yürüyüş. Ne istiyorsun?",
+      "background": "port_day",
+      "mood": "calm",
+      "choices": [
+        {
+          "id": "work",
+          "text": "İş arıyorum. Ne iş olsa yaparım.",
+          "effects": [{ "type": "relation", "key": "rizza_trust", "add": 5 }],
+          "next": "c03_rizza_ok"
+        },
+        { "id": "kerem", "text": "Abimi arıyorum. Onu tanıyor musun?", "next": "c03_rizza_kerem" }
+      ]
+    },
+    "c03_rizza_kerem": {
+      "id": "c03_rizza_kerem",
+      "speaker": "rizza",
+      "text": "Burada herkes birini arıyor, evlat. Çalışırsan belki bir gün aradığını da sırtında taşırsın.",
+      "background": "port_day",
+      "mood": "calm",
+      "next": "c03_rizza_ok"
+    },
+    "c03_rizza_ok": {
+      "id": "c03_rizza_ok",
+      "speaker": "rizza",
+      "text": "Gemi sabah kalkıyor, ambar yarı boş. Doldur, paranı al. Dolduramazsan yarın gelme.",
+      "background": "port_day",
+      "mood": "calm",
+      "next": "c03_cargo"
+    },
+    "c03_cargo": {
+      "id": "c03_cargo",
+      "text": "Konteynerler vinçten iniyor. Ambarın her köşesi para demek.",
+      "background": "port_day",
+      "mood": "tense",
+      "minigame": {
+        "type": "cargo",
+        "difficulty": 1,
+        "outcomes": { "success": "c03_cargo_success", "partial": "c03_cargo_partial", "fail": "c03_cargo_fail" }
+      }
+    },
+    "c03_cargo_success": {
+      "id": "c03_cargo_success",
+      "speaker": "rizza",
+      "text": "Fena değil. Abin de böyle hızlıydı. Bir de dilini tutmayı bilseydi.",
+      "background": "port_day",
+      "mood": "calm",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": 9000 },
+        { "type": "relation", "key": "rizza_trust", "add": 5 }
+      ],
+      "next": "c03_offer"
+    },
+    "c03_cargo_partial": {
+      "id": "c03_cargo_partial",
+      "speaker": "rizza",
+      "text": "Yarım iş, yarım para. Yarın daha hızlı ol.",
+      "background": "port_day",
+      "mood": "calm",
+      "onEnter": [{ "type": "stat", "key": "money", "add": 5000 }],
+      "next": "c03_offer"
+    },
+    "c03_cargo_fail": {
+      "id": "c03_cargo_fail",
+      "speaker": "rizza",
+      "text": "Bu kadar mı? Ekmek parası bu. Yarın erken gel.",
+      "background": "port_day",
+      "mood": "calm",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": 1500 },
+        { "type": "relation", "key": "rizza_trust", "add": -3 }
+      ],
+      "next": "c03_offer"
+    },
+    "c03_offer": {
+      "id": "c03_offer",
+      "text": "Akşam. Herkes gitmiş. Rıza Usta seni kulübeye çağırıyor, kapıyı arkandan kapatıyor.",
+      "background": "port_night",
+      "mood": "tense",
+      "next": "c03_offer2"
+    },
+    "c03_offer2": {
+      "id": "c03_offer2",
+      "speaker": "rizza",
+      "text": "Bu gece bir vardiya var. Kayıtsız. Üç kat para. Soru sormak yok, bakmak yok. Açık bir konteyner kapısı görürsen, kapalı gördün.",
+      "background": "port_night",
+      "mood": "tense",
+      "choices": [
+        {
+          "id": "accept",
+          "text": "Kabul ediyorum.",
+          "effects": [
+            { "type": "stat", "key": "money", "add": 27000 },
+            { "type": "stat", "key": "heat", "add": 5 },
+            { "type": "flag", "key": "night_shift", "value": true },
+            { "type": "remember", "text": "Gece vardiyası artık senin." }
+          ],
+          "next": "c03_accept"
+        },
+        {
+          "id": "refuse",
+          "text": "Hayır. Gündüz çalışırım.",
+          "effects": [{ "type": "relation", "key": "rizza_trust", "add": 5 }],
+          "next": "c03_refuse"
+        },
+        { "id": "sneak", "text": "Kabul et, ama gizlice konteynerlere bak", "next": "c03_sneak" }
+      ]
+    },
+    "c03_accept": {
+      "id": "c03_accept",
+      "text": "Gece boyunca hiç konuşmadan sandık taşıyorsun. Kimse etiket okumuyor. Sabaha karşı Rıza kalın bir zarf uzatıyor.",
+      "background": "port_night",
+      "mood": "tense",
+      "next": "c03_photo"
+    },
+    "c03_refuse": {
+      "id": "c03_refuse",
+      "speaker": "rizza",
+      "text": "Hm. Abin kabul etmişti. Belki de bu yüzden ortada yok. Git, evlat. Gündüz gel.",
+      "background": "port_night",
+      "mood": "calm",
+      "next": "c03_photo"
+    },
+    "c03_sneak": {
+      "id": "c03_sneak",
+      "text": "Vardiya başlıyor. Rıza vinç kulesinde. Bekçiler iskele boyunca dolaşıyor. Mavi konteynerlerin sırası karanlıkta bekliyor.",
+      "background": "containers",
+      "mood": "tense",
+      "minigame": {
+        "type": "stealth",
+        "difficulty": 2,
+        "outcomes": { "success": "c03_sneak_success", "partial": "c03_sneak_partial", "fail": "c03_sneak_fail" }
+      }
+    },
+    "c03_sneak_success": {
+      "id": "c03_sneak_success",
+      "text": "Aralık bir konteyner. İçeride battaniyeler, boş şişeler ve bir askıda... Kerem'in ceketi. Cebinde limana ait bir giriş kartı.",
+      "background": "containers",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "flag", "key": "found_jacket", "value": true },
+        { "type": "remember", "text": "Kerem'in ceketi artık sende." },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "c03_sneak_back"
+    },
+    "c03_sneak_back": {
+      "id": "c03_sneak_back",
+      "text": "Ceketi çantana tıkıp vardiyaya dönüyorsun. Rıza bir şey fark etmiyor. Sabah zarfı uzatırken sadece \"Yorgun görünüyorsun\" diyor.",
+      "background": "port_night",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": 27000 },
+        { "type": "stat", "key": "heat", "add": 5 },
+        { "type": "flag", "key": "night_shift", "value": true }
+      ],
+      "next": "c03_photo"
+    },
+    "c03_sneak_partial": {
+      "id": "c03_sneak_partial",
+      "text": "Bir fener yüzünü yalayıp geçiyor. Konteynerin arkasına atılıyorsun. Kimse gelmiyor ama hiçbir şey bulamadan vardiyaya dönüyorsun.",
+      "background": "containers",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": 27000 },
+        { "type": "stat", "key": "heat", "add": 10 },
+        { "type": "flag", "key": "night_shift", "value": true }
+      ],
+      "next": "c03_photo"
+    },
+    "c03_sneak_fail": {
+      "id": "c03_sneak_fail",
+      "speaker": "rizza",
+      "text": "Sana bakma demiştim. Bu gece paran yok. Yarın gündüz gel. Gece bir daha görmeyeyim seni burada.",
+      "background": "containers",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "relation", "key": "rizza_trust", "add": -15 },
+        { "type": "stat", "key": "heat", "add": 10 },
+        { "type": "flag", "key": "rizza_suspicious", "value": true },
+        { "type": "remember", "text": "Rıza seni konteynerlerin arasında gördü." },
+        { "type": "haptic", "style": "warning" }
+      ],
+      "next": "c03_photo"
+    },
+    "c03_photo": {
+      "id": "c03_photo",
+      "text": "Eve dönerken telefonun titriyor. Bilinmeyen numara. Tek bir fotoğraf: sen, bu gece, limanda. Arkandan, çok yakından çekilmiş.",
+      "background": "street_night",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "warning" }],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    },
+    "c03_heat_overflow": {
+      "id": "c03_heat_overflow",
+      "text": "Liman polisi seni kulübenin önünde durduruyor. Üstün aranıyor, ifade veriyorsun. Sabaha kadar sürüyor. Cebindekinin bir kısmı da kayboluyor.",
+      "background": "port_night",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "set": 50 },
+        { "type": "stat", "key": "money", "add": -5000 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "@resume"
+    }
+  }
+}

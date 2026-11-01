@@ -14,6 +14,7 @@ export function baseState(overrides: Partial<GameState> = {}): GameState {
     completedChapters: [],
     choiceLog: [],
     lastMiniGame: null,
+    hub: { seen: [], radioDay: 0, nightShiftDay: 0 },
     events: [],
     ...overrides,
   };

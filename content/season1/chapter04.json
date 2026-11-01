@@ -1,0 +1,244 @@
+{
+  "id": "s1c04",
+  "title": "Gölge",
+  "startDay": 9,
+  "startNode": "c04_street",
+  "nodes": {
+    "c04_street": {
+      "id": "c04_street",
+      "text": "Üç gündür aynı şey: arkanı döndüğünde biri hızla bir vitrine yöneliyor. Gri mont, siyah bere. Bugün yine orada.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "found_jacket" }],
+          "text": "Kerem'in ceketini bulduğun geceden beri biri peşinde. Gri mont, siyah bere. Bugün yine orada, yirmi metre arkanda."
+        }
+      ],
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c04_choice"
+    },
+    "c04_choice": {
+      "id": "c04_choice",
+      "text": "Köşeye geliyorsun. Takipçi adımlarını seninkilere uydurmuş. Karar ver.",
+      "background": "street_night",
+      "mood": "tense",
+      "choices": [
+        { "id": "run", "text": "Kaç", "next": "c04_run" },
+        { "id": "catch", "text": "Takipçiyi yakala", "next": "c04_catch" },
+        { "id": "tail", "text": "Ters takip et", "next": "c04_tail" }
+      ]
+    },
+    "c04_run": {
+      "id": "c04_run",
+      "text": "Koşmaya başlıyorsun. Arkandaki adımlar da hızlanıyor. Pazar arabaları, kasalar, dar sokaklar.",
+      "background": "street_night",
+      "mood": "danger",
+      "minigame": {
+        "type": "escape",
+        "difficulty": 2,
+        "outcomes": { "success": "c04_run_success", "partial": "c04_run_partial", "fail": "c04_run_fail" }
+      }
+    },
+    "c04_run_success": {
+      "id": "c04_run_success",
+      "text": "Üç sokak sonra soluk soluğa duruyorsun. Kaybettin onu. Ama köşede seni bekleyen biri var: nefes nefese, gülümseyen bir kadın.",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [{ "type": "stat", "key": "rep_street", "add": 3 }],
+      "next": "c04_leyla"
+    },
+    "c04_run_partial": {
+      "id": "c04_run_partial",
+      "text": "Bir kasaya çarpıp düşüyorsun, dizin kanıyor. Kalktığında takipçi tepende, elini uzatıyor. Bir kadın.",
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c04_leyla"
+    },
+    "c04_run_fail": {
+      "id": "c04_run_fail",
+      "text": "Çıkmaz sokak. Döndüğünde takipçi karşında. Ellerini kaldırıyor: \"Sakin ol. Polis değilim.\" Bir kadın.",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [{ "type": "relation", "key": "leyla_trust", "add": -3 }],
+      "next": "c04_leyla"
+    },
+    "c04_catch": {
+      "id": "c04_catch",
+      "text": "Köşeyi dönüp duvara yapışıyorsun. Ayak sesleri yaklaşıyor. Şimdi!",
+      "background": "street_night",
+      "mood": "danger",
+      "timer": { "seconds": 3, "timeoutChoiceId": "late" },
+      "choices": [
+        { "id": "grab", "text": "Bileğinden yakala", "next": "c04_catch2" },
+        { "id": "late", "text": "...", "next": "c04_catch_miss" }
+      ]
+    },
+    "c04_catch2": {
+      "id": "c04_catch2",
+      "text": "Bilek ince ve soğuk. Takipçi dönüp kurtulmaya çalışıyor. Bere kayıyor: bir kadın yüzü.",
+      "background": "street_night",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "timer": { "seconds": 3, "timeoutChoiceId": "slip" },
+      "choices": [
+        { "id": "hold", "text": "Duvara yasla", "next": "c04_catch_ok" },
+        { "id": "slip", "text": "...", "next": "c04_catch_miss" }
+      ]
+    },
+    "c04_catch_ok": {
+      "id": "c04_catch_ok",
+      "speaker": "leyla",
+      "text": "Tamam! Tamam, bırak. Konuşacağım. Ama burada değil.",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "stat", "key": "rep_street", "add": 5 },
+        { "type": "relation", "key": "leyla_trust", "add": -5 }
+      ],
+      "next": "c04_leyla"
+    },
+    "c04_catch_miss": {
+      "id": "c04_catch_miss",
+      "text": "Geç kalıyorsun. Takipçi seni iterek geçiyor, birkaç adım ötede duruyor. Nefes nefese bir kadın. \"Fena değildin,\" diyor.",
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c04_leyla"
+    },
+    "c04_tail": {
+      "id": "c04_tail",
+      "text": "Hiçbir şey olmamış gibi bir pasaja girip öbür kapıdan çıkıyorsun. Şimdi o önde, sen arkadasın.",
+      "background": "street_night",
+      "mood": "tense",
+      "minigame": {
+        "type": "stealth",
+        "difficulty": 2,
+        "params": { "mode": "follow" },
+        "outcomes": { "success": "c04_tail_success", "partial": "c04_tail_partial", "fail": "c04_tail_fail" }
+      }
+    },
+    "c04_tail_success": {
+      "id": "c04_tail_success",
+      "text": "Onu eski bir matbaanın önüne kadar izliyorsun. Anahtarını çıkarırken arkasından konuşuyorsun. Sıçrıyor, sonra gülüyor: \"Beni kimse izleyemezdi.\"",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "relation", "key": "leyla_trust", "add": 5 },
+        { "type": "stat", "key": "rep_street", "add": 3 }
+      ],
+      "next": "c04_leyla"
+    },
+    "c04_tail_partial": {
+      "id": "c04_tail_partial",
+      "text": "Bir an göz göze geliyorsunuz ama bir şey demeden yürüyor. Matbaanın önünde durup bekliyor: \"Gel artık. Orada olduğunu biliyorum.\"",
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c04_leyla"
+    },
+    "c04_tail_fail": {
+      "id": "c04_tail_fail",
+      "text": "Kalabalıkta kaybediyorsun onu. Döndüğünde arkanda duruyor. \"Takip etmek de bir zanaat,\" diyor. \"Sen çırak bile değilsin.\"",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [{ "type": "relation", "key": "leyla_trust", "add": -3 }],
+      "next": "c04_leyla"
+    },
+    "c04_leyla": {
+      "id": "c04_leyla",
+      "speaker": "leyla",
+      "text": "Leyla Aras. Gazeteciyim. Bir haftadır seni izliyorum, çünkü sen de benim izlediğim adamları izliyorsun. Farkında olmadan.",
+      "background": "street_night",
+      "mood": "mystery",
+      "next": "c04_leyla2"
+    },
+    "c04_leyla2": {
+      "id": "c04_leyla2",
+      "speaker": "leyla",
+      "text": "Bu şehri belediye yönetmiyor, Ege. Bir masa var. Bir kurul. Kanıt lazım. Senin elinde bir şey var, değil mi?",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "found_jacket" }],
+          "text": "Abinin ceketini o konteynerden çıkardığını gördüm. Bu şehri bir kurul yönetiyor, Ege. Kanıt lazım. Senin elinde bir şey var, değil mi?"
+        }
+      ],
+      "background": "street_night",
+      "mood": "mystery",
+      "choices": [
+        {
+          "id": "ally",
+          "text": "Defteri anlatırım. Birlikte çalışalım.",
+          "effects": [
+            { "type": "relation", "key": "leyla_trust", "add": 15 },
+            { "type": "flag", "key": "leyla_ally", "value": true },
+            { "type": "remember", "text": "Leyla artık defteri biliyor." }
+          ],
+          "next": "c04_ally"
+        },
+        {
+          "id": "neutral",
+          "text": "Bir şey söylemem.",
+          "effects": [
+            { "type": "flag", "key": "leyla_neutral", "value": true },
+            { "type": "remember", "text": "Leyla'ya hiçbir şey anlatmadın." }
+          ],
+          "next": "c04_neutral"
+        },
+        {
+          "id": "used",
+          "text": "Yalan söyle, onu kullan.",
+          "effects": [
+            { "type": "relation", "key": "leyla_trust", "add": 5 },
+            { "type": "flag", "key": "leyla_used", "value": true },
+            { "type": "remember", "text": "Leyla'yı kullanmaya karar verdin." }
+          ],
+          "next": "c04_used"
+        }
+      ]
+    },
+    "c04_ally": {
+      "id": "c04_ally",
+      "speaker": "leyla",
+      "text": "Bir defter. İsimler ve tarihler... Tanrım. Bunu kimseye anlatma. Bana bile fazlasını anlatma. Sadece ara beni.",
+      "background": "street_night",
+      "mood": "mystery",
+      "onEnter": [{ "type": "notebook", "entryId": "nb_leyla" }],
+      "next": "c04_cliff"
+    },
+    "c04_neutral": {
+      "id": "c04_neutral",
+      "speaker": "leyla",
+      "text": "Peki. Herkes bir gün konuşur. Kartım burada. Fikrini değiştirirsen... ya da değiştirmek zorunda kalırsan.",
+      "background": "street_night",
+      "mood": "mystery",
+      "next": "c04_cliff"
+    },
+    "c04_used": {
+      "id": "c04_used",
+      "text": "Ona yarım bir hikaye anlatıyorsun: Kerem'in kumar borcu, birkaç isim. Gerisini o dolduruyor. Gözleri parlıyor. Senin için çalışacak, bilmeden.",
+      "background": "street_night",
+      "mood": "mystery",
+      "next": "c04_cliff"
+    },
+    "c04_cliff": {
+      "id": "c04_cliff",
+      "speaker": "leyla",
+      "text": "Gitmeden bir şey daha. Abin bana da ulaştı. Üç hafta önce. Senin için bir şey bıraktı. Ama sana vermemi yasakladı.",
+      "background": "street_night",
+      "mood": "mystery",
+      "onEnter": [{ "type": "haptic", "style": "warning" }],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    },
+    "c04_heat_overflow": {
+      "id": "c04_heat_overflow",
+      "text": "Sivil bir araç yanına yanaşıyor: \"Bin.\" Saatlerce sorgu: Kerem nerede, kimlerle görüşüyorsun. Çıktığında cüzdanın hafiflemiş.",
+      "background": "street_night",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "set": 50 },
+        { "type": "stat", "key": "money", "add": -5000 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "@resume"
+    }
+  }
+}

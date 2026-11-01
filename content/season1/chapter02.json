@@ -1,0 +1,176 @@
+{
+  "id": "s1c02",
+  "title": "Defter",
+  "startDay": 2,
+  "startNode": "c02_morning",
+  "nodes": {
+    "c02_morning": {
+      "id": "c02_morning",
+      "text": "Defteri baştan sona okuyorsun. Geçmiş tarihli isimlerin çoğunu tanımıyorsun. Biri hariç.",
+      "background": "home_morning",
+      "mood": "calm",
+      "next": "c02_hasan"
+    },
+    "c02_hasan": {
+      "id": "c02_hasan",
+      "text": "Hasan Usta. Mahallenin eski tamircisi. İki yıl önce bir sabah dükkânını açmadı, bir daha kimse görmedi. Defterdeki tarih o sabah.",
+      "background": "home_morning",
+      "mood": "mystery",
+      "onEnter": [{ "type": "notebook", "entryId": "nb_hasan" }],
+      "next": "c02_nil"
+    },
+    "c02_nil": {
+      "id": "c02_nil",
+      "speaker": "nil",
+      "text": "Ege? Yüzün bembeyaz. Kerem'den haber var mı? Gel, otur. Bir şey ye önce.",
+      "background": "neighborhood_day",
+      "mood": "calm",
+      "next": "c02_nil2"
+    },
+    "c02_nil2": {
+      "id": "c02_nil2",
+      "speaker": "nil",
+      "text": "Hasan Usta'nın dükkânı mı? Hâlâ kapalı, kepenk paslandı. Ama geçen ay Kerem'i arka kapıdan girerken gördüm. Gece yarısı.",
+      "background": "neighborhood_day",
+      "mood": "tense",
+      "next": "c02_shop"
+    },
+    "c02_shop": {
+      "id": "c02_shop",
+      "text": "Gece. Dükkânın arka kapısı. Eski bir kilit ama sağlam. Etrafta kimse yok. Şimdilik.",
+      "background": "shop_closed",
+      "mood": "tense",
+      "next": "c02_lockpick"
+    },
+    "c02_lockpick": {
+      "id": "c02_lockpick",
+      "text": "Kerem'in odasında bulduğun maymuncuk setini çıkarıyorsun. Ellerin hâlâ titriyor.",
+      "background": "shop_closed",
+      "mood": "tense",
+      "minigame": {
+        "type": "lockpick",
+        "difficulty": 2,
+        "outcomes": { "success": "c02_lock_success", "partial": "c02_lock_partial", "fail": "c02_lock_fail" }
+      }
+    },
+    "c02_lock_success": {
+      "id": "c02_lock_success",
+      "text": "Kilit sessizce teslim oluyor. İçeride toz ve yağ kokusu. Tezgâhın altında gizli bir çekmece; içinde bir kâğıt, üstünde iki rakam: 47.",
+      "background": "shop_closed",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "flag", "key": "clue_container_a", "value": true },
+        { "type": "notebook", "entryId": "nb_container_a" }
+      ],
+      "next": "c02_home"
+    },
+    "c02_lock_partial": {
+      "id": "c02_lock_partial",
+      "text": "Kilit açılıyor ama maymuncuk kırılıp yere çınlıyor. Karşı apartmanda bir ışık yanıyor. Gizli çekmece, bir kâğıt, iki rakam: 47. Hemen çık!",
+      "background": "shop_closed",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "add": 10 },
+        { "type": "flag", "key": "clue_container_a", "value": true },
+        { "type": "notebook", "entryId": "nb_container_a" },
+        { "type": "haptic", "style": "warning" }
+      ],
+      "next": "c02_home"
+    },
+    "c02_lock_fail": {
+      "id": "c02_lock_fail",
+      "text": "Maymuncuk kırılıyor. Kilit kıpırdamıyor bile. Uzaktan bir köpek havlıyor, sonra bir kapı açılıyor. Geri çekilmek zorundasın.",
+      "background": "shop_closed",
+      "mood": "danger",
+      "next": "c02_home"
+    },
+    "c02_home": {
+      "id": "c02_home",
+      "text": "Eve dönüyorsun. Defter ceketinin iç cebinde, göğsüne ağır geliyor. Bu gece kapını kimin çalacağını bilmiyorsun.",
+      "background": "home_night",
+      "mood": "tense",
+      "next": "c02_choice"
+    },
+    "c02_choice": {
+      "id": "c02_choice",
+      "text": "Defteri yanında taşıyamazsın. Ama gözünün önünden de ayırmak istemiyorsun. Nereye saklayacaksın?",
+      "background": "home_night",
+      "mood": "tense",
+      "choices": [
+        {
+          "id": "home",
+          "text": "Evde, döşemenin altında",
+          "effects": [
+            { "type": "flag", "key": "notebook_home", "value": true },
+            { "type": "remember", "text": "Defter evde. Ev artık bir hedef." }
+          ],
+          "next": "c02_hide_home"
+        },
+        {
+          "id": "nil",
+          "text": "Nil'e ver, o saklasın",
+          "effects": [
+            { "type": "flag", "key": "notebook_nil", "value": true },
+            { "type": "relation", "key": "nil_trust", "add": 10 },
+            { "type": "remember", "text": "Nil artık bir sırrın bekçisi." }
+          ],
+          "next": "c02_hide_nil"
+        },
+        {
+          "id": "split",
+          "text": "Sayfaları ayır, iki yere sakla",
+          "effects": [
+            { "type": "flag", "key": "notebook_split", "value": true },
+            { "type": "remember", "text": "Defter ikiye bölündü." }
+          ],
+          "next": "c02_hide_split"
+        }
+      ]
+    },
+    "c02_hide_home": {
+      "id": "c02_hide_home",
+      "text": "Mutfaktaki gevşek döşemeyi kaldırıyorsun. Defter karanlığa giriyor. Üstüne bastığında tahta gıcırdıyor. Bu sesi artık hep duyacaksın.",
+      "background": "home_night",
+      "mood": "tense",
+      "next": "c02_next_day"
+    },
+    "c02_hide_nil": {
+      "id": "c02_hide_nil",
+      "speaker": "nil",
+      "text": "Ne olduğunu sormayacağım. Ama bir gün anlatacaksın. Söz ver. Defter ilaç kolilerinin arasında kalsın, kimse oraya bakmaz.",
+      "background": "street_night",
+      "mood": "calm",
+      "next": "c02_next_day"
+    },
+    "c02_hide_split": {
+      "id": "c02_hide_split",
+      "text": "Son sayfayı ve Hasan'ın sayfasını yırtıp bir ayakkabı kutusuna, kalanını tavan arasına koyuyorsun. Kimse hepsini birden bulamaz. Sen bile.",
+      "background": "home_night",
+      "mood": "tense",
+      "next": "c02_next_day"
+    },
+    "c02_next_day": {
+      "id": "c02_next_day",
+      "text": "Sabah. Gözün hâlâ kapıda. Öğlene doğru dayanamıyor, Hasan'ın dükkânına geri dönüyorsun.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "clue_container_a" }],
+          "text": "Sabah. Cebindeki kâğıtta iki rakam: 47. Ne anlama geldiğini bilmiyorsun. Öğlene doğru Hasan'ın dükkânına geri dönüyorsun."
+        }
+      ],
+      "background": "neighborhood_day",
+      "mood": "calm",
+      "onEnter": [{ "type": "advanceDay", "days": 1 }],
+      "next": "c02_wall"
+    },
+    "c02_wall": {
+      "id": "c02_wall",
+      "text": "Dükkânın duvarında, dün gece orada olmayan bir yazı. Boya hâlâ ıslak: SIRA SENDE.",
+      "background": "shop_closed",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    }
+  }
+}

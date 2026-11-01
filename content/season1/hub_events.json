@@ -1,0 +1,164 @@
+{
+  "hubEvents": [
+    {
+      "id": "info_tea",
+      "action": "info",
+      "title": "Kahvehane",
+      "text": "Kahvede eski bir tavla takırdıyor. Kimse Kerem'in adını anmıyor ama herkes sana biraz fazla bakıyor.",
+      "effects": [{ "type": "stat", "key": "rep_street", "add": 1 }],
+      "weight": 3
+    },
+    {
+      "id": "info_market",
+      "action": "info",
+      "title": "Pazar yeri",
+      "text": "Bir esnafın kamyonetini boşaltmaya yardım ediyorsun. Beş yüz lira ve bir dedikodu: limanda geceleri ışıklar yanıyor.",
+      "effects": [
+        { "type": "stat", "key": "money", "add": 500 },
+        { "type": "stat", "key": "rep_street", "add": 1 }
+      ],
+      "weight": 2
+    },
+    {
+      "id": "info_heat_warning",
+      "action": "info",
+      "title": "Bakkal",
+      "text": "Bakkal artık veresiye vermiyor. \"Dikkat çekiyorsun, evlat,\" diyor. \"Biraz kaybol.\"",
+      "conditions": [{ "type": "stat", "key": "heat", "op": ">=", "value": 60 }],
+      "weight": 3
+    },
+    {
+      "id": "info_hasan_neighbor",
+      "action": "info",
+      "title": "Hasan'ın komşusu",
+      "text": "Yaşlı kadın fısıldıyor: \"Hasan kaybolmadan bir hafta önce her gece limana inerdi. Elinde bir defter vardı. Seninki gibi.\"",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 5 }],
+      "effects": [{ "type": "stat", "key": "rep_street", "add": 2 }],
+      "once": true
+    },
+    {
+      "id": "info_photo",
+      "action": "info",
+      "title": "Fotoğraf",
+      "text": "Mahalle bakkalı: \"Seni soran biri vardı. Gri montlu bir kadın. Gazeteci gibi konuşuyordu.\"",
+      "conditions": [
+        { "type": "stat", "key": "day", "op": ">=", "value": 6 },
+        { "type": "stat", "key": "day", "op": "<", "value": 9 }
+      ],
+      "once": true
+    },
+    {
+      "id": "info_rizza",
+      "action": "info",
+      "title": "Rıza Usta",
+      "speaker": "rizza",
+      "text": "Kerem her hafta buraya gelirdi. Bir şey taşımazdı. Sadece bakardı. Mavi konteynerlere.",
+      "conditions": [{ "type": "relation", "key": "rizza_trust", "op": ">=", "value": 10 }],
+      "effects": [{ "type": "relation", "key": "rizza_trust", "add": 3 }],
+      "once": true
+    },
+    {
+      "id": "info_kenan_men",
+      "action": "info",
+      "title": "Kahvedeki adamlar",
+      "text": "İki adam Kenan'dan bahsediyor: \"Patronu ondan korkmuyor. O patronundan korkuyor.\"",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 10 }],
+      "once": true
+    },
+    {
+      "id": "info_leyla_note",
+      "action": "info",
+      "title": "Leyla'dan not",
+      "speaker": "leyla",
+      "text": "Hasan'ın kaybolduğu gün limandan kayda geçmeden bir gemi kalkmış. Adı yok. Kaptanı yok. Sadece tarihi var.",
+      "conditions": [{ "type": "flag", "key": "leyla_ally" }],
+      "effects": [{ "type": "relation", "key": "leyla_trust", "add": 5 }],
+      "once": true
+    },
+    {
+      "id": "info_nil_worry",
+      "action": "info",
+      "title": "Eczane",
+      "speaker": "nil",
+      "text": "Dün eczanenin önünde bir araba saatlerce bekledi. Plakası yoktu. Ege, ne oluyor?",
+      "conditions": [
+        { "type": "stat", "key": "day", "op": ">=", "value": 11 },
+        { "type": "relation", "key": "nil_trust", "op": ">=", "value": 5 }
+      ],
+      "effects": [{ "type": "relation", "key": "nil_trust", "add": 3 }],
+      "once": true
+    },
+    {
+      "id": "info_aksoy_paper",
+      "action": "info",
+      "title": "Gazete",
+      "text": "Üçüncü sayfada Aksoy'un fotoğrafı: yeni bir kentsel dönüşüm ihalesi. Arka planda, bulanık, Kenan.",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 15 }],
+      "once": true
+    },
+    {
+      "id": "info_blackout_rumor",
+      "action": "info",
+      "title": "Yedi dakika",
+      "text": "Herkes kesintiyi konuşuyor. Kaybolanlardan birinin karısı: \"Bir gece önce adını bir defterde gördüğünü söylemişti.\"",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 19 }],
+      "once": true
+    },
+    {
+      "id": "info_camera",
+      "action": "info",
+      "title": "Plaza",
+      "text": "Asansör kaydını tekrar istiyorsun. Görevli dosyayı açıyor: boş. \"Dün silinmiş,\" diyor. \"Kim sildi, bilmiyorum.\"",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 21 }],
+      "once": true
+    },
+    {
+      "id": "radio_kerem_port",
+      "action": "radio",
+      "title": "Radyo",
+      "speaker": "radio",
+      "text": "...Ege. Limandaki yaşlı adam güvenilir. Ama ona her şeyi söyleme. Kimseye her şeyi söyleme.",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 5 }],
+      "once": true
+    },
+    {
+      "id": "radio_kerem_leyla",
+      "action": "radio",
+      "title": "Radyo",
+      "speaker": "radio",
+      "text": "...gri montlu kadın tehlikeli değil. Tehlikede. Bu ikisi aynı şey değil, Ege.",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 10 }],
+      "once": true
+    },
+    {
+      "id": "radio_kerem_home",
+      "action": "radio",
+      "title": "Radyo",
+      "speaker": "radio",
+      "text": "...on sekizinde evde olma. Evde olma, Ege. Defter evdeyse... tanrım.",
+      "conditions": [
+        { "type": "stat", "key": "day", "op": ">=", "value": 15 },
+        { "type": "stat", "key": "day", "op": "<", "value": 18 }
+      ],
+      "once": true
+    },
+    {
+      "id": "radio_date",
+      "action": "radio",
+      "title": "Radyo",
+      "speaker": "radio",
+      "text": "Ses bir tarih okuyor: otuzu. Senin tarihin. Sonra çok uzaktan bir kahkaha. Kerem'in değil.",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 19 }],
+      "once": true
+    },
+    {
+      "id": "radio_answer",
+      "action": "radio",
+      "title": "Radyo",
+      "speaker": "radio",
+      "text": "Kerem'e hiç benzemeyen bir ses: \"Doğru cevap yoktu. Sadece senin cevabın vardı.\"",
+      "conditions": [{ "type": "flag", "key": "elevator_answer", "exists": true }],
+      "once": true
+    }
+  ]
+}

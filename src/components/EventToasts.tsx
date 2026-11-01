@@ -33,20 +33,25 @@ function toToast(e: EngineEvent): Omit<Toast, 'id'> | null {
     case 'heatOverflow':
       return { kind: 'danger', title: 'Fazla dikkat çektin.' };
     case 'haptic':
+    case 'message': // Hub ekranı kart olarak gösterir
       return null;
   }
 }
 
+export type MessageEvent = Extract<EngineEvent, { type: 'message' }>;
+
 interface Props {
   events: EngineEvent[];
   onConsumed: () => void;
+  /** Hub kartları (type: 'message') toast değil, ayrı kart olarak gösterilir. */
+  onMessages?: (messages: MessageEvent[]) => void;
 }
 
 /**
  * Motor olaylarını bildirim ve titreşime çevirir, sonra store'dan temizletir.
  * Aynı olay dizisi iki kez işlenmesin diye (React StrictMode) işlenen diziler hatırlanır.
  */
-export function EventToasts({ events, onConsumed }: Props) {
+export function EventToasts({ events, onConsumed, onMessages }: Props) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const handled = useRef(new WeakSet<EngineEvent[]>());
 
@@ -62,13 +67,15 @@ export function EventToasts({ events, onConsumed }: Props) {
       const t = toToast(e);
       if (t) fresh.push({ ...t, id: nextId++ });
     }
+    const msgs = events.filter((e): e is MessageEvent => e.type === 'message');
+    if (msgs.length) onMessages?.(msgs);
     if (fresh.length) {
       setToasts((prev) => [...prev, ...fresh].slice(-3));
       const ids = new Set(fresh.map((t) => t.id));
       window.setTimeout(() => setToasts((prev) => prev.filter((t) => !ids.has(t.id))), TOAST_MS);
     }
     onConsumed();
-  }, [events, onConsumed]);
+  }, [events, onConsumed, onMessages]);
 
   return (
     <div className="toasts" aria-live="polite">

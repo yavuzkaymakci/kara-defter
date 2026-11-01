@@ -586,3 +586,27 @@ Her aşama sonunda: `npm run validate`, `npm test`, `npm run build`, GitHub'a pu
 - Otomatik kayıt her motor adımında yapılır. Ana menüde "Devam Et" butonu kayıt etiketini gösterir ("Gün 4 · Liman"). Kayıt varken "Yeni Oyun" önce onay ister.
 - Geliştirici menüsü: DEV butonu üst çubuğun ortasındadır. Sekmeler: Düğüm (arama, düğüme ya da bölüm başına atlama), Durum (stat, ilişki, gün), Flag (ekle, düzenle, sil), Kayıt (sıfırla, durumu JSON olarak gör). `?debug=0` menüyü kapatır.
 - `__tests__/content.test.ts`, gerçek içeriği her testte rastgele kararlarla 150 kez baştan sona oynar ve hiçbir yolun motoru çökertmediğini denetler.
+
+**Sezon 1 akışı (4–7. aşamalar)**
+- Gün planı: Bölüm 1 (Gün 1) → 2 (Gün 2–3) → 3 (Gün 4) → Hub 5–8 → 4 (Gün 9) → Hub 10–12 → 5 (Gün 13–14) → Hub 15–17 → 6 (Gün 18) → Hub 19 → 7 (Gün 20) → Hub 21 → 8 (Gün 22–25) → 9 (Gün 26–30). Bölüm başlangıç günleri 3.5'teki gibidir.
+- Bölümler gece biter: bölüm sonundan sonra gün bir ilerler. Sıradaki bölümün günü geldiyse doğrudan o başlar, gelmediyse Hub açılır. Hub'da "Günü bitir" bölüm gününe ulaşınca bölümü başlatır.
+- Hub aksiyonları: Limanda çalış (1 enerji, Yük Yerleştirme; zorluk günle artar), Gece vardiyası (yalnızca `night_shift` flag'iyle; günde bir, 3 kat ücret, heat +6), Bilgi topla (1 enerji, `hub_events.json`'dan ağırlıklı rastgele; bir kez görülecek olaylar önceliklidir), Defteri incele (1 enerji; `hubUnlock` koşulu sağlanan ilk giriş), Kenan'a öde (0 enerji), Dinlen (tüm enerji, heat −10), Radyoyu dinle (0 enerji; enerji bitince, yani gece, günde bir kez).
+- Ücret: başarı 9.000, kısmi 5.000, başarısız 1.500 TL + puan × 30. `rizza_trust` ≥ 30 ise %15 fazla; gece vardiyası ×3. Hub'da heat 100'e ulaşırsa baskın olur: paranın %25'i gider, heat 50'ye iner.
+- Para dengesi: Hub'da 11 serbest gün var. Borcun tamamını ödemek; gece vardiyasını kabul etmeyi, mini oyunlarda iyi olmayı, Kenan'a bilgi vermeyi (borç −100.000) ve son günleri çalışarak geçirmeyi gerektirir. Ortalama bir oyuncu borcun yarısı civarında ödeyip "Kenan süre verir" ya da "kaçış" sonuna düşer.
+- Gün 30 ödemesi: Etki şeması sabit tutar aldığı için "elindeki her kuruşu ver" seçeneği, görünmez dallardan oluşan bir döngüyle uygulanır (`c09_pay_loop`: 100.000 / 10.000 / 1.000 / 100'lük dilimler). Böylece 8.3'teki tipler değişmeden kalır. 100 TL'den az kalan borç ödenmiş sayılır.
+- Bölüm 5'te masada kaybetmek Kenan'ın parası gittiği için borca 10.000 TL ekler.
+- Bölüm 8'deki Kenan araması "Patron süreyi kısalttı. Uzatma yok, faiz dondurma yok... Beş günün kaldı" diye yazıldı. Son gün yine Gün 30'dur; kısalan şey ek süre umududur.
+- Bölüm 8, Gün 23–24 tek bir seçimle geçer (çift vardiya / Leyla'yla iz sürmek / Nil). Bölüm 9, Gün 26–29 da tek bir hazırlık seçimiyle geçer (para / Kenan'dan iş / Rıza'yla konteyner).
+- Konteyner ipuçları: `clue_container_a` (Bölüm 2 kilit, başarı ya da kısmi; Bölüm 2'de kaçarsa Bölüm 6'da gelir), `clue_container_b` (Bölüm 6 kilit, başarı ya da kısmi), `container_number` (Bölüm 8 frekans, başarı ya da kısmi).
+- Sezon 1 flag'leri: `deal_with_kenan`, `notebook_home|nil|split`, `clue_container_a|b`, `container_number`, `night_shift`, `found_jacket`, `rizza_suspicious`, `leyla_ally|neutral|used`, `told_kenan`, `kept_secret`, `met_aksoy`, `pages_stolen`, `elevator_answer` (brother|city|silence), `took_ferry`, `gave_notebook`, `owes_kenan`, `fled_kenan`. Her biri Sezon 1'de en az bir yerde geri döner (dal ya da metin varyantı).
+
+**Mini oyunlar**
+- Ortak akış `MiniGameHost`: kural cümlesi → Başla → 3-2-1 → canvas → sonuç kartı (Başardın / Yarım yamalak / Olmadı + puan). Debug açıkken altta sonucu zorlayan butonlar vardır. Her oyun, React'tan bağımsız bir sınıftır (`src/minigames/<oyun>/`) ve birim testleri vardır.
+- Kilit Açma: 3–5 pim (zorlukla). Hatasız ya da tek hatayla başarı, 2–3 hata kısmi, 4 hata ya da süre bitimi başarısız. `params.dark`: fener ışığı göstergenin ucunu takip eder, süre daha kısadır.
+- Yük Yerleştirme: 6×7 ambar, 3 parçalık tepsi, sürükle-bırak (parça parmağın 70 px üstünde durur), çöp −3 sn. %85 doluluk başarı, %60 kısmi.
+- Kaçış: 3 şerit; kaydırma ya da ekranın yarısına dokunma. Çarpışmasız başarı, 1–2 çarpışma kısmi, 3 çarpışma başarısız.
+- Gizlenme: 7×11 ızgara, sıra tabanlı. Devriyelerin görüş konisi duvarda kesilir; görülünce başa dönülür. Görülmeden başarı, bir kez görülürsen kısmi, iki kez görülürsen başarısız. `params.mode = "follow"`: hedef bir yol boyunca ilerler, arkasına dönmeden önce bir tur "!" ile uyarır. 5 kareden fazla uzaklaşırsan iki tur sonra kaybedersin.
+- Pazarlık: ilgi dalgalanır, sabır azalır, 3 tur. En az 2 iyi tur ve hiç kötü tur yoksa başarı, 2 kötü tur başarısız.
+- Frekans Yakalama: kadran parmakla çevrilir (bir tur = 5 MHz). Hedef ±tolerans içinde 2,5 sn tutulmalıdır. Sürenin ilk yarısında başarı, sonra kısmi, süre biterse başarısız.
+
+**Kalan (8. aşama)**: Defter ve İlişkiler ekranları, tuhaf olaylar (Kayıtsız Hasta, İkizin), bölüm sonu özet ekranı, kayıt yuvaları ve bölüm tekrarı arayüzü.

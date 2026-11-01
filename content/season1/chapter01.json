@@ -1,0 +1,199 @@
+{
+  "id": "s1c01",
+  "title": "Kapıdaki Adamlar",
+  "startDay": 1,
+  "startNode": "c01_wake",
+  "nodes": {
+    "c01_wake": {
+      "id": "c01_wake",
+      "text": "Sabah. Mutfakta iki fincan var ama Kerem'inki temiz. Yatağı bozulmamış. Abin bu gece eve hiç gelmemiş.",
+      "background": "home_morning",
+      "mood": "calm",
+      "next": "c01_phone"
+    },
+    "c01_phone": {
+      "id": "c01_phone",
+      "text": "Numarasını üçüncü kez arıyorsun. Kapalı. Dördüncüde de aynı soğuk ses: \"Aradığınız numaraya şu anda ulaşılamıyor.\"",
+      "background": "home_morning",
+      "mood": "calm",
+      "next": "c01_knock"
+    },
+    "c01_knock": {
+      "id": "c01_knock",
+      "text": "Kapı çalınıyor. Üç kez, sert ve aceleci. Delikten bakıyorsun: üç adam. Ortadaki gülümsüyor. Gözleri gülmüyor.",
+      "background": "doorway",
+      "mood": "tense",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "next": "c01_open"
+    },
+    "c01_open": {
+      "id": "c01_open",
+      "speaker": "kenan",
+      "text": "Ege, değil mi? Ben Kenan. Abinin arkadaşıyım. Pek sevmediği türden bir arkadaş.",
+      "background": "doorway",
+      "mood": "tense",
+      "next": "c01_kenan_demand"
+    },
+    "c01_kenan_demand": {
+      "id": "c01_kenan_demand",
+      "speaker": "kenan",
+      "text": "Abin bize yedi yüz elli bin borçlu, evlat. Abin ortada yok. Ama sen buradasın.",
+      "background": "doorway",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "warning" }],
+      "timer": { "seconds": 8, "timeoutChoiceId": "silent" },
+      "choices": [
+        {
+          "id": "beg",
+          "text": "Lütfen... Biraz zaman verin.",
+          "effects": [{ "type": "relation", "key": "kenan_trust", "add": -5 }],
+          "next": "c01_kenan_beg"
+        },
+        {
+          "id": "defy",
+          "text": "Abim borçluysa abimi bulun.",
+          "effects": [
+            { "type": "stat", "key": "rep_street", "add": 5 },
+            { "type": "stat", "key": "heat", "add": 10 },
+            { "type": "relation", "key": "kenan_trust", "add": 5 }
+          ],
+          "next": "c01_kenan_slap"
+        },
+        {
+          "id": "deal",
+          "text": "Faizi dondurun, parayı bulurum.",
+          "effects": [
+            { "type": "relation", "key": "kenan_trust", "add": 10 },
+            { "type": "flag", "key": "deal_with_kenan", "value": true },
+            { "type": "remember", "text": "Kenan bu anlaşmayı unutmayacak." }
+          ],
+          "next": "c01_kenan_deal"
+        },
+        {
+          "id": "silent",
+          "text": "...",
+          "effects": [{ "type": "relation", "key": "kenan_trust", "add": -2 }],
+          "next": "c01_kenan_silent"
+        }
+      ]
+    },
+    "c01_kenan_beg": {
+      "id": "c01_kenan_beg",
+      "speaker": "kenan",
+      "text": "Yalvarmak abine yakışırdı. Sana yakışmıyor. Dik dur, evlat. Daha otuz günün var.",
+      "background": "doorway",
+      "mood": "tense",
+      "next": "c01_terms"
+    },
+    "c01_kenan_slap": {
+      "id": "c01_kenan_slap",
+      "text": "Tokat öyle hızlı geliyor ki acıyı sonradan hissediyorsun. Kenan elini silkiyor. Gülümsemesi genişliyor.",
+      "background": "doorway",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "next": "c01_kenan_respect"
+    },
+    "c01_kenan_respect": {
+      "id": "c01_kenan_respect",
+      "speaker": "kenan",
+      "text": "Dişli. Abinde bu yoktu. Bunu aklımda tutacağım.",
+      "background": "doorway",
+      "mood": "tense",
+      "next": "c01_terms"
+    },
+    "c01_kenan_deal": {
+      "id": "c01_kenan_deal",
+      "speaker": "kenan",
+      "text": "Faizi dondurmak... Peki. Yedi gün faiz yok. Sekizinci gün işler değişir. Anlaştık mı? Anlaştık.",
+      "background": "doorway",
+      "mood": "tense",
+      "next": "c01_terms"
+    },
+    "c01_kenan_silent": {
+      "id": "c01_kenan_silent",
+      "text": "Hiçbir şey söylemiyorsun. Kenan seni uzun uzun süzüyor, sonra omzuna iki kez vuruyor. Soğuk, ağır bir el.",
+      "background": "doorway",
+      "mood": "tense",
+      "next": "c01_terms"
+    },
+    "c01_terms": {
+      "id": "c01_terms",
+      "speaker": "kenan",
+      "text": "Yedi yüz elli bin. Otuz gün. Abin dönmezse borç senin. Dönerse de senin, çünkü onu bulamayacağız.",
+      "background": "doorway",
+      "mood": "danger",
+      "next": "c01_leave"
+    },
+    "c01_leave": {
+      "id": "c01_leave",
+      "text": "Adamlar merdivenlerden iniyor. Kapıyı kapatıp sırtını dayıyorsun. Ellerinin titrediğini ancak şimdi fark ediyorsun.",
+      "background": "doorway",
+      "mood": "tense",
+      "next": "c01_room"
+    },
+    "c01_room": {
+      "id": "c01_room",
+      "text": "Kerem'in odası. Dolap boşaltılmış, çekmeceler açık. Biri bir şey aramış. Ya da Kerem aceleyle bir şey almış.",
+      "background": "kerem_room",
+      "mood": "mystery",
+      "next": "c01_find"
+    },
+    "c01_find": {
+      "id": "c01_find",
+      "text": "Yatağın altında, bir battaniyeye sarılı iki şey: deri kaplı eski bir defter ve avuç içi kadar, paslı bir radyo.",
+      "background": "kerem_room",
+      "mood": "mystery",
+      "next": "c01_notebook"
+    },
+    "c01_notebook": {
+      "id": "c01_notebook",
+      "text": "Defterde el yazısıyla isimler, yanlarında tarihler. Kimi isimlerin üstü çizilmiş. Mürekkepler farklı, eller farklı.",
+      "background": "kerem_room",
+      "mood": "mystery",
+      "next": "c01_lastpage"
+    },
+    "c01_lastpage": {
+      "id": "c01_lastpage",
+      "text": "Son sayfa. Tek bir isim: Ege. Senin adın. Yanında bir tarih: bugünden tam otuz gün sonrası.",
+      "background": "kerem_room",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "notebook", "entryId": "nb_last_page" },
+        { "type": "haptic", "style": "warning" }
+      ],
+      "next": "c01_night"
+    },
+    "c01_night": {
+      "id": "c01_night",
+      "text": "Gece. Uyuyamıyorsun. Defter komodinin üstünde, radyo yanında. Saat 03.00'ü gösterdiğinde radyo kendiliğinden açılıyor.",
+      "background": "home_night",
+      "mood": "mystery",
+      "next": "c01_radio"
+    },
+    "c01_radio": {
+      "id": "c01_radio",
+      "speaker": "radio",
+      "text": "...Ege. Benim. Defteri onlara verme. Hiçbir şeye inanma. Benim söylediklerime bile.",
+      "background": "radio_night",
+      "mood": "mystery",
+      "onEnter": [{ "type": "haptic", "style": "light" }],
+      "next": "c01_radio_date"
+    },
+    "c01_radio_date": {
+      "id": "c01_radio_date",
+      "text": "Kerem'in sesi. Bir tarih okuyor: gelecekten bir gün. Sonra hışırtı yükseliyor ve kayıt kesiliyor.",
+      "background": "radio_night",
+      "mood": "mystery",
+      "onEnter": [{ "type": "notebook", "entryId": "nb_radio_date" }],
+      "next": "c01_silhouette"
+    },
+    "c01_silhouette": {
+      "id": "c01_silhouette",
+      "text": "Radyo susuyor. Pencerenin karşısındaki çatıda, lamba ışığının bittiği yerde bir siluet. Sana bakıyor.",
+      "background": "rooftop",
+      "mood": "mystery",
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    }
+  }
+}

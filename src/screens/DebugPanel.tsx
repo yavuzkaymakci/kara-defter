@@ -2,18 +2,20 @@ import { useMemo, useState } from 'react';
 import { story } from '../content/story';
 import { applyEffects } from '../engine/effects';
 import { enterNode, startChapter } from '../engine/storyEngine';
-import { RELATION_KEYS, STAT_KEYS, type FlagValue, type GameState } from '../engine/types';
+import { MINIGAME_TYPES, RELATION_KEYS, STAT_KEYS, type FlagValue, type GameState } from '../engine/types';
+import { MINIGAMES } from '../minigames';
 import { useGameStore } from '../state/gameStore';
 import './DebugPanel.css';
 
 // Geliştirici menüsü (8.6). Yalnızca platform/debug.ts izin verirse App tarafından takılır.
 
-type Tab = 'nodes' | 'stats' | 'flags' | 'save';
+type Tab = 'nodes' | 'stats' | 'flags' | 'mini' | 'save';
 
 const TABS: [Tab, string][] = [
   ['nodes', 'Düğüm'],
   ['stats', 'Durum'],
   ['flags', 'Flag'],
+  ['mini', 'Mini'],
   ['save', 'Kayıt'],
 ];
 
@@ -46,7 +48,7 @@ export function DebugPanel() {
             {game ? `${game.chapterId} › ${game.location.kind === 'node' ? game.location.nodeId : game.location.kind}` : 'Oyun yok'}
           </div>
           <div className="dbg__body scroll">
-            {!game && tab !== 'save' ? (
+            {!game && tab !== 'save' && tab !== 'mini' ? (
               <button type="button" className="dbg__btn" onClick={newGame}>
                 Yeni oyun başlat
               </button>
@@ -55,6 +57,7 @@ export function DebugPanel() {
                 {tab === 'nodes' && game && <NodesTab onJump={() => setOpen(false)} />}
                 {tab === 'stats' && game && <StatsTab game={game} />}
                 {tab === 'flags' && game && <FlagsTab game={game} />}
+                {tab === 'mini' && <MiniTab onOpen={() => setOpen(false)} />}
                 {tab === 'save' && <SaveTab />}
               </>
             )}
@@ -98,7 +101,13 @@ function NodesTab({ onJump }: { onJump: () => void }) {
                 key={id}
                 type="button"
                 className="dbg__node"
-                onClick={() => go((g) => enterNode(story, { ...g, resumeNodeId: null }, id))}
+                onClick={() =>
+                  go((g) => {
+                    // Bölümün başlangıç gününden önceye atlanmasın (Hub ve gün sayacı tutarlı kalsın).
+                    const day = Math.max(g.stats.day, ch.startDay);
+                    return enterNode(story, { ...g, resumeNodeId: null, stats: { ...g.stats, day } }, id);
+                  })
+                }
               >
                 {id}
               </button>
@@ -233,6 +242,53 @@ function FlagsTab({ game }: { game: GameState }) {
           </div>
         </div>
       ))}
+    </>
+  );
+}
+
+const VARIANTS: { label: string; params?: Record<string, unknown> }[] = [{ label: '' }];
+const EXTRA: Partial<Record<string, { label: string; params: Record<string, unknown> }>> = {
+  lockpick: { label: 'karanlık', params: { dark: true } },
+  stealth: { label: 'takip', params: { mode: 'follow' } },
+};
+
+/** Mini oyunu doğrudan aç (sonucu zorlamak için oyunun altındaki debug butonları). */
+function MiniTab({ onOpen }: { onOpen: () => void }) {
+  const openSandbox = useGameStore((s) => s.openSandbox);
+  const [difficulty, setDifficulty] = useState<1 | 2 | 3 | 4 | 5>(2);
+  return (
+    <>
+      <div className="dbg__row">
+        <span className="dbg__key">Zorluk</span>
+        <div className="dbg__row-ctrl">
+          {([1, 2, 3, 4, 5] as const).map((d) => (
+            <button
+              key={d}
+              type="button"
+              className={`dbg__btn dbg__btn--small${d === difficulty ? ' dbg__btn--danger' : ''}`}
+              onClick={() => setDifficulty(d)}
+            >
+              {d}
+            </button>
+          ))}
+        </div>
+      </div>
+      {MINIGAME_TYPES.map((type) =>
+        [...VARIANTS, ...(EXTRA[type] ? [EXTRA[type]!] : [])].map((v) => (
+          <button
+            key={type + v.label}
+            type="button"
+            className="dbg__node"
+            onClick={() => {
+              openSandbox({ type, difficulty, params: v.params });
+              onOpen();
+            }}
+          >
+            {MINIGAMES[type].title}
+            {v.label ? ` (${v.label})` : ''}
+          </button>
+        )),
+      )}
     </>
   );
 }

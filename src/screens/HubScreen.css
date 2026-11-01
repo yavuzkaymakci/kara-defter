@@ -1,0 +1,152 @@
+.hub {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.hub__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.hub__label {
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.hub__title {
+  font-size: 2rem;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.hub__energy {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+.hub__energy span {
+  width: 14px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid rgba(242, 153, 74, 0.5);
+}
+
+.hub__energy span.is-on {
+  background: var(--c-accent);
+  box-shadow: 0 0 10px rgba(242, 153, 74, 0.5);
+}
+
+.hub__next {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--c-text-dim);
+}
+
+.hub__next strong {
+  color: var(--c-text);
+}
+
+.hub__grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.hub__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-height: 96px;
+  padding: var(--space-3);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: rgba(21, 27, 43, 0.92);
+  text-align: left;
+  cursor: pointer;
+}
+
+.hub__card:active:not(:disabled) {
+  transform: scale(0.98);
+  background: rgba(242, 153, 74, 0.15);
+}
+
+.hub__card:disabled {
+  opacity: 0.45;
+}
+
+.hub__card--nightShift {
+  border-color: rgba(229, 72, 77, 0.45);
+}
+
+.hub__icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--c-accent);
+}
+
+.hub__card-title {
+  margin-top: var(--space-1);
+  font-family: var(--font-title);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.hub__card-note {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--c-text-dim);
+}
+
+.hub__cost {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-3);
+  font-size: 0.75rem;
+  color: var(--c-accent);
+}
+
+.hub__sheet {
+  position: absolute;
+  inset: calc(-1 * var(--space-4));
+  z-index: 15;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hub__sheet-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4) calc(var(--safe-bottom) + var(--space-4));
+  border-radius: 18px 18px 0 0;
+  background: var(--c-surface);
+}
+
+.hub__sheet-body h3 {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+}
+
+.hub__sheet-body p {
+  margin: 0 0 var(--space-2);
+  color: var(--c-text-dim);
+}

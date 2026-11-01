@@ -38,9 +38,15 @@ export function createInitialState(story: Story, chapterId?: string): GameState 
     completedChapters: [],
     choiceLog: [],
     lastMiniGame: null,
+    hub: { seen: [], radioDay: 0, nightShiftDay: 0 },
     events: [],
   };
   return enterNode(story, blank, chapter.startNode);
+}
+
+/** Eski sürümlerden gelen kayıtlarda sonradan eklenen alanları tamamlar. */
+export function normalizeState(state: GameState): GameState {
+  return state.hub ? state : { ...state, hub: { seen: [], radioDay: 0, nightShiftDay: 0 } };
 }
 
 /** Bir bölümü baştan başlatır (bölüm geçişi ya da kontrol noktasından yeniden oynama). */

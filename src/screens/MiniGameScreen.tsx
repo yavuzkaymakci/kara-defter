@@ -1,5 +1,20 @@
-import { PlaceholderScreen } from '../components/PlaceholderScreen';
+import { MiniGameHost } from '../minigames/MiniGameHost';
+import { useGameStore } from '../state/gameStore';
 
+/** Geliştirici menüsünden doğrudan açılan mini oyun denemesi (8.6). */
 export function MiniGameScreen() {
-  return <PlaceholderScreen title="Mini Oyun" note="Mini oyunlar 5. aşamadan itibaren gelecek." />;
+  const sandbox = useGameStore((s) => s.sandbox);
+  const openSandbox = useGameStore((s) => s.openSandbox);
+  if (!sandbox) return null;
+  return (
+    <div className="screen no-touch">
+      <MiniGameHost
+        key={`${sandbox.type}-${sandbox.difficulty}-${JSON.stringify(sandbox.params ?? {})}`}
+        type={sandbox.type}
+        difficulty={sandbox.difficulty}
+        params={sandbox.params}
+        onComplete={() => openSandbox(null)}
+      />
+    </div>
+  );
 }

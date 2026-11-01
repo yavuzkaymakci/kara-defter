@@ -179,6 +179,27 @@ describe('validateContent', () => {
     expect(validateContent(testFiles(), { backgroundKeys: ['door'] }).errors).toEqual([]);
   });
 
+  it('Hub olaylarını ve defter açılma koşullarını denetler', () => {
+    const files: ContentFile[] = [
+      ...testFiles(),
+      {
+        path: 'hub_events.json',
+        data: {
+          hubEvents: [
+            { id: 'a', action: 'info', title: 'A', text: 'a', effects: [{ type: 'stat', key: 'para', add: 1 }] },
+            { id: 'a', action: 'tv', title: 'B', text: 'b', speaker: 'hayalet' },
+            { id: 'c', action: 'radio', title: 'C', text: 'c', conditions: [{ type: 'flag', key: 'deal_with_kenan' }] },
+          ],
+        },
+      },
+    ];
+    const errors = validateContent(files).errors.map((e) => e.message);
+    expect(errors).toContain('Geçersiz stat anahtarı: para');
+    expect(errors).toContain("Yinelenen Hub olayı id'si: a");
+    expect(errors).toContain('Geçersiz Hub aksiyonu: tv');
+    expect(errors).toContain('Bilinmeyen konuşmacı: hayalet');
+  });
+
   it('boş içerikte hata vermez', () => {
     expect(messages([]).errors).toEqual([]);
   });

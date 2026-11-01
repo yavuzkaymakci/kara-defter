@@ -1,0 +1,148 @@
+{
+  "id": "s1c07",
+  "title": "Asansör",
+  "startDay": 20,
+  "startNode": "c07_job",
+  "nodes": {
+    "c07_job": {
+      "id": "c07_job",
+      "text": "Kenan bir plazaya zarf götürmeni istiyor. Otuz ikinci kat. \"Açarsan kolunu kırarım,\" diyor. Açmıyorsun.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "told_kenan" }],
+          "text": "Sandalyeleri anlattığından beri Kenan sana küçük işler veriyor. Bugün bir plazaya zarf. Otuz ikinci kat. \"Açma,\" diyor."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "kept_secret" }],
+          "text": "Kenan sana hâlâ şüpheyle bakıyor ama işini veriyor: bir plazaya zarf. Otuz ikinci kat. \"Açarsan anlarım,\" diyor."
+        }
+      ],
+      "background": "plaza",
+      "mood": "calm",
+      "next": "c07_elevator"
+    },
+    "c07_elevator": {
+      "id": "c07_elevator",
+      "text": "Asansörde bir adam daha var. Takım elbise, şemsiye. Dışarıda yağmur var ama şemsiye kuru. On yedinci katta asansör sarsılıp duruyor.",
+      "background": "elevator",
+      "mood": "calm",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "next": "c07_stuck"
+    },
+    "c07_stuck": {
+      "id": "c07_stuck",
+      "text": "Işıklar sönüp kırmızıya dönüyor. Alarm düğmesi çalışmıyor. Adam hiç telaşlanmadan şemsiyesine yaslanıyor.",
+      "background": "elevator",
+      "mood": "tense",
+      "next": "c07_stranger1"
+    },
+    "c07_stranger1": {
+      "id": "c07_stranger1",
+      "speaker": "stranger",
+      "text": "Ege. Yirmi iki yaşında. Annesini hiç tanımadı. Abisi otuz gün önce değil, otuz bir gün önce kayboldu. Bir günü saymayı unuttun.",
+      "background": "elevator",
+      "mood": "mystery",
+      "next": "c07_stranger2"
+    },
+    "c07_stranger2": {
+      "id": "c07_stranger2",
+      "speaker": "stranger",
+      "text": "Korkma. Seni tanıyorum, çünkü herkesi tanımam gerekiyor. Yirmi dakikamız var. Bir tek soru soracağım.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "met_aksoy" }],
+          "text": "Korkma. Aksoy'un elini sıktın; cesurca, aptalca. Yirmi dakikamız var. Bir tek soru soracağım."
+        }
+      ],
+      "background": "elevator",
+      "mood": "mystery",
+      "next": "c07_question"
+    },
+    "c07_question": {
+      "id": "c07_question",
+      "speaker": "stranger",
+      "text": "Bir gün ya kardeşini ya da bu şehri kurtarabileceksin. İkisini birden değil. Hangisi?",
+      "background": "elevator",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "warning" }],
+      "timer": { "seconds": 15, "timeoutChoiceId": "silence" },
+      "choices": [
+        {
+          "id": "brother",
+          "text": "Kardeşimi.",
+          "effects": [
+            { "type": "flag", "key": "elevator_answer", "value": "brother" },
+            { "type": "remember", "text": "Asansördeki adam cevabını unutmayacak." }
+          ],
+          "next": "c07_after"
+        },
+        {
+          "id": "city",
+          "text": "Şehri.",
+          "effects": [
+            { "type": "flag", "key": "elevator_answer", "value": "city" },
+            { "type": "remember", "text": "Asansördeki adam cevabını unutmayacak." }
+          ],
+          "next": "c07_after"
+        },
+        {
+          "id": "silence",
+          "text": "...",
+          "effects": [
+            { "type": "flag", "key": "elevator_answer", "value": "silence" },
+            { "type": "remember", "text": "Sustun. Bu da bir cevaptı." }
+          ],
+          "next": "c07_after"
+        }
+      ]
+    },
+    "c07_after": {
+      "id": "c07_after",
+      "speaker": "stranger",
+      "text": "Peki.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "elevator_answer", "equals": "brother" }],
+          "text": "Herkes önce bunu söyler. Sonra şehir gelir, kapıyı çalar. Bakalım sen açacak mısın."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "elevator_answer", "equals": "city" }],
+          "text": "Şehir. Kardeşin bunu hiç duymasın. Ya da duysun. Belki zaten biliyordur."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "elevator_answer", "equals": "silence" }],
+          "text": "Susmak da seçmektir. En pahalısı. Bunu da yazacağım."
+        }
+      ],
+      "background": "elevator",
+      "mood": "mystery",
+      "next": "c07_open"
+    },
+    "c07_open": {
+      "id": "c07_open",
+      "text": "Asansör sarsılıp yeniden çalışıyor. Kapılar açılıyor. Dönüp bakıyorsun. Asansörde kimse yok.",
+      "background": "elevator",
+      "mood": "mystery",
+      "next": "c07_camera"
+    },
+    "c07_camera": {
+      "id": "c07_camera",
+      "text": "Güvenlik görevlisi kamera kaydını gösteriyor: asansöre tek başına biniyorsun. Yirmi dakika boyunca boşluğa konuşuyorsun.",
+      "background": "plaza",
+      "mood": "mystery",
+      "next": "c07_ticket"
+    },
+    "c07_ticket": {
+      "id": "c07_ticket",
+      "text": "Gece ceketini asarken cebinden bir şey düşüyor. Kimsenin koyduğunu görmediğin bir vapur bileti: \"03.00 — İsim: Ege.\"",
+      "background": "home_night",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "notebook", "entryId": "nb_ferry_ticket" },
+        { "type": "haptic", "style": "warning" }
+      ],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    }
+  }
+}

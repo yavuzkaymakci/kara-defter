@@ -1,0 +1,38 @@
+.msgcard {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-4) var(--space-4) calc(var(--safe-bottom) + var(--space-4));
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.msgcard__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5) var(--space-4) var(--space-4);
+  border: 1px solid rgba(242, 153, 74, 0.35);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.msgcard__title {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.msgcard__speaker {
+  font-weight: 700;
+}
+
+.msgcard__body p {
+  margin: 0 0 var(--space-3);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}

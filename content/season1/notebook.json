@@ -1,10 +1,128 @@
 {
   "entries": [
     {
-      "id": "demo_page",
-      "title": "Deneme sayfası",
-      "date": "—",
-      "text": "Bu giriş deneme bölümü içindir; 4. aşamada gerçek defter girişleriyle değiştirilecek."
+      "id": "nb_last_page",
+      "title": "Son sayfa",
+      "date": "30 gün sonra",
+      "text": "Ege. Altında tek kelime yok, sadece tarih. Mürekkep, diğer sayfalardakinden daha taze."
+    },
+    {
+      "id": "nb_radio_date",
+      "title": "Radyodaki tarih",
+      "date": "?",
+      "text": "Kerem'in sesi gelecekten bir tarih okudu. Defterde o tarihte henüz kimse yok. Henüz."
+    },
+    {
+      "id": "nb_hasan",
+      "title": "Hasan Usta",
+      "date": "İki yıl önce",
+      "text": "Mahallenin tamircisi. O sabah dükkânını açmadı. Adının yanında küçük, mürekkeple çizilmiş bir çapa."
+    },
+    {
+      "id": "nb_container_a",
+      "title": "Çekmecedeki kâğıt",
+      "text": "Hasan'ın gizli çekmecesinden: \"47\". Bir konteyner numarasının başı olabilir. Limandaki mavilerin hepsi böyle başlıyor."
+    },
+    {
+      "id": "nb_leyla",
+      "title": "Leyla Aras",
+      "date": "Tarih yok",
+      "text": "Gazeteci. Kurul diye bir yapının peşinde. Defterde adı yok. Henüz yok. Bunu ona söylemedin."
+    },
+    {
+      "id": "nb_thirteen",
+      "title": "On üç sandalye",
+      "date": "18'i",
+      "text": "Aksoy'un fısıltısı: masadaki on üç sandalyeden biri boşaldı. Yerine kimin oturacağına ayın on sekizinde karar verilecek."
+    },
+    {
+      "id": "nb_container_b",
+      "title": "Hasan'ın evindeki kâğıt",
+      "text": "Çerçevenin arkasından: numaranın devamı. 47 ile birleşince eksik tek bir parça kalıyor."
+    },
+    {
+      "id": "nb_three_names",
+      "title": "Yedi dakika",
+      "date": "18'i, 23.40",
+      "text": "Kesintide kaybolan üç kişi. Üçünün adı da defterde, aynı tarihle. Tahmin değil bu. Bir liste."
+    },
+    {
+      "id": "nb_ferry_ticket",
+      "title": "Vapur bileti",
+      "date": "03.00",
+      "text": "Cebinde bulduğun bilet. Üstünde senin adın. Hangi iskeleden, hangi gün, yazmıyor."
+    },
+    {
+      "id": "nb_container_full",
+      "title": "Konteyner",
+      "text": "47 ile başlayan, 780 ile biten. Vinç üçün altında. Kerem'in sesi: \"Orada her şey var.\""
+    },
+    {
+      "id": "nb_ferry_passengers",
+      "title": "Yolcular",
+      "date": "03.00",
+      "text": "Vapurdaki yüzler defterdeki isimlerdi. Hiçbiri konuşmadı. Vapur kalktığı iskeleye döndü ve kayboldu."
+    },
+    {
+      "id": "nb_nevra",
+      "title": "Nevra Kaya",
+      "date": "Otuz yıl önce?",
+      "text": "Bebeklik fotoğrafının arkasındaki isim. Tanımıyorsun. Ama bu isim seni tanıyor gibi."
+    },
+    {
+      "id": "nb_old_port",
+      "title": "1987 — Liman",
+      "date": "1987",
+      "text": "Defterin ilk sayfalarından: limanın ilk vinçleri kurulmadan önceki bir tarih. Yanında on üç isim, hepsinin üstü çizili.",
+      "hubUnlock": { "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 5 }] }
+    },
+    {
+      "id": "nb_rich_overnight",
+      "title": "Bir gecede",
+      "date": "Altı yıl önce",
+      "text": "Selim Demirtaş. Bir taksiciydi. Tarihten bir hafta sonra sahil şeridinde üç arsası vardı. Şimdi belediye meclisinde.",
+      "hubUnlock": { "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 6 }] }
+    },
+    {
+      "id": "nb_hasan_note",
+      "title": "Hasan'ın notu",
+      "text": "Kâğıdın arkasında, kurşun kalemle: \"Bulduğun yerde bırak.\" Hasan bunu kime yazmıştı?",
+      "hubUnlock": { "conditions": [{ "type": "flag", "key": "clue_container_a" }] }
+    },
+    {
+      "id": "nb_split_pages",
+      "title": "Ayırdığın sayfalar",
+      "text": "Yırttığın sayfaların arkasında, sırt kısmında gizlenmiş bir satır: \"Defteri bölen, kaderi de böler.\"",
+      "hubUnlock": { "conditions": [{ "type": "flag", "key": "notebook_split" }] }
+    },
+    {
+      "id": "nb_margin",
+      "title": "Kenardaki yazı",
+      "text": "Bir sayfanın kenarında Kerem'in el yazısı: \"Sırayı değiştirebilirsin. Ama silemezsin.\"",
+      "hubUnlock": { "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 11 }] }
+    },
+    {
+      "id": "nb_aksoy_1994",
+      "title": "M. Aksoy",
+      "date": "1994",
+      "text": "Adının yanında bir tarih ve bir kelime: \"Oturdu.\" Hangi sandalyeye, yazmıyor.",
+      "hubUnlock": {
+        "conditions": [
+          {
+            "type": "any",
+            "conditions": [
+              { "type": "flag", "key": "met_aksoy" },
+              { "type": "stat", "key": "day", "op": ">=", "value": 16 }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "nb_back_cover",
+      "title": "Arka kapak",
+      "text": "Deri astarın altında bir şey var. Kesip açıyorsun: boş bir sayfa. Ama ışığa tutunca, silinmiş bir isim: senin.",
+      "hubUnlock": { "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 19 }] }
     }
   ]
 }

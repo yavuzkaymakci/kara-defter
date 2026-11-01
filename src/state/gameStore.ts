@@ -1,16 +1,17 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { story } from '../content/story';
-import { findChapter, nextChapterId } from '../engine/story';
+import * as hub from '../engine/hub';
+import { findChapter } from '../engine/story';
 import {
   advance as engineAdvance,
   choose as engineChoose,
   clearEvents,
   createInitialState,
+  normalizeState,
   resolveMiniGame as engineResolveMiniGame,
-  startChapter,
 } from '../engine/storyEngine';
-import type { GameState, MiniGameResult } from '../engine/types';
+import type { GameState, MiniGameResult, MiniGameType } from '../engine/types';
 
 export type ScreenId =
   | 'menu'
@@ -38,6 +39,13 @@ export interface SaveSlot {
 
 export const SLOT_COUNT = 3;
 
+/** Geliştirici menüsünden doğrudan açılan mini oyun. */
+export interface Sandbox {
+  type: MiniGameType;
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  params?: Record<string, unknown>;
+}
+
 interface GameStore {
   screen: ScreenId;
   settings: Settings;
@@ -61,6 +69,17 @@ interface GameStore {
   consumeEvents: () => void;
   /** Geliştirici menüsü için doğrudan durum değişikliği. */
   debugSetGame: (update: (game: GameState) => GameState) => void;
+  sandbox: Sandbox | null;
+  openSandbox: (sandbox: Sandbox | null) => void;
+
+  // Gün Merkezi (Hub)
+  hubWork: (result: MiniGameResult, score: number, night: boolean) => void;
+  hubInfo: () => void;
+  hubNotebook: () => void;
+  hubPay: (amount: number) => void;
+  hubRest: () => void;
+  hubRadio: () => void;
+  hubEndDay: () => void;
 }
 
 const defaultSettings: Settings = { textSpeed: 'normal', haptics: true };
@@ -97,6 +116,7 @@ export const useGameStore = create<GameStore>()(
         game: null,
         autosave: null,
         slots: emptySlots(),
+        sandbox: null,
 
         navigate: (screen) => set({ screen }),
         updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
@@ -105,7 +125,7 @@ export const useGameStore = create<GameStore>()(
         newGame: () => set({ ...withAutosave(createInitialState(story)), screen: 'story' }),
         continueGame: () => {
           const save = get().autosave;
-          if (save) set({ game: save.data, screen: 'story' });
+          if (save) set({ game: normalizeState(save.data), screen: 'story' });
         },
         choose: (choiceId, timedOut = false) => step((g) => engineChoose(story, g, choiceId, { timedOut })),
         advance: () => step((g) => engineAdvance(story, g)),
@@ -113,15 +133,23 @@ export const useGameStore = create<GameStore>()(
         continueAfterChapter: () => {
           const game = get().game;
           if (!game) return;
-          const next = nextChapterId(story, game.chapterId);
-          if (next) step((g) => startChapter(story, g, next));
-          else set({ screen: 'menu' });
+          if (!hub.hubSummary(story, game).nextChapter) return set({ screen: 'menu' });
+          step((g) => hub.afterChapterEnd(story, g));
         },
         consumeEvents: () => {
           const game = get().game;
           if (game?.events.length) set({ game: clearEvents(game) });
         },
         debugSetGame: (update) => step(update),
+        openSandbox: (sandbox) => set({ sandbox, screen: sandbox ? 'minigame' : 'menu' }),
+
+        hubWork: (result, score, night) => step((g) => hub.doWork(g, result, score, night)),
+        hubInfo: () => step((g) => hub.gatherInfo(story, g)),
+        hubNotebook: () => step((g) => hub.inspectNotebook(story, g)),
+        hubPay: (amount) => step((g) => hub.payDebt(g, amount)),
+        hubRest: () => step((g) => hub.rest(g)),
+        hubRadio: () => step((g) => hub.listenRadio(story, g)),
+        hubEndDay: () => step((g) => hub.endDay(story, g)),
       };
     },
     {

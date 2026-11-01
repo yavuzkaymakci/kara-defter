@@ -2,7 +2,7 @@
 // JSON şemaya güvenmez; her alanı tek tek denetler ki bozuk içerik çalışma zamanına ulaşmasın.
 
 import { collectFlagKeys } from './conditions';
-import { HEAT_OVERFLOW_SUFFIX, isChapterData, isCharactersData, isNotebookData, type ContentFile } from './story';
+import { HEAT_OVERFLOW_SUFFIX, isChapterData, isCharactersData, isHubEventsData, isNotebookData, type ContentFile } from './story';
 import {
   COMPARE_OPS,
   MINIGAME_TYPES,
@@ -60,6 +60,8 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   const chapters: { file: string; ch: Chapter }[] = [];
   const notebookIds = new Set<string>();
   const characterIds = new Set<string>();
+  /** Koşul/etki denetimi düğümlerden sonra yapılır (flag tabloları o zaman hazır). */
+  const deferred: (() => void)[] = [];
   for (const f of files) {
     if (isChapterData(f.data)) {
       chapters.push({ file: f.path, ch: f.data });
@@ -77,10 +79,34 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
           add('error', f.path, `entries[${i}]`, `Yinelenen defter girişi id'si: ${e.id}`);
         } else {
           notebookIds.add(e.id);
+          const unlock = e.hubUnlock;
+          if (unlock !== undefined) {
+            if (!isObj(unlock)) add('error', f.path, `entries[${i}]`, 'hubUnlock bir nesne olmalı.');
+            else deferred.push(() => checkConditions(unlock.conditions, f.path, `defter › ${String(e.id)}`));
+          }
         }
       });
+    } else if (isHubEventsData(f.data)) {
+      const ids = new Set<string>();
+      f.data.hubEvents.forEach((ev: unknown, i) => {
+        const where = `hubEvents[${i}]`;
+        if (!isObj(ev) || !isStr(ev.id) || !isStr(ev.title) || !isStr(ev.text)) {
+          return add('error', f.path, where, 'Hub olayı id, title ve text içermeli.');
+        }
+        if (ids.has(ev.id)) add('error', f.path, where, `Yinelenen Hub olayı id'si: ${ev.id}`);
+        ids.add(ev.id);
+        if (ev.action !== 'info' && ev.action !== 'radio') add('error', f.path, ev.id, `Geçersiz Hub aksiyonu: ${String(ev.action)}`);
+        if (ev.weight !== undefined && (!isNum(ev.weight) || ev.weight <= 0)) add('error', f.path, ev.id, 'weight pozitif olmalı.');
+        if (ev.text.length > MAX_NODE_TEXT) add('warning', f.path, ev.id, `Metin uzun (${ev.text.length} > ${MAX_NODE_TEXT} karakter).`);
+        deferred.push(() => {
+          const w = `hub › ${String(ev.id)}`;
+          if (ev.speaker !== undefined && !characterIds.has(ev.speaker as string)) add('error', f.path, w, `Bilinmeyen konuşmacı: ${String(ev.speaker)}`);
+          checkConditions(ev.conditions, f.path, w);
+          checkEffects(ev.effects, f.path, w);
+        });
+      });
     } else {
-      add('error', f.path, '', 'Tanınmayan içerik dosyası: bölüm (startNode + nodes) ya da defter (entries) olmalı.');
+      add('error', f.path, '', 'Tanınmayan içerik dosyası: bölüm, defter, karakter ya da Hub olayları olmalı.');
     }
   }
 
@@ -318,6 +344,8 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
     if (overflowCount > 1) add('error', file, ch.id, `Bölümde birden fazla ${HEAT_OVERFLOW_SUFFIX} düğümü var.`);
   }
 
+  for (const check of deferred) check();
+
   // --- Ulaşılabilirlik -------------------------------------------------------
   const reach = (roots: string[]) => {
     const seen = new Set<string>();
@@ -347,7 +375,7 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   // --- Flag tutarlılığı (uyarı) ----------------------------------------------
   const codeWritten = new Set(options.codeWrittenFlags ?? []);
   const codeRead = new Set(options.codeReadFlags ?? []);
-  const locate = (where: string) => nodeFile.get(where.split(' › ')[1] ?? '') ?? '';
+  const locate = (where: string) => nodeFile.get(where.split(' › ')[1] ?? '') ?? (where.startsWith('hub') ? 'hub_events.json' : '');
   for (const [key, where] of flagsWritten) {
     if (!flagsRead.has(key) && !codeRead.has(key)) add('warning', locate(where), where, `Flag yazılıyor ama hiç okunmuyor: ${key}`);
   }

@@ -1,0 +1,232 @@
+{
+  "id": "s1c08",
+  "title": "Sinyal",
+  "startDay": 22,
+  "startNode": "c08_static",
+  "nodes": {
+    "c08_static": {
+      "id": "c08_static",
+      "text": "Radyo üç gecedir sadece parazit veriyor. Arada bir kelime, bir nefes. Kerem bir şey söylemeye çalışıyor ama ses gelmiyor.",
+      "background": "radio_night",
+      "mood": "mystery",
+      "next": "c08_tune"
+    },
+    "c08_tune": {
+      "id": "c08_tune",
+      "text": "Elinde numaranın sadece başı var: 47. Gerisini radyo biliyor. Kadranı çevirmeye başlıyorsun.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "clue_container_b" }],
+          "text": "Elinde iki parça var: 47 ve Hasan'ın evinden çıkan kâğıt. Eksik olanı radyo biliyor. Kadranı çevirmeye başlıyorsun."
+        }
+      ],
+      "background": "radio_night",
+      "mood": "tense",
+      "minigame": {
+        "type": "frequency",
+        "difficulty": 3,
+        "outcomes": { "success": "c08_signal_success", "partial": "c08_signal_partial", "fail": "c08_signal_fail" }
+      }
+    },
+    "c08_signal_success": {
+      "id": "c08_signal_success",
+      "speaker": "radio",
+      "text": "...yedi, sekiz, sıfır. Konteyner bu, Ege. Kırk yedi ile başlayan. Vinç üçün altında. Orada her şey var. Her şey.",
+      "background": "radio_night",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "flag", "key": "container_number", "value": true },
+        { "type": "notebook", "entryId": "nb_container_full" },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "c08_wrong"
+    },
+    "c08_signal_partial": {
+      "id": "c08_signal_partial",
+      "speaker": "radio",
+      "text": "...kırk yedi... vinç üç... yedi, sekiz... sıfır mı, altı mı? Ses kopuyor ama yeterince duydun.",
+      "background": "radio_night",
+      "mood": "mystery",
+      "onEnter": [
+        { "type": "flag", "key": "container_number", "value": true },
+        { "type": "notebook", "entryId": "nb_container_full" }
+      ],
+      "next": "c08_wrong"
+    },
+    "c08_signal_fail": {
+      "id": "c08_signal_fail",
+      "text": "Sinyali tutamıyorsun. Sadece birkaç kelime: \"...kırk yedi... mavi... vinç üç...\" Sonra uzun bir sessizlik.",
+      "background": "radio_night",
+      "mood": "tense",
+      "next": "c08_wrong"
+    },
+    "c08_wrong": {
+      "id": "c08_wrong",
+      "text": "Konuşmanın ortasında bir an, ses değişiyor. Daha yaşlı, daha yorgun. Kerem'in sesine hiç benzemiyor. Sonra yine Kerem.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "elevator_answer", "equals": "brother" }],
+          "text": "Bir an ses değişiyor. Daha yaşlı, daha yorgun: \"Kardeşini seçtin, değil mi?\" Sonra yine Kerem, sanki hiçbir şey olmamış gibi."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "elevator_answer", "equals": "city" }],
+          "text": "Bir an ses değişiyor. Daha yaşlı, daha yorgun: \"Şehri seçtin. Hep öyle yaparsın.\" Sonra yine Kerem, sanki hiçbir şey olmamış gibi."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "elevator_answer", "equals": "silence" }],
+          "text": "Bir an ses değişiyor. Daha yaşlı, daha yorgun: \"Yine sustun.\" Sonra yine Kerem, sanki hiçbir şey olmamış gibi."
+        }
+      ],
+      "background": "radio_night",
+      "mood": "mystery",
+      "onEnter": [{ "type": "haptic", "style": "warning" }],
+      "next": "c08_ferry_choice"
+    },
+    "c08_ferry_choice": {
+      "id": "c08_ferry_choice",
+      "text": "Saat 02.30. Cebinde o vapur bileti: 03.00. İskele on dakika uzakta.",
+      "background": "home_night",
+      "mood": "tense",
+      "choices": [
+        {
+          "id": "go",
+          "text": "İskeleye git",
+          "effects": [
+            { "type": "flag", "key": "took_ferry", "value": true },
+            { "type": "remember", "text": "O vapura bindin." }
+          ],
+          "next": "c08_ferry1"
+        },
+        { "id": "stay", "text": "Gitme. Kapıyı kilitle.", "next": "c08_stay" }
+      ]
+    },
+    "c08_ferry1": {
+      "id": "c08_ferry1",
+      "text": "İskelede tek bir vapur. Kimse biletine bakmıyor. Vapur kalkıyor. Sis o kadar yoğun ki burnunun ucunu göremiyorsun.",
+      "background": "ferry_fog",
+      "mood": "mystery",
+      "next": "c08_ferry2"
+    },
+    "c08_ferry2": {
+      "id": "c08_ferry2",
+      "text": "Yolcular sessiz. Yüzlerine bakıyorsun: defterdeki isimler. Hasan Usta da orada. Hiçbiri konuşmuyor, hiçbiri sana bakmıyor.",
+      "background": "ferry_fog",
+      "mood": "mystery",
+      "onEnter": [{ "type": "haptic", "style": "light" }],
+      "next": "c08_ferry3"
+    },
+    "c08_ferry3": {
+      "id": "c08_ferry3",
+      "text": "Yirmi dakika sonra vapur yanaşıyor. Kalktığı iskeleye. Kıyıya çıkıp döndüğünde vapur yok. İskele boş.",
+      "background": "ferry_fog",
+      "mood": "mystery",
+      "onEnter": [{ "type": "notebook", "entryId": "nb_ferry_passengers" }],
+      "next": "c08_days"
+    },
+    "c08_stay": {
+      "id": "c08_stay",
+      "text": "Bileti çekmeceye koyup kapıyı kilitliyorsun. 03.00'te uzaktan bir vapur düdüğü geliyor. Uzun, yalnız. Sonra hiçbir şey.",
+      "background": "home_night",
+      "mood": "mystery",
+      "next": "c08_days"
+    },
+    "c08_days": {
+      "id": "c08_days",
+      "text": "İki gün. Kerem'in sesi hâlâ kulaklarında. Bu iki günü nasıl geçireceksin?",
+      "background": "port_day",
+      "mood": "calm",
+      "onEnter": [{ "type": "advanceDay", "days": 1 }],
+      "choices": [
+        {
+          "id": "work",
+          "text": "Limanda çift vardiya",
+          "effects": [
+            { "type": "stat", "key": "money", "add": 30000 },
+            { "type": "stat", "key": "heat", "add": 5 }
+          ],
+          "next": "c08_d_work"
+        },
+        {
+          "id": "search",
+          "text": "Leyla'yla Kerem'in izini sür",
+          "effects": [
+            { "type": "relation", "key": "leyla_trust", "add": 5 },
+            { "type": "stat", "key": "rep_street", "add": 5 }
+          ],
+          "next": "c08_d_search"
+        },
+        {
+          "id": "nil",
+          "text": "Nil'in yanında kal",
+          "effects": [
+            { "type": "relation", "key": "nil_trust", "add": 10 },
+            { "type": "stat", "key": "heat", "add": -15 }
+          ],
+          "next": "c08_d_nil"
+        }
+      ]
+    },
+    "c08_d_work": {
+      "id": "c08_d_work",
+      "text": "İki gün boyunca vinçlerin gölgesinden çıkmıyorsun. Kolların ağrıyor, cebin doluyor.",
+      "background": "port_day",
+      "mood": "calm",
+      "onEnter": [{ "type": "advanceDay", "days": 1 }],
+      "next": "c08_call"
+    },
+    "c08_d_search": {
+      "id": "c08_d_search",
+      "text": "Leyla'yla eski matbaada buluşuyorsunuz. Kerem'in son haftasını adım adım çiziyorsunuz. Her adım limana çıkıyor.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "leyla_used" }],
+          "text": "Leyla'ya yine yarım gerçekler anlatıyorsun. O yine her şeyi kâğıda geçiriyor. Kerem'in son haftası, adım adım. Her adım limana çıkıyor."
+        }
+      ],
+      "background": "street_night",
+      "mood": "mystery",
+      "onEnter": [{ "type": "advanceDay", "days": 1 }],
+      "next": "c08_call"
+    },
+    "c08_d_nil": {
+      "id": "c08_d_nil",
+      "speaker": "nil",
+      "text": "Bir gün bunların hepsi bitince deniz kenarına gideriz. Hiçbir şey yapmayız. Sadece otururuz.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "notebook_nil" }],
+          "text": "Defterin hâlâ depoda, merak etme. Bir gün bunların hepsi bitince deniz kenarına gideriz. Sadece otururuz."
+        }
+      ],
+      "background": "neighborhood_day",
+      "mood": "calm",
+      "onEnter": [{ "type": "advanceDay", "days": 1 }],
+      "next": "c08_call"
+    },
+    "c08_call": {
+      "id": "c08_call",
+      "speaker": "kenan",
+      "text": "Patron süreyi kısalttı. Uzatma yok, faiz dondurma yok, pazarlık yok. Beş günün kaldı, evlat. Beş.",
+      "background": "home_night",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "advanceDay", "days": 1 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    },
+    "c08_heat_overflow": {
+      "id": "c08_heat_overflow",
+      "text": "Gece kapına dayanıyorlar. Kimin adamları olduklarını söylemiyorlar. Evi talan edip gidiyorlar. Defter yerinde. Paranın bir kısmı değil.",
+      "background": "home_night",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "set": 50 },
+        { "type": "stat", "key": "money", "add": -8000 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "@resume"
+    }
+  }
+}

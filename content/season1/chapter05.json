@@ -1,0 +1,185 @@
+{
+  "id": "s1c05",
+  "title": "Masa",
+  "startDay": 13,
+  "startNode": "c05_call",
+  "nodes": {
+    "c05_call": {
+      "id": "c05_call",
+      "speaker": "kenan",
+      "text": "Yarın akşam boş musun? Boş olsan da olmasan da, boşsun. Bir iş var. Borcuna iyi gelecek türden.",
+      "background": "home_morning",
+      "mood": "tense",
+      "next": "c05_kenan"
+    },
+    "c05_kenan": {
+      "id": "c05_kenan",
+      "speaker": "kenan",
+      "text": "Limanın arkasında bir kumar masası var. Büyük adamlar oynar. Sen kulağını aç. Ne duyarsan bana getir, borcundan düşerim.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "deal_with_kenan" }],
+          "text": "Anlaşmamızı unutmadım, evlat. Şimdi bir iyilik sırası. Limanın arkasında bir kumar masası var. Ne duyarsan bana getir, borcundan düşerim."
+        }
+      ],
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c05_kenan2"
+    },
+    "c05_kenan2": {
+      "id": "c05_kenan2",
+      "speaker": "kenan",
+      "text": "Masada oyun pazarlıktır. Oynamazsan seni oturtmazlar. Kaybetmemeye çalış. Benim paramla oynuyorsun.",
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c05_den"
+    },
+    "c05_den": {
+      "id": "c05_den",
+      "text": "Ertesi gece. Duman, viski, kadife. Masanın başında beyaz saçlı, sakin bir adam: Mehmet Aksoy. Herkes ona bakmadan konuşuyor.",
+      "background": "gambling_den",
+      "mood": "tense",
+      "onEnter": [{ "type": "advanceDay", "days": 1 }],
+      "next": "c05_table"
+    },
+    "c05_table": {
+      "id": "c05_table",
+      "text": "Kartlar dağıtılıyor. Karşındaki adamın gözleri, sabrı ve iştahı. Doğru anı beklemelisin.",
+      "background": "gambling_den",
+      "mood": "tense",
+      "minigame": {
+        "type": "negotiation",
+        "difficulty": 3,
+        "outcomes": { "success": "c05_table_success", "partial": "c05_table_partial", "fail": "c05_table_fail" }
+      }
+    },
+    "c05_table_success": {
+      "id": "c05_table_success",
+      "text": "Üç el üst üste. Karşındaki adam kartlarını atıp sana uzun uzun bakıyor. Masada sessizlik. Aksoy ilk kez başını kaldırıyor.",
+      "background": "gambling_den",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": 40000 },
+        { "type": "stat", "key": "rep_street", "add": 5 }
+      ],
+      "next": "c05_hear"
+    },
+    "c05_table_partial": {
+      "id": "c05_table_partial",
+      "text": "Biraz kazanıp biraz kaybediyorsun. Kimsenin dikkatini çekmiyorsun. Belki de en iyisi bu.",
+      "background": "gambling_den",
+      "mood": "tense",
+      "onEnter": [{ "type": "stat", "key": "money", "add": 10000 }],
+      "next": "c05_hear"
+    },
+    "c05_table_fail": {
+      "id": "c05_table_fail",
+      "text": "Blöfün ilk elde patlıyor. Masada kahkahalar. Kenan'ın parası başkasının önüne kayıyor. Bunu sana ödetecek.",
+      "background": "gambling_den",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "debt", "add": 10000 },
+        { "type": "relation", "key": "kenan_trust", "add": -5 }
+      ],
+      "next": "c05_hear"
+    },
+    "c05_hear": {
+      "id": "c05_hear",
+      "text": "Arada Aksoy yanındakine fısıldıyor: \"Masadaki on üç sandalyeden biri boşaldı. Kimin oturacağına ayın on sekizinde karar verilecek.\"",
+      "background": "gambling_den",
+      "mood": "mystery",
+      "onEnter": [{ "type": "notebook", "entryId": "nb_thirteen" }],
+      "next": "c05_choice"
+    },
+    "c05_choice": {
+      "id": "c05_choice",
+      "text": "Masadan kalkıyorsun. Duyduğun şey cebinde bir taş gibi. Ne yapacaksın?",
+      "background": "gambling_den",
+      "mood": "tense",
+      "choices": [
+        {
+          "id": "tell",
+          "text": "Kenan'a anlat",
+          "effects": [
+            { "type": "relation", "key": "kenan_trust", "add": 10 },
+            { "type": "stat", "key": "debt", "add": -100000 },
+            { "type": "flag", "key": "told_kenan", "value": true },
+            { "type": "remember", "text": "Kenan'a sandalyeleri anlattın." }
+          ],
+          "next": "c05_tell"
+        },
+        {
+          "id": "keep",
+          "text": "Kendine sakla",
+          "effects": [
+            { "type": "relation", "key": "kenan_trust", "add": -3 },
+            { "type": "flag", "key": "kept_secret", "value": true },
+            { "type": "remember", "text": "On üç sandalyeyi kendine sakladın." }
+          ],
+          "next": "c05_keep"
+        },
+        {
+          "id": "aksoy",
+          "text": "Mehmet Aksoy'a kendini tanıt",
+          "effects": [
+            { "type": "stat", "key": "heat", "add": 15 },
+            { "type": "flag", "key": "met_aksoy", "value": true },
+            { "type": "remember", "text": "Aksoy artık yüzünü biliyor." }
+          ],
+          "next": "c05_aksoy"
+        }
+      ]
+    },
+    "c05_tell": {
+      "id": "c05_tell",
+      "text": "On üç sandalye... Kenan'ın yüzü bembeyaz oluyor. \"Bunu bir daha kimseye söyleme. Borcundan yüz bin düştüm. Şimdi git.\"",
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c05_home"
+    },
+    "c05_keep": {
+      "id": "c05_keep",
+      "text": "Kenan'a \"Kimse bir şey konuşmadı\" diyorsun. Omuz silkiyor. Ama gözleri yüzünde biraz fazla kalıyor.",
+      "background": "street_night",
+      "mood": "tense",
+      "next": "c05_home"
+    },
+    "c05_aksoy": {
+      "id": "c05_aksoy",
+      "speaker": "aksoy",
+      "text": "Kerem'in kardeşi. Tabii. Aynı gözler. Abine söyle, defter onun değil. Ama bunu ona söyleyen ben olmayayım, değil mi?",
+      "background": "gambling_den",
+      "mood": "danger",
+      "next": "c05_aksoy2"
+    },
+    "c05_aksoy2": {
+      "id": "c05_aksoy2",
+      "text": "Aksoy elini uzatıyor. Sıkıyorsun. Eli soğuk ve kuru. Kalkarken bütün masanın sana baktığını hissediyorsun.",
+      "background": "gambling_den",
+      "mood": "danger",
+      "next": "c05_home"
+    },
+    "c05_home": {
+      "id": "c05_home",
+      "speaker": "radio",
+      "text": "Eve döndüğünde radyo açık. Sen açmadın. Yeni bir mesaj: \"On sekizinde, gece 23.40. Yedi dakika. Hasan'ın evine git.\"",
+      "background": "radio_night",
+      "mood": "mystery",
+      "onEnter": [{ "type": "haptic", "style": "warning" }],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    },
+    "c05_heat_overflow": {
+      "id": "c05_heat_overflow",
+      "text": "Masadan kalkarken iki adam seni arka kapıdan çıkarıyor. Cebinde ne varsa alıyorlar. \"Bir daha gelme,\" diyorlar.",
+      "background": "gambling_den",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "set": 50 },
+        { "type": "stat", "key": "money", "add": -8000 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "@resume"
+    }
+  }
+}

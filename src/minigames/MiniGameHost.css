@@ -1,0 +1,113 @@
+.mg {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg);
+  padding: calc(var(--safe-top) + var(--space-3)) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+
+.mg__head {
+  padding: 0 var(--space-4) var(--space-2);
+  text-align: center;
+}
+
+.mg__title {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.mg__rule {
+  margin: var(--space-1) 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--c-text);
+}
+
+.mg__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.minigame-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  display: block;
+}
+
+.mg__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: rgba(11, 15, 26, 0.75);
+  text-align: center;
+}
+
+.mg__count {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title);
+  font-size: 7rem;
+  font-weight: 700;
+  color: var(--c-accent);
+  pointer-events: none;
+}
+
+.mg__result h2 {
+  font-size: 2.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.mg__result p {
+  margin: 0 0 var(--space-3);
+  color: var(--c-text-dim);
+}
+
+.mg__result--success h2 {
+  color: #50c878;
+}
+.mg__result--partial h2 {
+  color: var(--c-accent);
+}
+.mg__result--fail h2 {
+  color: var(--c-danger);
+}
+
+.mg__debug {
+  position: absolute;
+  left: var(--space-2);
+  bottom: calc(var(--safe-bottom) + var(--space-2));
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  color: var(--c-danger);
+}
+
+.mg__debug button {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid rgba(229, 72, 77, 0.5);
+  border-radius: 6px;
+  background: rgba(11, 15, 26, 0.9);
+  color: var(--c-danger);
+  font-size: 0.7rem;
+}

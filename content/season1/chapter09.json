@@ -1,0 +1,482 @@
+{
+  "id": "s1c09",
+  "title": "Hesap Günü",
+  "startDay": 26,
+  "startNode": "c09_morning",
+  "nodes": {
+    "c09_morning": {
+      "id": "c09_morning",
+      "text": "Dört gün. Bir yanda Kenan'ın takvimi, bir yanda kırk yedi ile başlayan bir konteyner. İkisine birden yetişmek zorundasın.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "not", "condition": { "type": "flag", "key": "container_number" } }],
+          "text": "Dört gün. Bir yanda Kenan'ın takvimi, bir yanda numarasını tam bilmediğin bir konteyner. İkisine birden yetişmek zorundasın."
+        }
+      ],
+      "background": "home_morning",
+      "mood": "tense",
+      "next": "c09_plan"
+    },
+    "c09_plan": {
+      "id": "c09_plan",
+      "text": "Son dört günü neye harcayacaksın?",
+      "background": "home_morning",
+      "mood": "tense",
+      "choices": [
+        {
+          "id": "money",
+          "text": "Gece gündüz çalış, para biriktir",
+          "effects": [
+            { "type": "stat", "key": "money", "add": 50000 },
+            { "type": "stat", "key": "heat", "add": 10 }
+          ],
+          "next": "c09_p_money"
+        },
+        {
+          "id": "kenan",
+          "text": "Kenan'dan son bir iş iste",
+          "conditions": [{ "type": "relation", "key": "kenan_trust", "op": ">=", "value": 10 }],
+          "lockedHint": "Kenan sana yeterince güvenmiyor",
+          "effects": [
+            { "type": "stat", "key": "debt", "add": -60000 },
+            { "type": "stat", "key": "heat", "add": 20 },
+            { "type": "relation", "key": "kenan_trust", "add": 5 }
+          ],
+          "next": "c09_p_kenan"
+        },
+        {
+          "id": "rizza",
+          "text": "Rıza'yla konuş, konteyneri hazırla",
+          "conditions": [{ "type": "not", "condition": { "type": "flag", "key": "rizza_suspicious" } }],
+          "lockedHint": "Rıza seninle konuşmuyor",
+          "effects": [{ "type": "relation", "key": "rizza_trust", "add": 20 }],
+          "next": "c09_p_rizza"
+        }
+      ]
+    },
+    "c09_p_money": {
+      "id": "c09_p_money",
+      "text": "Dört gün boyunca uykuyu unutuyorsun. Liman, yük, yine liman. Zarflar birikiyor, gözlerinin altı morarıyor.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "night_shift" }],
+          "text": "Gündüz liman, gece kayıtsız vardiya. Rıza artık sana soru bile sormuyor. Zarflar birikiyor, gözlerinin altı morarıyor."
+        }
+      ],
+      "background": "port_night",
+      "mood": "tense",
+      "next": "c09_day30"
+    },
+    "c09_p_kenan": {
+      "id": "c09_p_kenan",
+      "text": "Kenan bir adres ve bir paket veriyor. Soru sormuyorsun. Paket yerine ulaşıyor, borcun altmış bin azalıyor. Ama iki sokak boyunca bir polis arabası peşinde.",
+      "background": "street_night",
+      "mood": "danger",
+      "next": "c09_day30"
+    },
+    "c09_p_rizza": {
+      "id": "c09_p_rizza",
+      "speaker": "rizza",
+      "text": "Kırk yedi ile başlayan mı? Biliyorum o konteyneri. Kimse yaklaşmaz. Otuzunda gece, bekçiler değişirken kapı açık olacak. Bir kez.",
+      "background": "port_day",
+      "mood": "mystery",
+      "next": "c09_day30"
+    },
+    "c09_day30": {
+      "id": "c09_day30",
+      "text": "Kapı çalınıyor. Üç kez, sert ve aceleci. Otuz gün önceki gibi. Bu sefer kapıyı açarken ellerin titremiyor.",
+      "background": "doorway",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "advanceDay", "days": 4 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "c09_kenan"
+    },
+    "c09_kenan": {
+      "id": "c09_kenan",
+      "speaker": "kenan",
+      "text": "Takvim bitti, evlat. Ne getirdin?",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "told_kenan" }],
+          "text": "Takvim bitti, evlat. Sandalyeleri unutmadım. Sen de unutma. Ne getirdin?"
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "kept_secret" }],
+          "text": "Takvim bitti, evlat. O gece masada bir şey duydun, biliyorum. Neyse. Ne getirdin?"
+        }
+      ],
+      "background": "doorway",
+      "mood": "danger",
+      "choices": [
+        { "id": "pay", "text": "Elimdeki her kuruşu ver", "next": "c09_pay_loop" },
+        {
+          "id": "give",
+          "text": "Defteri teslim et",
+          "effects": [
+            { "type": "stat", "key": "debt", "set": 0 },
+            { "type": "flag", "key": "gave_notebook", "value": true },
+            { "type": "remember", "text": "Defteri Kenan'a verdin." }
+          ],
+          "next": "c09_gave"
+        }
+      ]
+    },
+    "c09_pay_loop": {
+      "id": "c09_pay_loop",
+      "text": "Kenan parayı sayıyor.",
+      "background": "doorway",
+      "mood": "tense",
+      "branches": [
+        {
+          "conditions": [
+            { "type": "stat", "key": "money", "op": ">=", "value": 100000 },
+            { "type": "stat", "key": "debt", "op": ">=", "value": 100000 }
+          ],
+          "next": "c09_pay_100k"
+        },
+        {
+          "conditions": [
+            { "type": "stat", "key": "money", "op": ">=", "value": 10000 },
+            { "type": "stat", "key": "debt", "op": ">=", "value": 10000 }
+          ],
+          "next": "c09_pay_10k"
+        },
+        {
+          "conditions": [
+            { "type": "stat", "key": "money", "op": ">=", "value": 1000 },
+            { "type": "stat", "key": "debt", "op": ">=", "value": 1000 }
+          ],
+          "next": "c09_pay_1k"
+        },
+        {
+          "conditions": [
+            { "type": "stat", "key": "money", "op": ">=", "value": 100 },
+            { "type": "stat", "key": "debt", "op": ">=", "value": 100 }
+          ],
+          "next": "c09_pay_100"
+        },
+        { "conditions": [], "next": "c09_paid_check" }
+      ]
+    },
+    "c09_pay_100k": {
+      "id": "c09_pay_100k",
+      "text": "Bir deste.",
+      "background": "doorway",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": -100000 },
+        { "type": "stat", "key": "debt", "add": -100000 }
+      ],
+      "branches": [{ "conditions": [], "next": "c09_pay_loop" }]
+    },
+    "c09_pay_10k": {
+      "id": "c09_pay_10k",
+      "text": "Bir tomar.",
+      "background": "doorway",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": -10000 },
+        { "type": "stat", "key": "debt", "add": -10000 }
+      ],
+      "branches": [{ "conditions": [], "next": "c09_pay_loop" }]
+    },
+    "c09_pay_1k": {
+      "id": "c09_pay_1k",
+      "text": "Birkaç kâğıt.",
+      "background": "doorway",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": -1000 },
+        { "type": "stat", "key": "debt", "add": -1000 }
+      ],
+      "branches": [{ "conditions": [], "next": "c09_pay_loop" }]
+    },
+    "c09_pay_100": {
+      "id": "c09_pay_100",
+      "text": "Bozukluklar.",
+      "background": "doorway",
+      "onEnter": [
+        { "type": "stat", "key": "money", "add": -100 },
+        { "type": "stat", "key": "debt", "add": -100 }
+      ],
+      "branches": [{ "conditions": [], "next": "c09_pay_loop" }]
+    },
+    "c09_paid_check": {
+      "id": "c09_paid_check",
+      "text": "Kenan son kâğıdı da sayıyor.",
+      "background": "doorway",
+      "branches": [
+        { "conditions": [{ "type": "stat", "key": "debt", "op": "<", "value": 100 }], "next": "c09_paid" },
+        {
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                { "type": "flag", "key": "deal_with_kenan" },
+                { "type": "relation", "key": "kenan_trust", "op": ">=", "value": 20 }
+              ]
+            }
+          ],
+          "next": "c09_favor"
+        },
+        { "conditions": [], "next": "c09_flee_start" }
+      ]
+    },
+    "c09_paid": {
+      "id": "c09_paid",
+      "speaker": "kenan",
+      "text": "Kapandı. Kenan sana uzun uzun bakıyor. \"Artık borçlu değilsin. Artık ortaksın. İstesen de istemesen de.\"",
+      "background": "doorway",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "stat", "key": "debt", "set": 0 },
+        { "type": "relation", "key": "kenan_trust", "add": 10 }
+      ],
+      "next": "c09_container_intro"
+    },
+    "c09_favor": {
+      "id": "c09_favor",
+      "speaker": "kenan",
+      "text": "Eksik. Patron bunu duymayacak. Sana zaman veriyorum. Karşılığında bir gün bir iyilik isteyeceğim. Hayır diyemeyeceğin bir iyilik.",
+      "background": "doorway",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "flag", "key": "owes_kenan", "value": true },
+        { "type": "remember", "text": "Kenan'a bir iyilik borçlusun." }
+      ],
+      "next": "c09_container_intro"
+    },
+    "c09_flee_start": {
+      "id": "c09_flee_start",
+      "text": "Eksik. Kenan başını iki yana sallıyor. Arkasındaki adamlar bir adım öne çıkıyor. Kapının ardında merdiven, merdivenin ardında şehir. Koş.",
+      "background": "doorway",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "minigame": {
+        "type": "escape",
+        "difficulty": 4,
+        "outcomes": { "success": "c09_flee_success", "partial": "c09_flee_partial", "fail": "c09_flee_fail" }
+      }
+    },
+    "c09_flee_success": {
+      "id": "c09_flee_success",
+      "text": "Çatılardan, avlulardan, pazar yerinden geçiyorsun. Şehrin öbür ucunda, eski bir otelin bodrumunda nefesini tutuyorsun. Kimse gelmiyor.",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [{ "type": "flag", "key": "fled_kenan", "value": true }],
+      "next": "c09_container_intro"
+    },
+    "c09_flee_partial": {
+      "id": "c09_flee_partial",
+      "text": "Bir duvardan düşüyorsun, bileğin şişiyor. Ama kaçıyorsun. Şehrin öbür ucunda, eski bir otelin bodrumunda topallayarak saklanıyorsun.",
+      "background": "street_night",
+      "mood": "tense",
+      "onEnter": [
+        { "type": "flag", "key": "fled_kenan", "value": true },
+        { "type": "stat", "key": "heat", "add": 10 }
+      ],
+      "next": "c09_container_intro"
+    },
+    "c09_flee_fail": {
+      "id": "c09_flee_fail",
+      "speaker": "kenan",
+      "text": "Yakalıyorlar. Bir sokak arasında Kenan üstüne eğiliyor: \"Borç hâlâ duruyor. Sen de duruyorsun. Şimdilik.\" Sonra gidiyorlar.",
+      "background": "street_night",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "flag", "key": "fled_kenan", "value": true },
+        { "type": "relation", "key": "kenan_trust", "add": -10 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "c09_container_intro"
+    },
+    "c09_gave": {
+      "id": "c09_gave",
+      "text": "Kenan defteri iki eliyle alıyor, sanki sıcakmış gibi. \"Borcun yok artık.\" O gece radyoyu açıyorsun. Sessizlik. Parazit bile yok.",
+      "background": "radio_night",
+      "mood": "mystery",
+      "next": "c09_container_intro"
+    },
+    "c09_container_intro": {
+      "id": "c09_container_intro",
+      "text": "Gece. Liman. Kırk yedi ile başlayan konteyner, vinç üçün gölgesinde. Etrafında iki bekçi, bir köpek ve çok fazla ışık.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "not", "condition": { "type": "flag", "key": "container_number" } }],
+          "text": "Gece. Liman. Numaranın yarısıyla mavi konteynerlerin arasında dolaşıyorsun. Vinç üçün altı. Bekçiler, ışıklar, köpek."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "fled_kenan" }],
+          "text": "Saklandığın bodrumdan gece yarısı çıkıp limana sürükleniyorsun. Kırk yedi ile başlayan konteyner, vinç üçün gölgesinde."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "owes_kenan" }],
+          "text": "Kenan'a bir iyilik borçlusun ama bu gece senin gecen. Liman. Kırk yedi ile başlayan konteyner, vinç üçün gölgesinde."
+        }
+      ],
+      "background": "port_night",
+      "mood": "tense",
+      "next": "c09_container"
+    },
+    "c09_container": {
+      "id": "c09_container",
+      "text": "Bekçilerin rotası belli. Aralarında bir yol var. Dar bir yol.",
+      "background": "containers",
+      "mood": "tense",
+      "minigame": {
+        "type": "stealth",
+        "difficulty": 4,
+        "skipIf": [{ "type": "relation", "key": "rizza_trust", "op": ">=", "value": 30 }],
+        "skipTo": "c09_rizza_open",
+        "outcomes": { "success": "c09_cont_success", "partial": "c09_cont_partial", "fail": "c09_cont_fail" }
+      }
+    },
+    "c09_rizza_open": {
+      "id": "c09_rizza_open",
+      "speaker": "rizza",
+      "text": "Rıza Usta karanlıkta bekliyor. Tek kelime etmeden kilidi açıyor. \"Kerem'e borcum vardı,\" diyor. \"Şimdi ödendi.\"",
+      "background": "containers",
+      "mood": "mystery",
+      "next": "c09_inside"
+    },
+    "c09_cont_success": {
+      "id": "c09_cont_success",
+      "text": "Bekçilerin arasından süzülüp kapıya varıyorsun. Kilit eski. Kapı sessizce açılıyor.",
+      "background": "containers",
+      "mood": "tense",
+      "next": "c09_inside"
+    },
+    "c09_cont_partial": {
+      "id": "c09_cont_partial",
+      "text": "Köpek havlıyor ama bekçiler başka yöne bakıyor. Kapıyı zorlayıp içeri giriyorsun. Vaktin az.",
+      "background": "containers",
+      "mood": "danger",
+      "onEnter": [{ "type": "stat", "key": "heat", "add": 10 }],
+      "next": "c09_inside"
+    },
+    "c09_cont_fail": {
+      "id": "c09_cont_fail",
+      "text": "Bir fener yüzüne vuruyor: \"Dur!\" Kapıyı omzunla itip içeri dalıyorsun. Birkaç saniyen var. Belki bir dakika.",
+      "background": "containers",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "add": 20 },
+        { "type": "haptic", "style": "warning" }
+      ],
+      "next": "c09_inside"
+    },
+    "c09_inside": {
+      "id": "c09_inside",
+      "text": "İçeride klasörler. Kırk yıllık tapu kayıtları: mahalleler, sahiller, liman. Hepsinin altında aynı imzalar.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "leyla_ally" }],
+          "text": "İçeride klasörler. Kırk yıllık tapu kayıtları, hepsinin altında aynı imzalar. Leyla'nın aylardır aradığı kanıt burada, nem kokuyor."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "leyla_used" }],
+          "text": "İçeride klasörler. Kırk yıllık tapu kayıtları, hepsinin altında aynı imzalar. Leyla'ya bunun yarısını bile anlatmayacaksın."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "leyla_neutral" }],
+          "text": "İçeride klasörler. Kırk yıllık tapu kayıtları, hepsinin altında aynı imzalar. Leyla'nın kartı hâlâ cüzdanında."
+        }
+      ],
+      "background": "containers",
+      "mood": "mystery",
+      "next": "c09_photos"
+    },
+    "c09_photos": {
+      "id": "c09_photos",
+      "text": "Eski fotoğraflar. Bir yemek masası, on üç sandalye. Yüzlerin bazılarını tanıyorsun: bugün gazetelerde olan yüzler.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "met_aksoy" }],
+          "text": "Eski fotoğraflar. Bir yemek masası, on üç sandalye. Aksoy da orada, genç. Elini sıktığın adam kırk yıl önce de aynı masadaymış."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "took_ferry" }],
+          "text": "Eski fotoğraflar. Bir yemek masası, on üç sandalye. Bazı yüzleri tanıyorsun: o gece vapurda, sisin içinde susan yolcular."
+        }
+      ],
+      "background": "containers",
+      "mood": "mystery",
+      "next": "c09_baby"
+    },
+    "c09_baby": {
+      "id": "c09_baby",
+      "text": "Klasörlerin en altında bir fotoğraf daha. Bir bebek. Bu sensin; evdeki albümde aynısı var. Arkasını çeviriyorsun.",
+      "background": "containers",
+      "mood": "mystery",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "next": "c09_nevra"
+    },
+    "c09_nevra": {
+      "id": "c09_nevra",
+      "text": "Arkasında, solmuş bir mürekkeple tek bir isim: Nevra Kaya.",
+      "background": "black",
+      "mood": "mystery",
+      "onEnter": [{ "type": "notebook", "entryId": "nb_nevra" }],
+      "next": "c09_think"
+    },
+    "c09_think": {
+      "id": "c09_think",
+      "text": "Fotoğrafı cebine koyuyorsun. Tanımadığın bir kadının adı, senin yüzünün arkasında.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "gave_notebook" }],
+          "text": "Fotoğrafı cebine koyuyorsun. Defter artık Kenan'da. Ama defterin aradığı şey hep buradaymış."
+        },
+        {
+          "conditions": [{ "type": "flag", "key": "pages_stolen" }],
+          "text": "Fotoğrafı cebine koyuyorsun. Defterden çalınan sayfaları düşünüyorsun. Belki onlar da bu fotoğrafı arıyordu."
+        }
+      ],
+      "background": "containers",
+      "mood": "mystery",
+      "next": "c09_note"
+    },
+    "c09_note": {
+      "id": "c09_note",
+      "text": "Fotoğrafın arkasına iliştirilmiş yeni bir kâğıt. Kerem'in el yazısı.",
+      "textVariants": [
+        {
+          "conditions": [{ "type": "flag", "key": "found_jacket" }],
+          "text": "Fotoğrafın arkasına iliştirilmiş yeni bir kâğıt. Kerem'in el yazısı. Ceketinin cebindeki giriş kartıyla aynı mürekkep."
+        }
+      ],
+      "background": "containers",
+      "mood": "mystery",
+      "next": "c09_kerem"
+    },
+    "c09_kerem": {
+      "id": "c09_kerem",
+      "speaker": "kerem",
+      "text": "Beni arama. Seni korumak için kaçıyorum. Onlardan değil.",
+      "background": "black",
+      "mood": "danger",
+      "next": "c09_final"
+    },
+    "c09_final": {
+      "id": "c09_final",
+      "speaker": "kerem",
+      "text": "Senden.",
+      "background": "black",
+      "mood": "danger",
+      "onEnter": [{ "type": "haptic", "style": "heavy" }],
+      "cliffhanger": true,
+      "goto": "chapterEnd"
+    },
+    "c09_heat_overflow": {
+      "id": "c09_heat_overflow",
+      "text": "Liman polisi seni durduruyor. Saatler süren sorgu. Çıktığında gece yarısı çoktan geçmiş, cebin boş.",
+      "background": "port_night",
+      "mood": "danger",
+      "onEnter": [
+        { "type": "stat", "key": "heat", "set": 50 },
+        { "type": "stat", "key": "money", "add": -5000 },
+        { "type": "haptic", "style": "heavy" }
+      ],
+      "next": "@resume"
+    }
+  }
+}

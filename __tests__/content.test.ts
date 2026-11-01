@@ -68,3 +68,50 @@ describe('content/season1', () => {
     }
   });
 });
+
+describe('Sezon 1 finali (Gün 30)', () => {
+  /** Bölüm 9'u başlatıp Kenan'ın kapıya geldiği ana kadar ilerletir. */
+  function atDay30(patch: (s: GameState) => GameState): GameState {
+    let s = startChapter(story, patch(createInitialState(story)), 's1c09');
+    s = advance(story, s); // sabah → plan
+    s = choose(story, s, 'money');
+    s = advance(story, s); // → gün 30
+    s = advance(story, s); // → Kenan
+    expect(s.stats.day).toBe(30);
+    return s;
+  }
+  const nodeOf = (s: GameState) => (s.location.kind === 'node' ? s.location.nodeId : s.location.kind);
+
+  it('para yetiyorsa borç kapanır, kalan para cepte kalır', () => {
+    const s = choose(story, atDay30((g) => ({ ...g, stats: { ...g.stats, money: 812345 } })), 'pay');
+    expect(nodeOf(s)).toBe('c09_paid');
+    expect(s.stats.debt).toBe(0);
+    expect(s.stats.money).toBe(812345 + 50000 - 750000);
+  });
+
+  it('eksikse ve Kenan ile anlaşma varsa süre verir', () => {
+    const s = choose(story, atDay30((g) => ({ ...g, flags: { deal_with_kenan: true } })), 'pay');
+    expect(nodeOf(s)).toBe('c09_favor');
+    expect(s.stats.money).toBeLessThan(100);
+    expect(s.stats.debt).toBe(750000 - (1500 + 50000 - (1500 + 50000) % 100));
+  });
+
+  it('eksikse ve güven düşükse kaçış mini oyunu', () => {
+    const s = choose(story, atDay30((g) => g), 'pay');
+    expect(nodeOf(s)).toBe('c09_flee_start');
+    expect(getCurrentNode(story, s)?.minigame?.type).toBe('escape');
+  });
+
+  it('defteri teslim etmek borcu siler', () => {
+    const s = choose(story, atDay30((g) => g), 'give');
+    expect(s.stats.debt).toBe(0);
+    expect(s.flags.gave_notebook).toBe(true);
+  });
+
+  it('Rıza güveniyorsa konteyner mini oyunu atlanır', () => {
+    let s = choose(story, atDay30((g) => ({ ...g, relations: { ...g.relations, rizza_trust: 40 } })), 'give');
+    s = advance(story, s); // c09_gave → intro
+    s = advance(story, s); // intro → container (atlanır)
+    expect(nodeOf(s)).toBe('c09_rizza_open');
+  });
+});

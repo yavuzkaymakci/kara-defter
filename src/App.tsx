@@ -4,7 +4,6 @@ import { debugEnabled } from './platform/debug';
 import { setHapticsEnabled } from './platform/haptics';
 import { DebugPanel } from './screens/DebugPanel';
 import { ChaptersScreen } from './screens/ChaptersScreen';
-import { HubScreen } from './screens/HubScreen';
 import { MainMenu } from './screens/MainMenu';
 import { MiniGameScreen } from './screens/MiniGameScreen';
 import { NotebookScreen } from './screens/NotebookScreen';
@@ -16,7 +15,7 @@ import { useGameStore, type ScreenId } from './state/gameStore';
 const screens: Record<ScreenId, ComponentType> = {
   menu: MainMenu,
   story: StoryScreen,
-  hub: HubScreen,
+  hub: StoryScreen, // Hub, hikaye ekranının içinde gösterilir
   notebook: NotebookScreen,
   relations: RelationsScreen,
   minigame: MiniGameScreen,
