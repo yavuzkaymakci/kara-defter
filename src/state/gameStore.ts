@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import type { GameState } from '../engine/types';
 
 export type ScreenId =
   | 'menu'
@@ -18,11 +19,11 @@ export interface Settings {
   haptics: boolean;
 }
 
-/** Bir kayıt yuvası. `data` alanı 2. aşamada motorun oyun durumu tipiyle değiştirilecek. */
+/** Bir kayıt yuvası: motorun oyun durumu + listede gösterilecek etiket. */
 export interface SaveSlot {
   savedAt: number;
   label: string;
-  data: unknown;
+  data: GameState;
 }
 
 export const SLOT_COUNT = 3;

@@ -558,3 +558,20 @@ Her aşama sonunda: `npm run validate`, `npm test`, `npm run build`, GitHub'a pu
 - **Bölüm 4:** "Takipçiyi yakala" seçeneği, 3 saniyelik zamanlı seçimlerden oluşan bir zincirle (refleks sahnesi) oynanır; yeni bir mini oyun tipi eklenmez. "Ters takip et" seçeneği, `params: { mode: "follow" }` ile Gizlenme mini oyunudur (hedefi gözden kaçırmadan, devriyelere görünmeden izle).
 - **Hub aksiyonları:** 9. bölümde "4 aksiyon" yazsa da 5.2'deki altı aksiyonun hepsi (Çalış, Bilgi topla, Defteri incele, Ödeme, Dinlen, Radyo) uygulanır.
 - **Para dengesi:** 750.000 TL'yi Gün 30'a kadar tamamen ödemek mümkün olmalı, ama bunun için gece vardiyası, kumar masası ve Hub'da düzenli çalışma gibi riskli ya da yorucu yollar gerekir. Kesin tutarlar içerik yazılırken belirlenecek ve buraya eklenecek.
+
+**Hikaye motoru (2. aşama)**
+- Motor fonksiyonları saf ve değişmezdir; hikayeyi ve durumu parametre alır, yeni durum döndürür: `choose(story, state, choiceId, { timedOut })`, `advance(story, state)` (seçimsiz düğümde `next`/`goto`), `resolveMiniGame(story, state, result, score)`, `getCurrentNode`, `getVisibleChoices`, `getNodeText`, `applyEffects(effects, state)`, `evaluate(condition, state)`. Oyun durumu tipi `GameState` (`src/engine/types.ts`) 8.3'teki tiplerin altına eklendi; 8.3'teki tipler birebir korunur.
+- Başlangıç: 1.500 TL para, 750.000 TL borç, heat 0, itibar 0, tüm ilişkiler 0, enerji 3.
+- `stat` etkisinde önce `set`, sonra `add` uygulanır; değerler 5.1 aralıklarına sıkıştırılır (gün en fazla 30). `advanceDay` enerjiyi 3'e yeniler.
+- `flag` koşulunda `equals` de `exists` de yoksa değerin "doğru" olması aranır (true, 0 olmayan sayı, boş olmayan metin).
+- Dalları (`branches`) olan bir düğümde hiçbir dal eşleşmezse düğüm gösterilir; `next`'e oyuncu dokununca geçilir.
+- Süre dolunca (`timedOut`) `timeoutChoiceId` seçeneği, koşulları sağlanmasa bile seçilir.
+- **heat_overflow:** Her bölüm id'si `_heat_overflow` ile biten en fazla bir düğüm tanımlayabilir. Bir geçiş anında heat ≥ 100 ise motor oraya sapar ve asıl hedefi saklar. Bu sahne `onEnter` içinde heat'i düşürmek zorundadır. Sahnenin sonunda `"next": "@resume"` kullanılır ve hikaye kesildiği yerden devam eder. Bölümde böyle bir düğüm yoksa bir şey olmaz.
+- **"Hatırlıyor musun?":** Bir etki listesinde `remember` varsa, aynı listede yazılan flag'ler seçim metni ve günüyle `memories` alanına kaydedilir. İleride bu flag'i okuyan bir dal ya da metin varyantı eşleştiğinde motor otomatik olarak "Hatırlıyor musun? Gün 4'te: “…”" bildirimi üretir; içerik yazarının ek bir şey yapması gerekmez.
+- Bir düğümde hem seçim hem mini oyun olamaz.
+- İçerik dosyaları: bölüm dosyaları `startNode` + `nodes` içerir; `notebook.json` biçimi `{ "entries": [{ "id", "title", "date?", "text" }] }`.
+
+**Doğrulayıcı**
+- 8.5'teki kontrollere ek olarak şunları da denetler: yinelenen bölüm, düğüm ve seçenek id'leri; düğüm anahtarı ile id uyuşmazlığı; mini oyun tipi, zorluk değeri ve `skipIf`/`skipTo` tutarlılığı; defterde olmayan `notebook` girişleri; heat_overflow kuralları; `@resume`'un yalnızca heat_overflow zincirinde kullanılması.
+- Yetim düğümler hata sayılır. Flag tutarsızlıkları, eksik cliffhanger ve Yazım Rehberi uzunlukları (seçenek 50, düğüm metni 240 karakteri geçerse) yalnızca uyarı verir.
+- Hub gibi kodun kendisinin okuduğu/yazdığı flag'ler, doğrulayıcının `codeReadFlags`/`codeWrittenFlags` seçenekleriyle uyarıdan muaf tutulur.

@@ -1,0 +1,151 @@
+// Hikaye veri şeması. Bu bölüm GAME_DESIGN.md 8.3 ile birebir aynıdır; değiştirmeden önce tasarım dokümanını güncelle.
+
+export type StatKey = 'money' | 'debt' | 'day' | 'rep_street' | 'heat' | 'energy';
+export type RelationKey = 'kenan_trust' | 'leyla_trust' | 'rizza_trust' | 'nil_trust';
+
+export type Condition =
+  | { type: 'stat'; key: StatKey; op: '>=' | '<=' | '==' | '>' | '<'; value: number }
+  | { type: 'relation'; key: RelationKey; op: '>=' | '<=' | '==' | '>' | '<'; value: number }
+  | { type: 'flag'; key: string; equals?: string | number | boolean; exists?: boolean }
+  | { type: 'all'; conditions: Condition[] }
+  | { type: 'any'; conditions: Condition[] }
+  | { type: 'not'; condition: Condition };
+
+export type Effect =
+  | { type: 'stat'; key: StatKey; add?: number; set?: number }
+  | { type: 'relation'; key: RelationKey; add: number }
+  | { type: 'flag'; key: string; value: string | number | boolean }
+  | { type: 'notebook'; entryId: string } // defterde giriş aç
+  | { type: 'remember'; text: string } // "Bu seçim hatırlanacak" bildirimi
+  | { type: 'advanceDay'; days: number }
+  | { type: 'haptic'; style: 'light' | 'heavy' | 'warning' };
+
+export interface Choice {
+  id: string;
+  text: string;
+  conditions?: Condition[]; // sağlanmazsa seçenek gizlenir
+  lockedHint?: string; // koşul sağlanmazsa gizlemek yerine kilitli göster
+  effects?: Effect[];
+  next: string; // hedef düğüm id
+}
+
+export interface MiniGameStep {
+  type: 'lockpick' | 'cargo' | 'escape' | 'stealth' | 'negotiation' | 'frequency';
+  difficulty: 1 | 2 | 3 | 4 | 5;
+  params?: Record<string, unknown>;
+  outcomes: { success: string; partial: string; fail: string }; // düğüm id'leri
+  skipIf?: Condition[]; // örn. rizza_trust yüksekse atla
+  skipTo?: string;
+}
+
+export interface TextVariant {
+  conditions: Condition[];
+  text: string;
+}
+
+export interface StoryNode {
+  id: string; // "c01_door_arrival"
+  speaker?: string; // karakter id'si veya null (anlatıcı)
+  text: string;
+  textVariants?: TextVariant[]; // koşula göre değişen metin (ilk eşleşen kullanılır)
+  background?: string; // arka plan anahtarı
+  mood?: 'calm' | 'tense' | 'danger' | 'mystery';
+  onEnter?: Effect[];
+  choices?: Choice[];
+  timer?: { seconds: number; timeoutChoiceId: string };
+  minigame?: MiniGameStep;
+  next?: string; // seçim yoksa otomatik geçiş
+  branches?: { conditions: Condition[]; next: string }[]; // görünmez dallanma (ilk eşleşen)
+  goto?: 'hub' | 'chapterEnd';
+  cliffhanger?: boolean;
+}
+
+export interface Chapter {
+  id: string; // "s1c01"
+  title: string;
+  startDay: number;
+  startNode: string;
+  nodes: Record<string, StoryNode>;
+}
+
+// ---------------------------------------------------------------------------
+// Motorun çalışma zamanı tipleri (8.3'te yok; GAME_DESIGN.md 12. bölümde belgelendi)
+// ---------------------------------------------------------------------------
+
+export type MiniGameType = MiniGameStep['type'];
+export type MiniGameResult = 'fail' | 'partial' | 'success';
+export type FlagValue = string | number | boolean;
+export type CompareOp = '>=' | '<=' | '==' | '>' | '<';
+export type HapticStyle = 'light' | 'heavy' | 'warning';
+
+export type Stats = Record<StatKey, number>;
+export type Relations = Record<RelationKey, number>;
+
+export interface NotebookEntry {
+  id: string;
+  title: string;
+  date?: string;
+  text: string;
+}
+
+/** Tüm içerik dosyalarından derlenmiş hikaye. */
+export interface Story {
+  /** startDay'e göre sıralı. */
+  chapters: Chapter[];
+  notebook: NotebookEntry[];
+}
+
+/** `next` alanında kullanılabilen özel hedef: heat_overflow sahnesinden kesilen yere dönüş. */
+export const RESUME = '@resume';
+
+/** Oyuncunun şu an nerede olduğu. */
+export type Location =
+  | { kind: 'node'; nodeId: string }
+  | { kind: 'hub' }
+  | { kind: 'chapterEnd'; chapterId: string };
+
+/** "Bu seçim hatırlanacak" ile işaretlenen bir seçimin kaydı; ileride "Hatırlıyor musun?" için kullanılır. */
+export interface Memory {
+  day: number;
+  text: string;
+}
+
+export interface ChoiceRecord {
+  chapterId: string;
+  nodeId: string;
+  choiceId: string;
+  day: number;
+  timedOut: boolean;
+}
+
+/** Motorun UI'ya ilettiği tek seferlik olaylar. UI gösterdikten sonra temizler. */
+export type EngineEvent =
+  | { type: 'remember'; text: string }
+  | { type: 'recall'; text: string }
+  | { type: 'haptic'; style: HapticStyle }
+  | { type: 'notebook'; entryId: string }
+  | { type: 'dayAdvanced'; day: number }
+  | { type: 'heatOverflow' };
+
+export interface GameState {
+  stats: Stats;
+  relations: Relations;
+  flags: Record<string, FlagValue>;
+  /** Açılmış defter girişleri (sıralı, tekrarsız). */
+  notebook: string[];
+  /** Hatırlanacak seçimlerin flag anahtarına göre kaydı. */
+  memories: Record<string, Memory>;
+  chapterId: string;
+  location: Location;
+  /** heat_overflow sahnesi bitince dönülecek düğüm. */
+  resumeNodeId: string | null;
+  completedChapters: string[];
+  choiceLog: ChoiceRecord[];
+  lastMiniGame: { type: MiniGameType; result: MiniGameResult; score: number } | null;
+  events: EngineEvent[];
+}
+
+export const STAT_KEYS: readonly StatKey[] = ['money', 'debt', 'day', 'rep_street', 'heat', 'energy'];
+export const RELATION_KEYS: readonly RelationKey[] = ['kenan_trust', 'leyla_trust', 'rizza_trust', 'nil_trust'];
+export const MINIGAME_TYPES: readonly MiniGameType[] = ['lockpick', 'cargo', 'escape', 'stealth', 'negotiation', 'frequency'];
+export const COMPARE_OPS: readonly CompareOp[] = ['>=', '<=', '==', '>', '<'];
