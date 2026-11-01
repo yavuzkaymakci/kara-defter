@@ -1,0 +1,44 @@
+.menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--touch-min);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: rgba(21, 27, 43, 0.82);
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    transform 0.08s ease,
+    background 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.menu-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.menu-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.menu-btn--primary {
+  background: var(--c-accent);
+  border-color: transparent;
+  color: var(--c-bg);
+  font-weight: 700;
+}
+
+.menu-btn--danger {
+  border-color: rgba(229, 72, 77, 0.5);
+  color: var(--c-danger);
+}

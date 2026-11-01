@@ -1,0 +1,32 @@
+:root {
+  /* 7.2 renk paleti (colors.ts ile aynı tutulmalı) */
+  --c-bg: #0b0f1a;
+  --c-surface: #151b2b;
+  --c-surface-2: #1c2438;
+  --c-accent: #f2994a;
+  --c-danger: #e5484d;
+  --c-text: #e6e8ee;
+  --c-text-dim: #8a93a6;
+  --c-line: rgba(230, 232, 238, 0.08);
+  --c-outside: #05070d;
+
+  --font-title: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius: 12px;
+  --touch-min: 56px;
+  --frame-max: 430px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}

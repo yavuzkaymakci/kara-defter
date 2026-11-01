@@ -1,0 +1,116 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100vh; /* eski tarayıcılar için yedek */
+  height: 100dvh; /* iOS adres çubuğu sorunu */
+  overflow: hidden;
+}
+
+html,
+body {
+  background: var(--c-outside);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Çekerek yenileme ve lastik bant kaydırma kapalı */
+  overscroll-behavior: none;
+  /* Çift dokunma zoom'u kapalı; kaydırılabilir listeler kendi pan izinlerini açar */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+}
+
+/* Telefon genişliğinde çerçeve; masaüstünde ortalanır. */
+.app-frame {
+  position: relative;
+  width: 100%;
+  max-width: var(--frame-max);
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-bg);
+  isolation: isolate;
+}
+
+@media (min-width: 520px) {
+  .app-frame {
+    box-shadow:
+      0 0 0 1px var(--c-line),
+      0 30px 80px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* Her ekran çerçeveyi doldurur ve çentik/ev çubuğu boşluklarını bırakır. */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--safe-top) + var(--space-4)) calc(var(--safe-right) + var(--space-4))
+    calc(var(--safe-bottom) + var(--space-4)) calc(var(--safe-left) + var(--space-4));
+}
+
+/* Oyun alanı: hiçbir tarayıcı hareketi (kaydırma, zoom) yok. */
+.no-touch {
+  touch-action: none;
+}
+
+/* Kaydırılabilir içerik (defter, listeler). mobileGuards bu işareti tanır. */
+.scroll {
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+input,
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

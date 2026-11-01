@@ -1,0 +1,94 @@
+﻿.city {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.city__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #070a12 0%, #0b0f1a 35%, #1a1a2a 70%, #2a1d1c 100%);
+}
+
+/* Sodyum lambası turuncusu şehir parıltısı */
+.city__glow {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 75%;
+  background: radial-gradient(ellipse at 40% 100%, rgba(242, 153, 74, 0.28) 0%, rgba(242, 153, 74, 0.08) 40%, transparent 70%);
+}
+
+.city__svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 72%;
+}
+
+.city__beacon {
+  animation: beacon 2.4s ease-in-out infinite;
+}
+
+@keyframes beacon {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.city__fog {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 14%;
+  background: linear-gradient(0deg, rgba(11, 15, 26, 0.95) 0%, rgba(11, 15, 26, 0.4) 60%, transparent 100%);
+}
+
+/* Yağmur: eğik çizgi deseni, transform ile kaydırılır (GPU dostu). */
+.city__rain {
+  position: absolute;
+  left: -20%;
+  top: -100%;
+  width: 140%;
+  height: 200%;
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0px,
+    transparent 7px,
+    rgba(180, 196, 230, 0.12) 7px,
+    rgba(180, 196, 230, 0.12) 8px,
+    transparent 8px,
+    transparent 23px
+  );
+  background-size: 100% 60px;
+  will-change: transform;
+}
+
+.city__rain--far {
+  opacity: 0.5;
+  animation: rain 1.6s linear infinite;
+}
+
+.city__rain--near {
+  opacity: 0.8;
+  background-size: 100% 110px;
+  animation: rain 0.9s linear infinite;
+}
+
+@keyframes rain {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-4%, 50%, 0);
+  }
+}
