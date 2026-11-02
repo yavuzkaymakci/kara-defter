@@ -2,6 +2,7 @@
   "id": "s1c09",
   "title": "Hesap Günü",
   "startDay": 26,
+  "cover": "photo",
   "startNode": "c09_morning",
   "nodes": {
     "c09_morning": {
@@ -76,6 +77,7 @@
     },
     "c09_p_rizza": {
       "id": "c09_p_rizza",
+      "expression": "neutral",
       "speaker": "rizza",
       "text": "Kırk yedi ile başlayan mı? Biliyorum o konteyneri. Kimse yaklaşmaz. Otuzunda gece, bekçiler değişirken kapı açık olacak. Bir kez.",
       "background": "port_day",
@@ -95,6 +97,7 @@
     },
     "c09_kenan": {
       "id": "c09_kenan",
+      "expression": "tense",
       "speaker": "kenan",
       "text": "Takvim bitti, evlat. Ne getirdin?",
       "textVariants": [
@@ -223,6 +226,7 @@
     },
     "c09_paid": {
       "id": "c09_paid",
+      "expression": "neutral",
       "speaker": "kenan",
       "text": "Kapandı. Kenan sana uzun uzun bakıyor. \"Artık borçlu değilsin. Artık ortaksın. İstesen de istemesen de.\"",
       "background": "doorway",
@@ -235,6 +239,7 @@
     },
     "c09_favor": {
       "id": "c09_favor",
+      "expression": "tense",
       "speaker": "kenan",
       "text": "Eksik. Patron bunu duymayacak. Sana zaman veriyorum. Karşılığında bir gün bir iyilik isteyeceğim. Hayır diyemeyeceğin bir iyilik.",
       "background": "doorway",
@@ -278,6 +283,7 @@
     },
     "c09_flee_fail": {
       "id": "c09_flee_fail",
+      "expression": "angry",
       "speaker": "kenan",
       "text": "Yakalıyorlar. Bir sokak arasında Kenan üstüne eğiliyor: \"Borç hâlâ duruyor. Sen de duruyorsun. Şimdilik.\" Sonra gidiyorlar.",
       "background": "street_night",
@@ -332,6 +338,7 @@
     },
     "c09_rizza_open": {
       "id": "c09_rizza_open",
+      "expression": "neutral",
       "speaker": "rizza",
       "text": "Rıza Usta karanlıkta bekliyor. Tek kelime etmeden kilidi açıyor. \"Kerem'e borcum vardı,\" diyor. \"Şimdi ödendi.\"",
       "background": "containers",
@@ -412,6 +419,8 @@
     },
     "c09_nevra": {
       "id": "c09_nevra",
+      "presentation": "notebook",
+      "caption": "Nevra Kaya",
       "text": "Arkasında, solmuş bir mürekkeple tek bir isim: Nevra Kaya.",
       "background": "black",
       "mood": "mystery",
@@ -450,6 +459,8 @@
     },
     "c09_kerem": {
       "id": "c09_kerem",
+      "presentation": "notebook",
+      "caption": "Beni arama. Seni korumak için kaçıyorum. Onlardan değil.",
       "speaker": "kerem",
       "text": "Beni arama. Seni korumak için kaçıyorum. Onlardan değil.",
       "background": "black",
@@ -458,6 +469,8 @@
     },
     "c09_final": {
       "id": "c09_final",
+      "presentation": "notebook",
+      "caption": "Senden.",
       "speaker": "kerem",
       "text": "Senden.",
       "background": "black",

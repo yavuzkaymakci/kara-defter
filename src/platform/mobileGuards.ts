@@ -1,7 +1,7 @@
 // CSS'in tek başına yetmediği yerler için tarayıcı hareketlerini engeller.
 // iOS Safari `user-scalable=no` ayarını yok sayar ve eski sürümler `overscroll-behavior`'ı desteklemez.
 
-const SCROLL_SELECTOR = '.scroll';
+const SCROLL_SELECTOR = '.scroll, .scroll-x';
 
 export function installMobileGuards(): void {
   const prevent = (e: Event) => e.preventDefault();

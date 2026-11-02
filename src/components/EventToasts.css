@@ -11,20 +11,18 @@
   pointer-events: none;
 }
 
+/* Noir çizgi roman anlatı kutuları (13.6): köşeli, sert gölgeli */
 .toast {
   display: flex;
   flex-direction: column;
   gap: 2px;
   max-width: 100%;
   padding: var(--space-2) var(--space-4);
-  border-radius: 10px;
-  border: 1px solid var(--c-line);
-  background: rgba(11, 15, 26, 0.92);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 2px solid #0a0a0c;
+  background: #12151f;
+  box-shadow: 4px 4px 0 #0a0a0c;
   text-align: center;
   font-size: 0.85rem;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .toast strong {
@@ -39,14 +37,25 @@
 }
 
 .toast--remember {
-  border-color: rgba(242, 153, 74, 0.6);
+  background: #e9d8a6;
+  color: #111;
+  transform: rotate(-1.5deg);
 }
 .toast--remember strong {
-  color: var(--c-accent);
+  color: #111;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.toast--remember span {
+  color: #4a3a20;
+  font-style: italic;
 }
 
 .toast--recall {
-  border-color: rgba(138, 147, 166, 0.5);
+  background: #1a1420;
+  border-color: #e9d8a6;
+  transform: rotate(1deg);
 }
 .toast--recall strong {
   font-family: var(--font-body);
@@ -68,7 +77,8 @@
 }
 
 .toast--danger {
-  border-color: rgba(229, 72, 77, 0.7);
+  background: #2a0e12;
+  border-color: var(--c-danger);
 }
 .toast--danger strong {
   color: var(--c-danger);

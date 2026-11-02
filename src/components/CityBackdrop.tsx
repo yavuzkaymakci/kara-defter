@@ -41,11 +41,14 @@ function makeSkyline(): Building[] {
 }
 
 const skyline = makeSkyline();
+// Çatıda bekleyen siluet (Bölüm 1'in son sahnesine gönderme): ekranın görünen kısmındaki en yüksek binada.
+const tallest = skyline.filter((b) => b.x > 70 && b.x + b.w < 260).reduce((a, b) => (b.h > a.h ? b : a));
 
 export function CityBackdrop() {
   return (
     <div className="city" aria-hidden="true">
       <div className="city__sky" />
+      <div className="city__moon" />
       <div className="city__glow" />
       <svg className="city__svg" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMax slice">
         {/* Uzak katman */}
@@ -67,6 +70,18 @@ export function CityBackdrop() {
             )),
           )}
         </g>
+        {/* Çatıdaki siluet ve ay ışığı kenarı */}
+        <g fill="#05070d">
+          <ellipse cx={tallest.x + tallest.w / 2} cy={H - tallest.h - 22} rx={5} ry={6} />
+          <path d={`M${tallest.x + tallest.w / 2 - 9} ${H - tallest.h} Q${tallest.x + tallest.w / 2} ${H - tallest.h - 20} ${tallest.x + tallest.w / 2 + 9} ${H - tallest.h} Z`} />
+        </g>
+        <path
+          d={`M${tallest.x + tallest.w / 2 + 5} ${H - tallest.h - 26} Q${tallest.x + tallest.w / 2 + 9} ${H - tallest.h - 12} ${tallest.x + tallest.w / 2 + 9} ${H - tallest.h}`}
+          stroke="#8fb3e8"
+          strokeWidth={1}
+          fill="none"
+          opacity={0.8}
+        />
         {/* Liman vinci */}
         <g stroke="#0d1220" strokeWidth={5} fill="none">
           <path d="M330 420 L330 150 L350 150 L350 420" />

@@ -2,6 +2,7 @@
   "id": "s1c08",
   "title": "Sinyal",
   "startDay": 22,
+  "cover": "radio",
   "startNode": "c08_static",
   "nodes": {
     "c08_static": {
@@ -30,6 +31,8 @@
     },
     "c08_signal_success": {
       "id": "c08_signal_success",
+      "presentation": "radio",
+      "caption": "…yedi, sekiz, sıfır…",
       "speaker": "radio",
       "text": "...yedi, sekiz, sıfır. Konteyner bu, Ege. Kırk yedi ile başlayan. Vinç üçün altında. Orada her şey var. Her şey.",
       "background": "radio_night",
@@ -43,6 +46,8 @@
     },
     "c08_signal_partial": {
       "id": "c08_signal_partial",
+      "presentation": "radio",
+      "caption": "…yedi, sekiz… sıfır mı, altı mı?",
       "speaker": "radio",
       "text": "...kırk yedi... vinç üç... yedi, sekiz... sıfır mı, altı mı? Ses kopuyor ama yeterince duydun.",
       "background": "radio_night",
@@ -55,6 +60,8 @@
     },
     "c08_signal_fail": {
       "id": "c08_signal_fail",
+      "presentation": "radio",
+      "caption": "…kırk yedi… mavi… vinç üç…",
       "text": "Sinyali tutamıyorsun. Sadece birkaç kelime: \"...kırk yedi... mavi... vinç üç...\" Sonra uzun bir sessizlik.",
       "background": "radio_night",
       "mood": "tense",
@@ -62,6 +69,8 @@
     },
     "c08_wrong": {
       "id": "c08_wrong",
+      "presentation": "radio",
+      "caption": "…başka bir ses…",
       "text": "Konuşmanın ortasında bir an, ses değişiyor. Daha yaşlı, daha yorgun. Kerem'in sesine hiç benzemiyor. Sonra yine Kerem.",
       "textVariants": [
         {
@@ -190,6 +199,7 @@
     },
     "c08_d_nil": {
       "id": "c08_d_nil",
+      "expression": "neutral",
       "speaker": "nil",
       "text": "Bir gün bunların hepsi bitince deniz kenarına gideriz. Hiçbir şey yapmayız. Sadece otururuz.",
       "textVariants": [
@@ -205,6 +215,9 @@
     },
     "c08_call": {
       "id": "c08_call",
+      "expression": "angry",
+      "presentation": "phone",
+      "caption": "Kenan",
       "speaker": "kenan",
       "text": "Patron süreyi kısalttı. Uzatma yok, faiz dondurma yok, pazarlık yok. Beş günün kaldı, evlat. Beş.",
       "background": "home_night",

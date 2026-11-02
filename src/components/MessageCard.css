@@ -14,9 +14,9 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-5) var(--space-4) var(--space-4);
-  border: 1px solid rgba(242, 153, 74, 0.35);
-  border-radius: var(--radius);
+  border: 2px solid #0a0a0c;
   background: var(--c-surface);
+  box-shadow: 6px 6px 0 #0a0a0c;
 }
 
 .msgcard__title {
@@ -35,4 +35,17 @@
   margin: 0 0 var(--space-3);
   font-size: 1.05rem;
   line-height: 1.6;
+}
+
+.msgcard__portrait {
+  position: absolute;
+  left: 0;
+  bottom: 52%;
+  width: min(60%, 240px);
+  pointer-events: none;
+}
+
+.msgcard__body {
+  position: relative;
+  z-index: 1;
 }

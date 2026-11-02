@@ -41,3 +41,17 @@
   font-size: 0.9rem;
   color: var(--c-text-dim);
 }
+
+/* Oyun içi menüde Ege'nin o anki hali (kıyafeti yükselişi gösterir) */
+.gamemenu__ege {
+  position: absolute;
+  right: var(--space-3);
+  top: -86px;
+  width: 120px;
+  pointer-events: none;
+}
+
+.sheet__body {
+  position: relative;
+  overflow: visible;
+}

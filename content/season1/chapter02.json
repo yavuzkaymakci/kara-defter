@@ -2,6 +2,7 @@
   "id": "s1c02",
   "title": "Defter",
   "startDay": 2,
+  "cover": "notebook",
   "startNode": "c02_morning",
   "nodes": {
     "c02_morning": {
@@ -13,6 +14,8 @@
     },
     "c02_hasan": {
       "id": "c02_hasan",
+      "presentation": "notebook",
+      "caption": "Hasan Usta — iki yıl önce",
       "text": "Hasan Usta. Mahallenin eski tamircisi. İki yıl önce bir sabah dükkânını açmadı, bir daha kimse görmedi. Defterdeki tarih o sabah.",
       "background": "home_morning",
       "mood": "mystery",
@@ -21,6 +24,7 @@
     },
     "c02_nil": {
       "id": "c02_nil",
+      "expression": "afraid",
       "speaker": "nil",
       "text": "Ege? Yüzün bembeyaz. Kerem'den haber var mı? Gel, otur. Bir şey ye önce.",
       "background": "neighborhood_day",
@@ -29,6 +33,7 @@
     },
     "c02_nil2": {
       "id": "c02_nil2",
+      "expression": "tense",
       "speaker": "nil",
       "text": "Hasan Usta'nın dükkânı mı? Hâlâ kapalı, kepenk paslandı. Ama geçen ay Kerem'i arka kapıdan girerken gördüm. Gece yarısı.",
       "background": "neighborhood_day",
@@ -55,6 +60,8 @@
     },
     "c02_lock_success": {
       "id": "c02_lock_success",
+      "presentation": "notebook",
+      "caption": "47",
       "text": "Kilit sessizce teslim oluyor. İçeride toz ve yağ kokusu. Tezgâhın altında gizli bir çekmece; içinde bir kâğıt, üstünde iki rakam: 47.",
       "background": "shop_closed",
       "mood": "mystery",
@@ -136,6 +143,7 @@
     },
     "c02_hide_nil": {
       "id": "c02_hide_nil",
+      "expression": "neutral",
       "speaker": "nil",
       "text": "Ne olduğunu sormayacağım. Ama bir gün anlatacaksın. Söz ver. Defter ilaç kolilerinin arasında kalsın, kimse oraya bakmaz.",
       "background": "street_night",
@@ -165,6 +173,8 @@
     },
     "c02_wall": {
       "id": "c02_wall",
+      "presentation": "panel",
+      "caption": "SIRA SENDE",
       "text": "Dükkânın duvarında, dün gece orada olmayan bir yazı. Boya hâlâ ıslak: SIRA SENDE.",
       "background": "shop_closed",
       "mood": "danger",

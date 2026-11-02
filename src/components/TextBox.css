@@ -3,9 +3,8 @@
   padding: var(--space-4);
   border: 1px solid var(--c-line);
   border-radius: var(--radius);
-  background: rgba(11, 15, 26, 0.86);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(9, 12, 20, 0.94);
+  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.45);
 }
 
 .textbox__speaker {

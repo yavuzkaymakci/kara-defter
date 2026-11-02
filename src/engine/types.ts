@@ -58,7 +58,23 @@ export interface StoryNode {
   branches?: { conditions: Condition[]; next: string }[]; // görünmez dallanma (ilk eşleşen)
   goto?: 'hub' | 'chapterEnd';
   cliffhanger?: boolean;
+  // --- 13. Görsel Kimlik (isteğe bağlı; 8.3'teki alanları değiştirmez) ---
+  /** Konuşan karakterin ifadesi (yoksa neutral). */
+  expression?: Expression;
+  /** Sinematik sunum: panel, telefon, radyo, defter sayfası, manşet. */
+  presentation?: Presentation;
+  /** Sunumda görünen metin (telefon mesajı, manşet, el yazısı, panel ses efekti). */
+  caption?: string;
 }
+
+export type Expression = 'neutral' | 'tense' | 'angry' | 'afraid';
+export type Presentation = 'panel' | 'phone' | 'radio' | 'notebook' | 'headline';
+export type CoverKey = 'door' | 'notebook' | 'crane' | 'shadow' | 'cards' | 'bulb' | 'elevator' | 'radio' | 'photo';
+export const EXPRESSIONS: readonly Expression[] = ['neutral', 'tense', 'angry', 'afraid'];
+export const PRESENTATIONS: readonly Presentation[] = ['panel', 'phone', 'radio', 'notebook', 'headline'];
+export const COVER_KEYS: readonly CoverKey[] = ['door', 'notebook', 'crane', 'shadow', 'cards', 'bulb', 'elevator', 'radio', 'photo'];
+/** Bu sunumlar caption olmadan anlamsızdır. */
+export const CAPTION_REQUIRED: readonly Presentation[] = ['phone', 'notebook', 'headline'];
 
 export interface Chapter {
   id: string; // "s1c01"
@@ -66,6 +82,8 @@ export interface Chapter {
   startDay: number;
   startNode: string;
   nodes: Record<string, StoryNode>;
+  /** Bölüm kapak kartındaki sembol (13.6). */
+  cover?: CoverKey;
 }
 
 // ---------------------------------------------------------------------------

@@ -255,9 +255,20 @@ const EXTRA: Partial<Record<string, { label: string; params: Record<string, unkn
 /** Mini oyunu doğrudan aç (sonucu zorlamak için oyunun altındaki debug butonları). */
 function MiniTab({ onOpen }: { onOpen: () => void }) {
   const openSandbox = useGameStore((s) => s.openSandbox);
+  const navigate = useGameStore((s) => s.navigate);
   const [difficulty, setDifficulty] = useState<1 | 2 | 3 | 4 | 5>(2);
   return (
     <>
+      <button
+        type="button"
+        className="dbg__btn"
+        onClick={() => {
+          navigate('gallery');
+          onOpen();
+        }}
+      >
+        Galeri: karakterler, mekanlar, sunumlar, kapaklar
+      </button>
       <div className="dbg__row">
         <span className="dbg__key">Zorluk</span>
         <div className="dbg__row-ctrl">

@@ -13,6 +13,18 @@
 }
 
 /* Sodyum lambası turuncusu şehir parıltısı */
+.city__moon {
+  position: absolute;
+  top: calc(var(--safe-top) + 3%);
+  right: 9%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #dfe8f7;
+  box-shadow: 0 0 60px 20px rgba(143, 179, 232, 0.18);
+  opacity: 0.85;
+}
+
 .city__glow {
   position: absolute;
   left: -20%;
@@ -91,4 +103,12 @@
   to {
     transform: translate3d(-4%, 50%, 0);
   }
+}
+
+.fx-reduced .city__rain,
+.fx-reduced .city__beacon {
+  animation: none;
+}
+.fx-reduced .city__rain {
+  display: none;
 }

@@ -2,6 +2,7 @@
   "id": "s1c07",
   "title": "Asansör",
   "startDay": 20,
+  "cover": "elevator",
   "startNode": "c07_job",
   "nodes": {
     "c07_job": {
@@ -38,6 +39,7 @@
     },
     "c07_stranger1": {
       "id": "c07_stranger1",
+      "expression": "neutral",
       "speaker": "stranger",
       "text": "Ege. Yirmi iki yaşında. Annesini hiç tanımadı. Abisi otuz gün önce değil, otuz bir gün önce kayboldu. Bir günü saymayı unuttun.",
       "background": "elevator",
@@ -46,6 +48,7 @@
     },
     "c07_stranger2": {
       "id": "c07_stranger2",
+      "expression": "tense",
       "speaker": "stranger",
       "text": "Korkma. Seni tanıyorum, çünkü herkesi tanımam gerekiyor. Yirmi dakikamız var. Bir tek soru soracağım.",
       "textVariants": [
@@ -60,6 +63,8 @@
     },
     "c07_question": {
       "id": "c07_question",
+      "expression": "tense",
+      "presentation": "panel",
       "speaker": "stranger",
       "text": "Bir gün ya kardeşini ya da bu şehri kurtarabileceksin. İkisini birden değil. Hangisi?",
       "background": "elevator",
@@ -98,6 +103,7 @@
     },
     "c07_after": {
       "id": "c07_after",
+      "expression": "neutral",
       "speaker": "stranger",
       "text": "Peki.",
       "textVariants": [
@@ -127,6 +133,8 @@
     },
     "c07_camera": {
       "id": "c07_camera",
+      "presentation": "panel",
+      "caption": "KAMERA 3 · TEK KİŞİ",
       "text": "Güvenlik görevlisi kamera kaydını gösteriyor: asansöre tek başına biniyorsun. Yirmi dakika boyunca boşluğa konuşuyorsun.",
       "background": "plaza",
       "mood": "mystery",
@@ -134,6 +142,8 @@
     },
     "c07_ticket": {
       "id": "c07_ticket",
+      "presentation": "notebook",
+      "caption": "VAPUR · 03.00 · İsim: Ege",
       "text": "Gece ceketini asarken cebinden bir şey düşüyor. Kimsenin koyduğunu görmediğin bir vapur bileti: \"03.00 — İsim: Ege.\"",
       "background": "home_night",
       "mood": "mystery",

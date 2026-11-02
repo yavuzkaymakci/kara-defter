@@ -1,5 +1,8 @@
-import { motion } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChapterCover } from '../art/ChapterCover';
+import { hasPortrait, Portrait } from '../art/Portrait';
+import { PresentationView } from '../art/Presentation';
 import { ChoiceList } from '../components/ChoiceList';
 import { EventToasts, type MessageEvent } from '../components/EventToasts';
 import { GameMenu } from '../components/GameMenu';
@@ -19,6 +22,7 @@ import { MiniGameHost } from '../minigames/MiniGameHost';
 import { haptic } from '../platform/haptics';
 import { useGameStore } from '../state/gameStore';
 import { formatMoney } from '../utils/format';
+import { currentOutfit } from '../utils/outfit';
 import { HubView } from './HubScreen';
 import './StoryScreen.css';
 
@@ -30,6 +34,19 @@ export function StoryScreen() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [messages, setMessages] = useState<MessageEvent[]>([]);
   const onMessages = useCallback((m: MessageEvent[]) => setMessages((prev) => [...prev, ...m]), []);
+
+  // Bölüm kapağı: bir bölümün başlangıç düğümüne girildiğinde bir kez gösterilir.
+  const [cover, setCover] = useState<string | null>(null);
+  const coverShown = useRef<string | null>(null);
+  const atStart = game?.location.kind === 'node' && findChapter(story, game.chapterId)?.startNode === game.location.nodeId;
+  const chapterKey = game ? `${game.chapterId}:${game.choiceLog.length}` : null;
+  useEffect(() => {
+    if (atStart && chapterKey && coverShown.current !== chapterKey) {
+      coverShown.current = chapterKey;
+      setCover(game!.chapterId);
+    }
+  }, [atStart, chapterKey, game]);
+  const closeCover = useCallback(() => setCover(null), []);
 
   if (!game) {
     return (
@@ -44,9 +61,12 @@ export function StoryScreen() {
 
   const node = getCurrentNode(story, game);
   const where = game.location.kind;
+  const blackout = node?.background === 'blackout';
+  const coverChapter = cover ? findChapter(story, cover) : undefined;
+  const coverIndex = cover ? story.chapters.findIndex((c) => c.id === cover) : -1;
 
   return (
-    <div className="screen story no-touch">
+    <div className={`screen story no-touch${blackout ? ' is-blackout' : ''}`}>
       {node ? (
         <StoryBackground node={node} shake={shake} />
       ) : (
@@ -59,9 +79,22 @@ export function StoryScreen() {
       {where === 'hub' && <HubView game={game} />}
       {messages[0] && <MessageCard message={messages[0]} onClose={() => setMessages((m) => m.slice(1))} />}
       {menuOpen && <GameMenu onClose={() => setMenuOpen(false)} />}
+      <AnimatePresence>
+        {coverChapter && (
+          <ChapterCover
+            key={coverChapter.id}
+            number={coverIndex + 1}
+            title={coverChapter.title}
+            day={coverChapter.startDay}
+            cover={coverChapter.cover}
+            onDone={closeCover}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }
+
 
 interface NodeViewProps {
   node: StoryNode;
@@ -101,9 +134,31 @@ function NodeView({ node, game, onShake }: NodeViewProps) {
 
   const mg = node.minigame;
 
+  const showPortrait = !node.presentation && hasPortrait(node.speaker);
+
   return (
     <>
       <div className="story__tap" onClick={onTap} />
+      <div className="story__stage">
+        {node.presentation ? (
+          <PresentationView node={node} />
+        ) : (
+          <AnimatePresence>
+            {showPortrait && (
+              <motion.div
+                key={`${node.speaker}-${node.expression ?? 'neutral'}`}
+                className={`story__portrait story__portrait--${node.speaker}`}
+                initial={{ opacity: 0, x: -24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease: 'easeOut' }}
+              >
+                <Portrait id={node.speaker as never} expression={node.expression} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        )}
+      </div>
       <div className="story__bottom">
         <TextBox text={text} speaker={speakerName(node.speaker)} speed={speed} skip={skip} onDone={onTextDone} />
 
@@ -143,8 +198,15 @@ function ChapterEndView({ game }: { game: GameState }) {
   const decisions = chapterDecisions(game);
   return (
     <motion.div className="story__end" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2 }}>
-      <span className="story__end-label">{nextChapter ? 'Bölüm sonu' : 'Sezon 1 sonu'}</span>
-      <h2>{chapter?.title}</h2>
+      <div className="story__end-panel">
+        <div className="story__end-portrait">
+          <Portrait id="ege" outfit={currentOutfit(game)} expression={nextChapter ? 'tense' : 'afraid'} />
+        </div>
+        <div className="story__end-caption">
+          <span className="story__end-label">{nextChapter ? 'Bölüm sonu' : 'Sezon 1 sonu'}</span>
+          <h2>{chapter?.title}</h2>
+        </div>
+      </div>
       {decisions.length > 0 && (
         <ul className="story__decisions">
           {decisions.map((d, i) => (

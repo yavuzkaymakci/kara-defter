@@ -2,6 +2,7 @@
   "id": "s1c01",
   "title": "Kapıdaki Adamlar",
   "startDay": 1,
+  "cover": "door",
   "startNode": "c01_wake",
   "nodes": {
     "c01_wake": {
@@ -28,6 +29,7 @@
     },
     "c01_open": {
       "id": "c01_open",
+      "expression": "tense",
       "speaker": "kenan",
       "text": "Ege, değil mi? Ben Kenan. Abinin arkadaşıyım. Pek sevmediği türden bir arkadaş.",
       "background": "doorway",
@@ -36,6 +38,7 @@
     },
     "c01_kenan_demand": {
       "id": "c01_kenan_demand",
+      "expression": "tense",
       "speaker": "kenan",
       "text": "Abin bize yedi yüz elli bin borçlu, evlat. Abin ortada yok. Ama sen buradasın.",
       "background": "doorway",
@@ -79,6 +82,7 @@
     },
     "c01_kenan_beg": {
       "id": "c01_kenan_beg",
+      "expression": "angry",
       "speaker": "kenan",
       "text": "Yalvarmak abine yakışırdı. Sana yakışmıyor. Dik dur, evlat. Daha otuz günün var.",
       "background": "doorway",
@@ -87,6 +91,8 @@
     },
     "c01_kenan_slap": {
       "id": "c01_kenan_slap",
+      "presentation": "panel",
+      "caption": "ŞAK!",
       "text": "Tokat öyle hızlı geliyor ki acıyı sonradan hissediyorsun. Kenan elini silkiyor. Gülümsemesi genişliyor.",
       "background": "doorway",
       "mood": "danger",
@@ -95,6 +101,8 @@
     },
     "c01_kenan_respect": {
       "id": "c01_kenan_respect",
+      "expression": "neutral",
+      "presentation": "panel",
       "speaker": "kenan",
       "text": "Dişli. Abinde bu yoktu. Bunu aklımda tutacağım.",
       "background": "doorway",
@@ -103,6 +111,7 @@
     },
     "c01_kenan_deal": {
       "id": "c01_kenan_deal",
+      "expression": "neutral",
       "speaker": "kenan",
       "text": "Faizi dondurmak... Peki. Yedi gün faiz yok. Sekizinci gün işler değişir. Anlaştık mı? Anlaştık.",
       "background": "doorway",
@@ -118,6 +127,7 @@
     },
     "c01_terms": {
       "id": "c01_terms",
+      "expression": "tense",
       "speaker": "kenan",
       "text": "Yedi yüz elli bin. Otuz gün. Abin dönmezse borç senin. Dönerse de senin, çünkü onu bulamayacağız.",
       "background": "doorway",
@@ -154,6 +164,8 @@
     },
     "c01_lastpage": {
       "id": "c01_lastpage",
+      "presentation": "notebook",
+      "caption": "Ege — otuz gün sonra",
       "text": "Son sayfa. Tek bir isim: Ege. Senin adın. Yanında bir tarih: bugünden tam otuz gün sonrası.",
       "background": "kerem_room",
       "mood": "mystery",
@@ -172,6 +184,8 @@
     },
     "c01_radio": {
       "id": "c01_radio",
+      "presentation": "radio",
+      "caption": "…defteri onlara verme…",
       "speaker": "radio",
       "text": "...Ege. Benim. Defteri onlara verme. Hiçbir şeye inanma. Benim söylediklerime bile.",
       "background": "radio_night",
@@ -181,6 +195,8 @@
     },
     "c01_radio_date": {
       "id": "c01_radio_date",
+      "presentation": "radio",
+      "caption": "03:00 · ??.??.???? · kayıt sonu",
       "text": "Kerem'in sesi. Bir tarih okuyor: gelecekten bir gün. Sonra hışırtı yükseliyor ve kayıt kesiliyor.",
       "background": "radio_night",
       "mood": "mystery",

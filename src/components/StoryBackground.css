@@ -1,30 +1,19 @@
-.story-bg {
+.scene {
   position: absolute;
   inset: -12px; /* titreme sırasında kenar görünmesin */
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
+  background: #000;
 }
 
-.story-bg > * {
+.scene > * {
   position: absolute;
   inset: 0;
 }
 
-.story-bg__base,
-.story-bg__glow {
-  transition: background 0.8s ease;
-}
-
-.story-bg__prop {
-  top: calc(var(--safe-top) + 64px);
-  left: 0;
-  width: 100%;
-  height: 62%;
-  opacity: 0.95;
-}
-
-.story-bg__rain {
+/* --- Yağmur: eğik çizgi deseni, transform ile kayar (GPU dostu) --- */
+.atmo-rain {
   left: -20%;
   top: -100%;
   width: 140%;
@@ -33,54 +22,203 @@
     100deg,
     transparent 0px,
     transparent 9px,
-    rgba(180, 196, 230, 0.1) 9px,
-    rgba(180, 196, 230, 0.1) 10px,
+    rgba(180, 196, 230, 0.13) 9px,
+    rgba(180, 196, 230, 0.13) 10px,
     transparent 10px,
     transparent 26px
   );
   background-size: 100% 90px;
-  animation: story-rain 1s linear infinite;
   will-change: transform;
+  opacity: 0;
+  transition: opacity 0.8s ease;
 }
 
-@keyframes story-rain {
+.atmo-rain--far {
+  animation: atmo-rain 1.4s linear infinite;
+}
+
+.atmo-rain--near {
+  background-size: 100% 140px;
+  animation: atmo-rain 0.75s linear infinite;
+}
+
+@keyframes atmo-rain {
   to {
     transform: translate3d(-4%, 50%, 0);
   }
 }
 
-.story-bg__mood {
-  transition: background 0.6s ease;
+.mood-calm .atmo-rain--far {
+  opacity: 0.55;
+}
+.mood-tense .atmo-rain--far,
+.mood-tense .atmo-rain--near {
+  opacity: 1;
+}
+.mood-danger .atmo-rain--far {
+  opacity: 0.6;
+}
+.mood-mystery .atmo-rain--far {
+  opacity: 0.3;
+}
+/* İç mekanda yağmur camdaki damlalar gibi silik */
+.is-interior .atmo-rain {
+  opacity: 0 !important;
+}
+.is-interior.mood-calm .atmo-rain--far,
+.is-interior.mood-tense .atmo-rain--far {
+  opacity: 0.07 !important;
 }
 
-.mood-tense .story-bg__mood {
-  background: radial-gradient(ellipse at 50% 120%, rgba(242, 153, 74, 0.12), transparent 60%);
+/* --- Vinyet --- */
+.atmo-vignette {
+  background: radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+}
+.mood-tense .atmo-vignette,
+.mood-danger .atmo-vignette {
+  background: radial-gradient(ellipse at 50% 40%, transparent 30%, rgba(0, 0, 0, 0.82) 100%);
 }
 
-.mood-danger .story-bg__mood {
-  background: radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(229, 72, 77, 0.28) 100%);
-  animation: danger-pulse 1.6s ease-in-out infinite;
+/* --- Tehlike: kırmızımsı ışık nabzı --- */
+.atmo-tint {
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
-
-.mood-mystery .story-bg__mood {
-  background: radial-gradient(ellipse at 50% 30%, rgba(90, 110, 200, 0.18), transparent 65%);
+.mood-danger .atmo-tint {
+  opacity: 1;
+  background: radial-gradient(ellipse at 50% 60%, rgba(229, 72, 77, 0.08), rgba(229, 72, 77, 0.32) 100%);
+  animation: atmo-pulse 1.8s ease-in-out infinite;
 }
-
-@keyframes danger-pulse {
+.mood-tense .atmo-tint {
+  opacity: 1;
+  background: linear-gradient(0deg, rgba(242, 153, 74, 0.12), transparent 50%);
+}
+@keyframes atmo-pulse {
   50% {
     opacity: 0.55;
   }
 }
 
-.story-bg__vignette {
-  background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0, 0, 0, 0.65) 100%);
+/* Tehlikede ara ara kısa titreme */
+.mood-danger {
+  animation: atmo-jolt 4.5s linear infinite;
+}
+@keyframes atmo-jolt {
+  0%,
+  88%,
+  100% {
+    transform: translate(0, 0);
+  }
+  90% {
+    transform: translate(-3px, 1px);
+  }
+  92% {
+    transform: translate(2px, -2px);
+  }
+  94% {
+    transform: translate(-1px, 2px);
+  }
 }
 
-.story-bg.is-shaking {
-  animation: shake 0.35s linear infinite;
+/* --- Gizem: sis ve ışık titremesi --- */
+.atmo-fog {
+  opacity: 0;
+  transition: opacity 1s ease;
+  will-change: transform;
+}
+.atmo-fog--a {
+  left: -40%;
+  width: 180%;
+  background: radial-gradient(ellipse at 30% 70%, rgba(170, 185, 215, 0.22), transparent 55%),
+    radial-gradient(ellipse at 80% 40%, rgba(170, 185, 215, 0.14), transparent 50%);
+  animation: atmo-fog 22s ease-in-out infinite alternate;
+}
+.atmo-fog--b {
+  left: -40%;
+  width: 180%;
+  background: radial-gradient(ellipse at 60% 85%, rgba(200, 210, 230, 0.2), transparent 50%);
+  animation: atmo-fog 15s ease-in-out infinite alternate-reverse;
+}
+.mood-mystery .atmo-fog,
+.bg-ferry_fog .atmo-fog {
+  opacity: 1;
+}
+@keyframes atmo-fog {
+  to {
+    transform: translate3d(18%, -2%, 0);
+  }
 }
 
-@keyframes shake {
+.atmo-flicker {
+  background: #000;
+  opacity: 0;
+}
+.mood-mystery .atmo-flicker {
+  animation: atmo-flicker 6s steps(1) infinite;
+}
+@keyframes atmo-flicker {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  61% {
+    opacity: 0.35;
+  }
+  62% {
+    opacity: 0;
+  }
+  64% {
+    opacity: 0.25;
+  }
+  65% {
+    opacity: 0;
+  }
+}
+
+/* --- Elektrik kesintisi: kısa bir titreme, sonra gerçek karanlık --- */
+.bg-blackout .atmo-tint,
+.bg-blackout .atmo-fog {
+  display: none;
+}
+.bg-blackout .atmo-vignette {
+  background: radial-gradient(ellipse at 55% 45%, transparent 10%, #000 55%);
+}
+.bg-blackout.mood-danger {
+  animation: none;
+}
+.atmo-powercut {
+  background: #000;
+  animation: atmo-powercut 1.2s ease-out forwards;
+}
+@keyframes atmo-powercut {
+  0% {
+    opacity: 0;
+    background: #f7f0d8;
+  }
+  6% {
+    opacity: 0.5;
+    background: #f7f0d8;
+  }
+  10% {
+    opacity: 1;
+    background: #000;
+  }
+  18% {
+    opacity: 0.2;
+  }
+  24% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Zamanlı seçim titremesi */
+.scene.is-shaking {
+  animation: atmo-shake 0.35s linear infinite;
+}
+@keyframes atmo-shake {
   0%,
   100% {
     transform: translate(0, 0);
@@ -94,4 +232,20 @@
   75% {
     transform: translate(-1px, 2px);
   }
+}
+
+/* --- Azaltılmış efekt: hareket yok, yalnızca durağan ton --- */
+.fx-reduced .scene,
+.fx-reduced .atmo-rain,
+.fx-reduced .atmo-fog,
+.fx-reduced .atmo-flicker,
+.fx-reduced .atmo-tint {
+  animation: none !important;
+}
+.fx-reduced .atmo-rain {
+  display: none;
+}
+.fx-reduced .atmo-powercut {
+  animation: none;
+  opacity: 0;
 }

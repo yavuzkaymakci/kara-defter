@@ -15,6 +15,7 @@
         },
         "xp_nurse": {
           "id": "xp_nurse",
+          "expression": "tense",
           "speaker": "nurse",
           "text": "Kayıtsız bir hasta var. Üç gündür burada. Kimliği yok, arayanı yok. Sadece bir kelime söylüyor. Gel, bak.",
           "background": "hospital",
@@ -86,6 +87,7 @@
       "nodes": {
         "xt_intro": {
           "id": "xt_intro",
+          "expression": "tense",
           "speaker": "rizza",
           "text": "Ne işin var burada? Sabah geldin ya. Vardiyanı bitirdin, yevmiyeni aldın. İmzan da burada.",
           "background": "port_day",
@@ -122,6 +124,7 @@
         },
         "xt_ask": {
           "id": "xt_ask",
+          "expression": "afraid",
           "speaker": "rizza",
           "text": "Kerem de bir keresinde aynısını söylemişti. Kendini görmüş, kapıdan çıkarken. Bir hafta sonra kayboldu.",
           "background": "port_day",

@@ -4,7 +4,11 @@
 import { collectFlagKeys } from './conditions';
 import { HEAT_OVERFLOW_SUFFIX, isChapterData, isCharactersData, isHubEventsData, isNotebookData, isScenesData, type ContentFile } from './story';
 import {
+  CAPTION_REQUIRED,
   COMPARE_OPS,
+  COVER_KEYS,
+  EXPRESSIONS,
+  PRESENTATIONS,
   MINIGAME_TYPES,
   RELATION_KEYS,
   RESUME,
@@ -132,6 +136,7 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
     else chapterIds.add(ch.id);
     if (!isStr(ch.title)) add('error', file, ch.id, 'Bölümün title alanı yok.');
     if (!scene && (!isNum(ch.startDay) || ch.startDay < 1 || ch.startDay > 30)) add('error', file, ch.id, 'startDay 1–30 arasında olmalı.');
+    if (ch.cover !== undefined && !COVER_KEYS.includes(ch.cover)) add('error', file, ch.id, `Geçersiz kapak: ${String(ch.cover)}`);
 
     for (const [key, node] of Object.entries(ch.nodes)) {
       if (!isObj(node)) {
@@ -263,6 +268,18 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
       if (node.background !== undefined && options.backgroundKeys && !options.backgroundKeys.includes(node.background)) {
         add('error', file, where, `Bilinmeyen arka plan: ${node.background}`);
       }
+      if (node.expression !== undefined) {
+        if (!EXPRESSIONS.includes(node.expression)) add('error', file, where, `Geçersiz ifade: ${String(node.expression)}`);
+        else if (!node.speaker) add('warning', file, where, 'İfade verilmiş ama konuşmacı yok.');
+      }
+      if (node.presentation !== undefined && !PRESENTATIONS.includes(node.presentation)) {
+        add('error', file, where, `Geçersiz sunum: ${String(node.presentation)}`);
+      }
+      if (node.caption !== undefined && typeof node.caption !== 'string') add('error', file, where, 'caption metin olmalı.');
+      if (node.presentation && CAPTION_REQUIRED.includes(node.presentation) && !isStr(node.caption)) {
+        add('error', file, where, `"${node.presentation}" sunumu caption ister.`);
+      }
+      if (node.caption !== undefined && !node.presentation) add('warning', file, where, 'caption var ama presentation yok.');
       if (node.cliffhanger) hasCliffhanger = true;
 
       checkEffects(node.onEnter, file, `${where} › onEnter`);

@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Portrait } from '../art/Portrait';
 import { story } from '../content/story';
+import { currentOutfit } from '../utils/outfit';
 import { useGameStore } from '../state/gameStore';
 import { MenuButton } from './MenuButton';
 import { SaveSlotList } from './SaveSlotList';
@@ -8,7 +10,8 @@ import { Sheet } from './Sheet';
 /** Oyun içi menü: defter, ilişkiler, kayıt yuvaları, ana menü. */
 export function GameMenu({ onClose }: { onClose: () => void }) {
   const navigate = useGameStore((s) => s.navigate);
-  const pages = useGameStore((s) => s.game?.notebook.length ?? 0);
+  const game = useGameStore((s) => s.game);
+  const pages = game?.notebook.length ?? 0;
   const [saving, setSaving] = useState(false);
 
   if (saving) {
@@ -23,6 +26,11 @@ export function GameMenu({ onClose }: { onClose: () => void }) {
 
   return (
     <Sheet title="Menü" onClose={onClose}>
+      {game && (
+        <div className="gamemenu__ege" aria-hidden="true">
+          <Portrait id="ege" outfit={currentOutfit(game)} />
+        </div>
+      )}
       <MenuButton variant="primary" onClick={onClose}>
         Devam
       </MenuButton>

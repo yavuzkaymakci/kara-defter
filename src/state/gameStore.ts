@@ -21,13 +21,16 @@ export type ScreenId =
   | 'relations'
   | 'minigame'
   | 'chapters'
-  | 'settings';
+  | 'settings'
+  | 'gallery';
 
 export type TextSpeed = 'slow' | 'normal' | 'fast';
 
 export interface Settings {
   textSpeed: TextSpeed;
   haptics: boolean;
+  /** Yağmur, sis, paralaks, titreme ve ışık titremesi kapalı (13.7). */
+  reducedEffects: boolean;
 }
 
 /** Bir kayıt yuvası: motorun oyun durumu + listede gösterilecek etiket. */
@@ -89,7 +92,8 @@ interface GameStore {
   hubEndDay: () => void;
 }
 
-const defaultSettings: Settings = { textSpeed: 'normal', haptics: true };
+const prefersReducedMotion = typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+const defaultSettings: Settings = { textSpeed: 'normal', haptics: true, reducedEffects: prefersReducedMotion };
 
 const emptySlots = (): (SaveSlot | null)[] => Array.from({ length: SLOT_COUNT }, () => null);
 
@@ -197,8 +201,8 @@ export const useGameStore = create<GameStore>()(
       migrate: (persisted, version) => {
         const p = (persisted ?? {}) as Partial<GameStore>;
         if (version < 2) return { settings: { ...defaultSettings, ...p.settings }, autosave: null, slots: emptySlots(), checkpoints: {} };
-        if (version < 3) return { ...p, checkpoints: {} };
-        return p;
+        if (version < 3) return { ...p, checkpoints: {}, settings: { ...defaultSettings, ...p.settings } };
+        return { ...p, settings: { ...defaultSettings, ...p.settings } };
       },
     },
   ),

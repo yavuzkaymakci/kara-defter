@@ -2,10 +2,14 @@
   "id": "s1c05",
   "title": "Masa",
   "startDay": 13,
+  "cover": "cards",
   "startNode": "c05_call",
   "nodes": {
     "c05_call": {
       "id": "c05_call",
+      "expression": "neutral",
+      "presentation": "phone",
+      "caption": "Kenan",
       "speaker": "kenan",
       "text": "Yarın akşam boş musun? Boş olsan da olmasan da, boşsun. Bir iş var. Borcuna iyi gelecek türden.",
       "background": "home_morning",
@@ -14,6 +18,7 @@
     },
     "c05_kenan": {
       "id": "c05_kenan",
+      "expression": "tense",
       "speaker": "kenan",
       "text": "Limanın arkasında bir kumar masası var. Büyük adamlar oynar. Sen kulağını aç. Ne duyarsan bana getir, borcundan düşerim.",
       "textVariants": [
@@ -28,6 +33,7 @@
     },
     "c05_kenan2": {
       "id": "c05_kenan2",
+      "expression": "neutral",
       "speaker": "kenan",
       "text": "Masada oyun pazarlıktır. Oynamazsan seni oturtmazlar. Kaybetmemeye çalış. Benim paramla oynuyorsun.",
       "background": "street_night",
@@ -85,6 +91,8 @@
     },
     "c05_hear": {
       "id": "c05_hear",
+      "presentation": "panel",
+      "caption": "ON ÜÇ SANDALYE",
       "text": "Arada Aksoy yanındakine fısıldıyor: \"Masadaki on üç sandalyeden biri boşaldı. Kimin oturacağına ayın on sekizinde karar verilecek.\"",
       "background": "gambling_den",
       "mood": "mystery",
@@ -146,6 +154,8 @@
     },
     "c05_aksoy": {
       "id": "c05_aksoy",
+      "expression": "neutral",
+      "presentation": "panel",
       "speaker": "aksoy",
       "text": "Kerem'in kardeşi. Tabii. Aynı gözler. Abine söyle, defter onun değil. Ama bunu ona söyleyen ben olmayayım, değil mi?",
       "background": "gambling_den",
@@ -161,6 +171,8 @@
     },
     "c05_home": {
       "id": "c05_home",
+      "presentation": "radio",
+      "caption": "18'i · 23.40 · 7 dakika · Hasan'ın evi",
       "speaker": "radio",
       "text": "Eve döndüğünde radyo açık. Sen açmadın. Yeni bir mesaj: \"On sekizinde, gece 23.40. Yedi dakika. Hasan'ın evine git.\"",
       "background": "radio_night",

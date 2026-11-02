@@ -22,6 +22,7 @@ npm run icons           # PWA ikonlarını public/icons altına yeniden üretir
 - Mini oyunlar `src/minigames/<oyun>/` altında React'tan bağımsız sınıflardır; `MiniGameHost` ortak akışı yönetir. Debug menüsündeki "Mini" sekmesi her oyunu doğrudan açar.
 - Mobil: dikey ekran, dokunma alanları en az 56px (`--touch-min`), `100dvh`, safe area (`--safe-*`). Kaydırılması gereken alanlara `.scroll`, kaydırılmaması gereken oyun alanlarına `.no-touch` sınıfı verilir.
 - Renkler `src/theme/tokens.css` (CSS) ve `src/theme/colors.ts` (canvas) içinde; ikisi aynı tutulur.
-- Dış görsel dosyası yok (PWA ikonları hariç); arka planlar CSS gradyan ve inline SVG.
+- Dış görsel dosyası yok (PWA ikonları hariç). Görsel kimlik (GAME_DESIGN.md 13): noir çizgi roman; `src/art/` altında portreler (`Portrait.tsx`), katmanlı mekanlar (`Location.tsx`), sinematik sunumlar (`Presentation.tsx`) ve bölüm kapakları (`ChapterCover.tsx`). Animasyonlarda yalnızca `transform`/`opacity`; SVG/CSS filtre ve blur kullanılmaz. Hareketli her efekt `.fx-reduced` altında kapatılmalı.
+- Debug menüsü → Mini → Galeri: tüm portre ifadeleri, mekanlar, sunumlar ve kapaklar.
 - Geliştirici menüsü yalnızca `import.meta.env.DEV` veya `?debug=1` ile açılır.
 - Windows notu: proje yolunda "ı" olduğu için Node'un özyinelemeli `fs.rmSync`'i burada sessizce çalışmıyor; `dist/` temizliği `scripts/clean.mjs` ile yapılır.

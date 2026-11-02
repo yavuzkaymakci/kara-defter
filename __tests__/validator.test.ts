@@ -200,6 +200,25 @@ describe('validateContent', () => {
     expect(errors).toContain('Bilinmeyen konuşmacı: hayalet');
   });
 
+  it('görsel alanları (ifade, sunum, caption, kapak) denetler', () => {
+    const { errors, warnings } = messages(
+      mutate(([c1]) => {
+        c1.cover = 'moon' as never;
+        c1.nodes.c01_start.expression = 'smug' as never;
+        c1.nodes.c01_win.expression = 'angry';
+        c1.nodes.c01_meh.presentation = 'hologram' as never;
+        c1.nodes.c01_lose.presentation = 'phone';
+        c1.nodes.c01_end.caption = 'yalnız';
+      }),
+    );
+    expect(errors).toContain('Geçersiz kapak: moon');
+    expect(errors).toContain('Geçersiz ifade: smug');
+    expect(errors).toContain('Geçersiz sunum: hologram');
+    expect(errors).toContain('"phone" sunumu caption ister.');
+    expect(warnings).toContain('İfade verilmiş ama konuşmacı yok.');
+    expect(warnings).toContain('caption var ama presentation yok.');
+  });
+
   it('boş içerikte hata vermez', () => {
     expect(messages([]).errors).toEqual([]);
   });

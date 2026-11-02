@@ -2,6 +2,7 @@
   "id": "s1c04",
   "title": "Gölge",
   "startDay": 9,
+  "cover": "shadow",
   "startNode": "c04_street",
   "nodes": {
     "c04_street": {
@@ -87,6 +88,7 @@
     },
     "c04_catch_ok": {
       "id": "c04_catch_ok",
+      "expression": "afraid",
       "speaker": "leyla",
       "text": "Tamam! Tamam, bırak. Konuşacağım. Ama burada değil.",
       "background": "street_night",
@@ -144,6 +146,7 @@
     },
     "c04_leyla": {
       "id": "c04_leyla",
+      "expression": "neutral",
       "speaker": "leyla",
       "text": "Leyla Aras. Gazeteciyim. Bir haftadır seni izliyorum, çünkü sen de benim izlediğim adamları izliyorsun. Farkında olmadan.",
       "background": "street_night",
@@ -152,6 +155,7 @@
     },
     "c04_leyla2": {
       "id": "c04_leyla2",
+      "expression": "tense",
       "speaker": "leyla",
       "text": "Bu şehri belediye yönetmiyor, Ege. Bir masa var. Bir kurul. Kanıt lazım. Senin elinde bir şey var, değil mi?",
       "textVariants": [
@@ -196,6 +200,7 @@
     },
     "c04_ally": {
       "id": "c04_ally",
+      "expression": "afraid",
       "speaker": "leyla",
       "text": "Bir defter. İsimler ve tarihler... Tanrım. Bunu kimseye anlatma. Bana bile fazlasını anlatma. Sadece ara beni.",
       "background": "street_night",
@@ -205,6 +210,7 @@
     },
     "c04_neutral": {
       "id": "c04_neutral",
+      "expression": "neutral",
       "speaker": "leyla",
       "text": "Peki. Herkes bir gün konuşur. Kartım burada. Fikrini değiştirirsen... ya da değiştirmek zorunda kalırsan.",
       "background": "street_night",
@@ -220,6 +226,8 @@
     },
     "c04_cliff": {
       "id": "c04_cliff",
+      "expression": "tense",
+      "presentation": "panel",
       "speaker": "leyla",
       "text": "Gitmeden bir şey daha. Abin bana da ulaştı. Üç hafta önce. Senin için bir şey bıraktı. Ama sana vermemi yasakladı.",
       "background": "street_night",

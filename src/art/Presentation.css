@@ -1,0 +1,353 @@
+.pres {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* Çizgi roman tram deseni (yalnızca gradyan; filtre yok) */
+.pres-halftone {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.35) 1.1px, transparent 1.4px);
+  background-size: 6px 6px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* --- Panel --- */
+.pres-panel {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 4px solid #0a0a0c;
+  outline: 3px solid #ece6d6;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.6);
+  background: #1a1420;
+}
+
+.pres-panel__bg {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from 0deg at 50% 60%, rgba(242, 153, 74, 0.22) 0deg 6deg, transparent 6deg 14deg), #241a22;
+}
+.pres-panel.mood-danger .pres-panel__bg {
+  background: repeating-conic-gradient(from 0deg at 50% 60%, rgba(229, 72, 77, 0.3) 0deg 6deg, transparent 6deg 14deg), #2a1216;
+}
+.pres-panel.mood-mystery .pres-panel__bg {
+  background: repeating-conic-gradient(from 0deg at 50% 60%, rgba(143, 179, 232, 0.2) 0deg 6deg, transparent 6deg 14deg), #141a2a;
+}
+
+/* Yakın plan: portrenin yüzüne zoom */
+.pres-panel__face {
+  position: absolute;
+  inset: 0;
+}
+.pres-panel__face .portrait {
+  position: absolute;
+  width: 170%;
+  height: auto;
+  left: -35%;
+  top: -22%;
+}
+
+.pres-panel__sfx {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 12vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--c-danger);
+  text-shadow:
+    3px 3px 0 #0a0a0c,
+    -1px -1px 0 #0a0a0c;
+  transform: rotate(-6deg);
+}
+
+.pres-panel__caption {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  max-width: 70%;
+  padding: 4px 8px;
+  background: #e9d8a6;
+  color: #111;
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 #0a0a0c;
+}
+
+/* --- Telefon --- */
+.pres-phone {
+  position: relative;
+  width: 230px;
+  margin: 0 auto;
+  padding: 26px 12px 16px;
+  border-radius: 30px;
+  background: #0a0b10;
+  border: 3px solid #23252e;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.pres-phone__notch {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 70px;
+  height: 12px;
+  border-radius: 8px;
+  background: #000;
+  transform: translateX(-50%);
+}
+.pres-phone__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #1d2030;
+  font-size: 0.8rem;
+}
+.pres-phone__head span:last-child {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.pres-phone__head small {
+  color: var(--c-text-dim);
+}
+.pres-phone__avatar {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #2a2e3c;
+  color: var(--c-text-dim);
+  font-weight: 700;
+}
+.pres-phone__bubble {
+  margin-top: 10px;
+  padding: 6px;
+  border-radius: 14px 14px 14px 4px;
+  background: #1c2030;
+}
+.pres-phone__img {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+.pres-phone__bubble p {
+  margin: 6px 4px 2px;
+  font-size: 0.8rem;
+  color: var(--c-text-dim);
+}
+
+/* Gelen arama */
+.pres-phone--call {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 20px;
+}
+.pres-phone__caller {
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #1c2030;
+}
+.pres-phone__caller .portrait {
+  width: 180%;
+  height: auto;
+  margin: -12% 0 0 -40%;
+}
+.pres-phone__name {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+}
+.pres-phone__ring {
+  font-size: 0.8rem;
+  color: #50c878;
+  animation: cover-hint 1.2s ease-in-out infinite;
+}
+
+/* --- Radyo --- */
+.pres-radio {
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #3a2a1c, #20160e);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 rgba(255, 255, 255, 0.05);
+}
+.pres-radio__lcd {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 12px 12px;
+  border-radius: 8px;
+  background: #1a0f06;
+}
+.pres-radio__static {
+  position: absolute;
+  inset: -50% 0;
+  background: repeating-linear-gradient(0deg, rgba(242, 153, 74, 0.08) 0 1px, transparent 1px 4px);
+  animation: radio-static 0.5s steps(4) infinite;
+}
+@keyframes radio-static {
+  to {
+    transform: translateY(12px);
+  }
+}
+.pres-radio__wave {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.pres-radio__wave span {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--c-accent);
+  box-shadow: 0 0 6px rgba(242, 153, 74, 0.6);
+  animation: radio-wave 0.8s ease-in-out infinite alternate;
+}
+@keyframes radio-wave {
+  from {
+    transform: scaleY(0.1);
+  }
+  to {
+    transform: scaleY(0.85);
+  }
+}
+.pres-radio__caption {
+  position: relative;
+  margin: 10px 0 0;
+  text-align: center;
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+  text-shadow: 0 0 8px rgba(242, 153, 74, 0.5);
+}
+.pres-radio__knobs {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.pres-radio__knobs span {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #4a3a2a, #120c06);
+}
+
+/* --- Defter sayfası --- */
+.pres-note {
+  padding: 26px 22px 30px 34px;
+  border-radius: 4px 12px 12px 4px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(60, 50, 40, 0.14) 31px 32px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0, transparent 14px),
+    var(--c-paper, #d8cdb4);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 50px rgba(90, 60, 30, 0.25);
+}
+.pres-note p {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1f1a14;
+}
+
+/* --- Manşet --- */
+.pres-tv {
+  padding: 10px;
+  border-radius: 14px;
+  background: #0a0b10;
+  border: 3px solid #23252e;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+}
+.pres-tv__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.pres-tv__anchor {
+  display: block;
+  width: 100%;
+}
+.pres-tv__band {
+  position: absolute;
+  left: 0;
+  bottom: 62px;
+  padding: 3px 10px;
+  background: var(--c-danger);
+  color: #fff;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+}
+.pres-tv__title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  min-height: 42px;
+  padding: 6px 10px;
+  background: rgba(10, 16, 40, 0.94);
+  color: #fff;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.pres-tv__ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  overflow: hidden;
+  background: #e6e8ee;
+  color: #111;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pres-tv__ticker span {
+  display: inline-block;
+  padding-top: 3px;
+  padding-left: 100%;
+  animation: tv-ticker 12s linear infinite;
+}
+@keyframes tv-ticker {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.fx-reduced .pres-radio__static,
+.fx-reduced .pres-radio__wave span,
+.fx-reduced .pres-tv__ticker span {
+  animation: none;
+}
+.fx-reduced .pres-radio__wave span {
+  transform: scaleY(0.4);
+}

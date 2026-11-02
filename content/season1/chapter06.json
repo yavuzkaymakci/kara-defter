@@ -2,6 +2,7 @@
   "id": "s1c06",
   "title": "Karanlık Gece",
   "startDay": 18,
+  "cover": "bulb",
   "startNode": "c06_evening",
   "nodes": {
     "c06_evening": {
@@ -13,6 +14,8 @@
     },
     "c06_door": {
       "id": "c06_door",
+      "presentation": "panel",
+      "caption": "23.40",
       "text": "Kapının önündesin. 23.39. Sokak lambası titriyor. 23.40'ta bütün şehir kararıyor.",
       "background": "street_night",
       "mood": "danger",
@@ -96,6 +99,9 @@
     },
     "c06_nil_call": {
       "id": "c06_nil_call",
+      "expression": "afraid",
+      "presentation": "phone",
+      "caption": "Nil",
       "speaker": "nil",
       "text": "Ege? İyiyim. İyiyim... Eczanenin kepengini zorladılar ama giremediler. Defter yerinde. Ama çok korktum, Ege.",
       "background": "street_night",
@@ -112,6 +118,8 @@
     },
     "c06_news": {
       "id": "c06_news",
+      "presentation": "headline",
+      "caption": "Yedi dakikalık kesinti: üç kişiden haber alınamıyor",
       "text": "Haberler: \"Yedi dakikalık kesintide üç kişiden haber alınamıyor.\" Üç isim okunuyor. Defteri açıyorsun. Üçü de orada. Bugünün tarihiyle.",
       "background": "home_night",
       "mood": "mystery",

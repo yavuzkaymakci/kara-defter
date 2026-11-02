@@ -17,6 +17,8 @@ export function SettingsScreen() {
   const resetAllSaves = useGameStore((s) => s.resetAllSaves);
   const [confirmReset, setConfirmReset] = useState(false);
 
+  const toggleEffects = () => updateSettings({ reducedEffects: !settings.reducedEffects });
+
   const toggleHaptics = () => {
     const next = !settings.haptics;
     updateSettings({ haptics: next });
@@ -53,6 +55,15 @@ export function SettingsScreen() {
             <span className="settings__switch" />
           </button>
           <p className="settings__hint">iPhone tarayıcıları titreşimi desteklemez; bu ayar orada etkisizdir.</p>
+        </section>
+
+        <section className="settings__group">
+          <h2>Azaltılmış efekt</h2>
+          <button type="button" className="settings__toggle" role="switch" aria-checked={settings.reducedEffects} onClick={toggleEffects}>
+            <span>{settings.reducedEffects ? 'Açık' : 'Kapalı'}</span>
+            <span className="settings__switch" />
+          </button>
+          <p className="settings__hint">Yağmur, sis, kayan katmanlar, titreme ve ışık titremesi kapanır. Eski telefonlarda ve hareket hassasiyetinde önerilir.</p>
         </section>
 
         <section className="settings__group">

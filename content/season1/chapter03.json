@@ -2,6 +2,7 @@
   "id": "s1c03",
   "title": "Liman",
   "startDay": 4,
+  "cover": "crane",
   "startNode": "c03_morning",
   "nodes": {
     "c03_morning": {
@@ -26,6 +27,7 @@
     },
     "c03_rizza": {
       "id": "c03_rizza",
+      "expression": "neutral",
       "speaker": "rizza",
       "text": "Kerem'in kardeşisin. Aynı yürüyüş. Ne istiyorsun?",
       "background": "port_day",
@@ -42,6 +44,7 @@
     },
     "c03_rizza_kerem": {
       "id": "c03_rizza_kerem",
+      "expression": "tense",
       "speaker": "rizza",
       "text": "Burada herkes birini arıyor, evlat. Çalışırsan belki bir gün aradığını da sırtında taşırsın.",
       "background": "port_day",
@@ -50,6 +53,7 @@
     },
     "c03_rizza_ok": {
       "id": "c03_rizza_ok",
+      "expression": "neutral",
       "speaker": "rizza",
       "text": "Gemi sabah kalkıyor, ambar yarı boş. Doldur, paranı al. Dolduramazsan yarın gelme.",
       "background": "port_day",
@@ -69,6 +73,7 @@
     },
     "c03_cargo_success": {
       "id": "c03_cargo_success",
+      "expression": "neutral",
       "speaker": "rizza",
       "text": "Fena değil. Abin de böyle hızlıydı. Bir de dilini tutmayı bilseydi.",
       "background": "port_day",
@@ -81,6 +86,7 @@
     },
     "c03_cargo_partial": {
       "id": "c03_cargo_partial",
+      "expression": "tense",
       "speaker": "rizza",
       "text": "Yarım iş, yarım para. Yarın daha hızlı ol.",
       "background": "port_day",
@@ -90,6 +96,7 @@
     },
     "c03_cargo_fail": {
       "id": "c03_cargo_fail",
+      "expression": "angry",
       "speaker": "rizza",
       "text": "Bu kadar mı? Ekmek parası bu. Yarın erken gel.",
       "background": "port_day",
@@ -109,6 +116,7 @@
     },
     "c03_offer2": {
       "id": "c03_offer2",
+      "expression": "tense",
       "speaker": "rizza",
       "text": "Bu gece bir vardiya var. Kayıtsız. Üç kat para. Soru sormak yok, bakmak yok. Açık bir konteyner kapısı görürsen, kapalı gördün.",
       "background": "port_night",
@@ -143,6 +151,7 @@
     },
     "c03_refuse": {
       "id": "c03_refuse",
+      "expression": "neutral",
       "speaker": "rizza",
       "text": "Hm. Abin kabul etmişti. Belki de bu yüzden ortada yok. Git, evlat. Gündüz gel.",
       "background": "port_night",
@@ -198,6 +207,7 @@
     },
     "c03_sneak_fail": {
       "id": "c03_sneak_fail",
+      "expression": "angry",
       "speaker": "rizza",
       "text": "Sana bakma demiştim. Bu gece paran yok. Yarın gündüz gel. Gece bir daha görmeyeyim seni burada.",
       "background": "containers",
@@ -213,6 +223,8 @@
     },
     "c03_photo": {
       "id": "c03_photo",
+      "presentation": "phone",
+      "caption": "Fotoğraf · 03:12",
       "text": "Eve dönerken telefonun titriyor. Bilinmeyen numara. Tek bir fotoğraf: sen, bu gece, limanda. Arkandan, çok yakından çekilmiş.",
       "background": "street_night",
       "mood": "danger",

@@ -1,0 +1,154 @@
+.loc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Katmanlar biraz taşar ki kayarken kenar görünmesin. */
+.loc-layer {
+  position: absolute;
+  inset: -2% -3%;
+  will-change: transform;
+}
+
+.loc-layer svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hafif paralaks: yakın katman uzak katmandan daha çok kayar. */
+.loc-layer--far {
+  animation: drift-far 26s ease-in-out infinite alternate;
+}
+.loc-layer--mid {
+  animation: drift-mid 26s ease-in-out infinite alternate;
+}
+.loc-layer--light {
+  animation: drift-mid 26s ease-in-out infinite alternate;
+}
+.loc-layer--near {
+  animation: drift-near 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift-far {
+  from {
+    transform: translate3d(-3px, 0, 0);
+  }
+  to {
+    transform: translate3d(3px, -2px, 0);
+  }
+}
+@keyframes drift-mid {
+  from {
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    transform: translate3d(6px, -3px, 0);
+  }
+}
+@keyframes drift-near {
+  from {
+    transform: translate3d(-10px, 2px, 0);
+  }
+  to {
+    transform: translate3d(10px, -3px, 0);
+  }
+}
+
+.loc-blink {
+  animation: loc-blink 2.4s ease-in-out infinite;
+}
+@keyframes loc-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.loc-neon {
+  animation: loc-neon 5s steps(1) infinite;
+}
+@keyframes loc-neon {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  71% {
+    opacity: 0.3;
+  }
+  73% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  77% {
+    opacity: 1;
+  }
+}
+
+.loc-flicker {
+  animation: loc-flicker 3.7s steps(1) infinite;
+}
+@keyframes loc-flicker {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  40% {
+    opacity: 0.1;
+  }
+  42% {
+    opacity: 0.6;
+  }
+  44% {
+    opacity: 0.05;
+  }
+  48% {
+    opacity: 0.6;
+  }
+}
+
+.loc-flicker-soft {
+  animation: loc-flicker-soft 2s ease-in-out infinite alternate;
+}
+@keyframes loc-flicker-soft {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.loc-smoke {
+  animation: loc-smoke 12s ease-in-out infinite alternate;
+  transform-box: fill-box;
+}
+@keyframes loc-smoke {
+  to {
+    transform: translate(30px, -20px);
+  }
+}
+
+.loc-torch {
+  animation: loc-torch 4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes loc-torch {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+
+/* Azaltılmış efekt: tüm hareket durur. */
+.fx-reduced .loc-layer,
+.fx-reduced .loc-blink,
+.fx-reduced .loc-neon,
+.fx-reduced .loc-flicker,
+.fx-reduced .loc-flicker-soft,
+.fx-reduced .loc-smoke,
+.fx-reduced .loc-torch {
+  animation: none;
+}

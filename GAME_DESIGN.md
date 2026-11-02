@@ -616,3 +616,53 @@ Her aşama sonunda: `npm run validate`, `npm test`, `npm run build`, GitHub'a pu
 - Tuhaf olaylar: `side_scenes.json` içinde bölüm biçiminde kısa sahnelerdir (`{ "scenes": [...] }`). Hub olayı `scene` alanıyla bir sahneyi başlatır, sahne `goto: "hub"` ile Hub'a döner. Sahne düğümleri bölüm kimliğini (`chapterId`) değiştirmez. Kayıtsız Hasta: Gün 10+, bilgi toplarken (Nil'in hastaneye ilaç ricası). İkizin: Gün 15+. Takip olayları: `radio_patient`, `info_twin_again`. Flag'ler: `met_patient` (talked|asked|fled), `twin_seen` (followed|asked|ignored).
 - Bölüm sonu ekranı: bu bölümde verilen kararlar listelenir; "hatırlanacak" olanlar ◆ ile işaretlidir. Gün, para ve borç da gösterilir. "Diğer oyuncuların %X'i" kısmı MVP'de kapalıdır (sahte yüzde test edenleri yanıltır).
 - Kayıt: otomatik kayda ek olarak 3 yuva vardır (oyun içi menü → Kaydet; ana menü → Bölümler → yükle/sil). Her bölüme girildiğinde başlangıç durumu kontrol noktası olarak saklanır. Ana menü → Bölümler'den ulaşılan bir bölüm başından yeniden oynanabilir; bu, otomatik kaydın üstüne yazar.
+
+---
+
+## 13. Görsel Kimlik
+
+> Sanat yönü: **noir çizgi roman**. Düz renkli, keskin gölgeli vektör illüstrasyon; kontur yok ya da çok az. Yüzlerin bir kısmı hep gölgede. Dış görsel dosyası yoktur; her şey kod içinde SVG ve CSS'tir (`src/art/`).
+
+### 13.1 Palet ve ışık
+- Temel palet 7.2'dir. Gölgeler saf siyah değil, mor-lacivert bir koyuluktur (`#120e18`).
+- Işık kaynakları: **sodyum turuncusu** sokak lambası (`#F2994A`), **soğuk mavi** ay ışığı (`#8fb3e8`), **neon** (pembe `#ff4f8b`, camgöbeği `#4fe3ff`, eczane yeşili).
+- Karakter imza renkleri: Ege soluk mavi `#8fb3d9`, Kenan hardal `#d4a02a`, Leyla kırmızı `#d6453d`, Rıza pas turuncusu `#b5532a`, Nil yeşil `#4fae7f`, Aksoy altın (yalnızca yüzük) `#f2c14a`.
+
+### 13.2 Karakter portreleri
+- Katmanlı SVG bileşeni: siluet/gövde → kıyafet → saç → imza obje → yüz ve ifade → sert gölge. Her portre en az 3 ifade gösterir: `neutral` (nötr), `tense` (gergin), `angry` (öfkeli), `afraid` (korkmuş).
+- **Ege:** ıslak, dağınık saç; yorgun gözler; imza soluk mavi. Kıyafeti yükselişi gösterir: Bölüm 1–4 kapüşonlu, Bölüm 5–8 deri ceket, Bölüm 9 uzun koyu palto. Ege konuşan karakter değildir; portresi oyun içi menüde, bölüm sonu ekranında ve galeride görünür.
+- **Kerem:** asla tam gösterilmez; yalnızca sırtı dönük ya da yüzü yırtık bir fotoğraf olarak görünür.
+- **Kenan "Tilki":** zayıf, uzun deve tüyü palto, sivri hatlar, ağzında kürdan; hardal atkı.
+- **Leyla:** kısa saç, yağmurluk, boynunda kırmızı ışıklı ses kayıt cihazı.
+- **Rıza Usta:** iri, bıyıklı, kasket, pas turuncusu liman yeleği.
+- **Nil:** eczacı önlüğü, sıcak yüz; oyunun tek sıcak ışıkla aydınlanan karakteri; yeşil atkı ve rozet.
+- **Mehmet Aksoy:** takım elbise, yüzü her zaman gölgede; yalnızca yüzüğü ışık alır.
+- **Asansördeki Yabancı:** yüzü yok; yalnızca asansör aynasındaki bulanık yansıması.
+- **Radyodaki Ses:** portre yok; ses dalgası animasyonu.
+- Hikaye ekranında konuşan karakterin portresi metin kutusunun üstünde, sol altta belirir. Düğümdeki `expression` alanı ifadeyi seçer (yoksa `neutral`).
+
+### 13.3 Mekanlar
+- Her mekan üç katmanlı SVG'dir (uzak / orta / yakın). Katmanlar yavaşça kayarak hafif paralaks verir (yalnızca `transform`, GPU dostu).
+- Mekan listesi (`background` anahtarları): `home_night`, `home_morning` (Ege'nin evi), `kerem_room`, `doorway`, `shop_closed` (Hasan Usta'nın dükkânı), `port_day`, `port_night`, `containers` (liman: vinçler, konteynerler), `street_night`, `neighborhood_day` (sokaklar), `gambling_den` (kumar masası), `elevator`, `plaza` (plaza asansörü), `ferry_fog` (sisli vapur iskelesi), `hospital` (hastane koridoru), `rooftop`, `radio_night`, `blackout`, `black`.
+
+### 13.4 Atmosfer (mood)
+- `calm`: hafif yağmur. `tense`: yoğun yağmur ve vinyet. `danger`: kırmızımsı ışık ve hafif titreme. `mystery`: sis ve ışık titremesi.
+- İç mekanlarda yağmur camdaki damlalar gibi daha silik görünür.
+- `blackout` arka planına girildiğinde ekran gerçekten kararır: kısa bir elektrik sönme titremesi, ardından neredeyse siyah ekran; durum çubuğu ve metin kutusu da kararır, yalnızca telefon feneri konisi görünür.
+
+### 13.5 Sinematik sunumlar
+- `StoryNode` isteğe bağlı `presentation` alanı alır: `panel` (çizgi roman paneli; yakın plan portre ya da büyük ses efekti), `phone` (telefon mesaj ekranı), `radio` (dalga formu ve parazit), `notebook` (el yazısı defter sayfası), `headline` (haber manşeti).
+- Sunumdaki metin, isteğe bağlı `caption` alanından gelir; görsel metin de koda gömülmez. `phone`, `notebook` ve `headline` için `caption` zorunludur.
+- Kullanım: Bölüm 1 defterin son sayfası (`notebook`) ve radyo (`radio`); Bölüm 2 duvar yazısı (`panel`); Bölüm 3 fotoğraf (`phone`); Bölüm 5 ve 8 radyo mesajları (`radio`); Bölüm 6 haber (`headline`); Bölüm 9 fotoğrafın arkası ve Kerem'in notu (`notebook`).
+
+### 13.6 Bölüm kapakları ve arayüz
+- Her bölüm başında bir kapak kartı gösterilir: bölüm numarası, adı ve tek bir sembolik illüstrasyon. `Chapter` isteğe bağlı `cover` alanı alır: `door`, `notebook`, `crane`, `shadow`, `cards`, `bulb`, `elevator`, `radio`, `photo`.
+- "Bu seçim hatırlanacak" bildirimi çizgi roman anlatı kutusu biçimindedir: krem zemin, siyah büyük harf, sert gölge.
+- Bölüm sonu ekranı bir çizgi roman sayfası gibidir: Ege'nin o anki kıyafetiyle portresi ve kararlar anlatı kutularında.
+- Ana menü: yağmurlu şehir silueti ve bir çatıda bekleyen siluet (Bölüm 1'in cliffhanger'ına gönderme).
+
+### 13.7 Performans ve erişilebilirlik
+- Hedef 60 fps, eski Android'ler dahil. Animasyonlar yalnızca `transform` ve `opacity` kullanır; SVG filtreleri ve CSS blur kullanılmaz (sis ve gölgeler gradyanla yapılır).
+- Ayarlar'da **Azaltılmış efekt** seçeneği vardır: yağmur, sis, paralaks, titreme ve ışık titremesi kapanır; geçişler sadeleşir. İşletim sisteminde "hareketi azalt" açıksa varsayılan olarak açık gelir.
+- Doğrulayıcı `expression`, `presentation`, `caption` ve `cover` alanlarını da denetler.
+- Geliştirici menüsünde **Galeri** vardır: her karakterin ifadeleri (Ege için kıyafetleri), her mekan (ruh hali seçilebilir), her sunum türü ve her bölüm kapağı tek tek görüntülenebilir.
