@@ -18,6 +18,8 @@ npm run icons           # PWA ikonlarını public/icons altına yeniden üretir
 
 - `src/engine/` saf TypeScript'tir; React veya tarayıcı API'si import etmez ve vitest ile test edilir.
 - Hikaye metni koda gömülmez, `content/season1/*.json` içinde yaşar. İçerik değişikliğinden sonra `npm run validate` hatasız geçmeli.
+- İçerik dosya türleri: bölüm (`chapterNN.json`: `startNode` + `nodes`), `side_scenes.json` (`scenes`), `hub_events.json` (`hubEvents`), `notebook.json` (`entries`), `characters.json` (`characters`). Arka plan anahtarları `src/theme/backgrounds.ts` içinde.
+- Mini oyunlar `src/minigames/<oyun>/` altında React'tan bağımsız sınıflardır; `MiniGameHost` ortak akışı yönetir. Debug menüsündeki "Mini" sekmesi her oyunu doğrudan açar.
 - Mobil: dikey ekran, dokunma alanları en az 56px (`--touch-min`), `100dvh`, safe area (`--safe-*`). Kaydırılması gereken alanlara `.scroll`, kaydırılmaması gereken oyun alanlarına `.no-touch` sınıfı verilir.
 - Renkler `src/theme/tokens.css` (CSS) ve `src/theme/colors.ts` (canvas) içinde; ikisi aynı tutulur.
 - Dış görsel dosyası yok (PWA ikonları hariç); arka planlar CSS gradyan ve inline SVG.

@@ -21,12 +21,30 @@ const events: HubEvent[] = [
   { id: 'gossip', action: 'info', title: 'Dedikodu', text: 'Kahvede konuşuyorlar.', effects: [{ type: 'stat', key: 'rep_street', add: 2 }] },
   { id: 'hasan_clue', action: 'info', title: 'Hasan', text: 'Bir ipucu.', once: true, conditions: [{ type: 'stat', key: 'day', op: '>=', value: 5 }] },
   { id: 'radio_kerem', action: 'radio', title: 'Radyo', text: 'Kerem?', once: true, speaker: 'kenan' },
+  { id: 'patient', action: 'info', title: 'Hastane', text: '-', once: true, scene: 'x_patient', conditions: [{ type: 'flag', key: 'go_hospital' }] },
 ];
 
 const story = buildStory([
   ...testFiles(),
   { path: 'c3.json', data: chapter('s1c03', 6, [{ id: 'c03_start', text: 'Liman.', cliffhanger: true, goto: 'hub' }]) },
   { path: 'hub.json', data: { hubEvents: events } },
+  {
+    path: 'scenes.json',
+    data: {
+      scenes: [
+        {
+          id: 'x_patient',
+          title: 'Kayıtsız Hasta',
+          startDay: 0,
+          startNode: 'x_p1',
+          nodes: {
+            x_p1: { id: 'x_p1', text: 'Hastane.', choices: [{ id: 'sit', text: 'Otur', effects: [{ type: 'flag', key: 'met_patient', value: true }], next: 'x_p2' }] },
+            x_p2: { id: 'x_p2', text: 'Adını söylüyor.', goto: 'hub' },
+          },
+        },
+      ],
+    },
+  },
   {
     path: 'nb.json',
     data: { entries: [{ id: 'page2', title: 'İkinci sayfa', text: 'İsimler.', hubUnlock: { conditions: [{ type: 'flag', key: 'read_once' }] } }] },
@@ -120,6 +138,18 @@ describe('Hub aksiyonları', () => {
     expect(hubActions(story, s).find((a) => a.id === 'radio')?.available).toBe(false);
     s = listenRadio(story, { ...s, events: [], hub: { ...s.hub, radioDay: 0 } }, () => 0);
     expect(messages(s)[0].type === 'message' && messages(s)[0]).toMatchObject({ title: 'Radyo' });
+  });
+
+  it('yan sahneli olay sahneyi oynatır, sahne Hub\'a döner ve bölüm değişmez', async () => {
+    const { choose, advance } = await import('../src/engine/storyEngine');
+    let s = gatherInfo(story, { ...inHub(), flags: { go_hospital: true } }, () => 0.99);
+    expect(s.location).toEqual({ kind: 'node', nodeId: 'x_p1' });
+    expect(s.chapterId).toBe('s1c02');
+    s = choose(story, s, 'sit');
+    s = advance(story, s);
+    expect(s.location).toEqual({ kind: 'hub' });
+    expect(s.flags.met_patient).toBe(true);
+    expect(s.chapterId).toBe('s1c02');
   });
 
   it('defteri incele koşulu sağlanan girişi açar', () => {

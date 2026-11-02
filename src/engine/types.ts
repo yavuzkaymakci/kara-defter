@@ -84,6 +84,12 @@ export type Relations = Record<RelationKey, number>;
 export interface Character {
   id: string;
   name: string;
+  /** İlişkiler ekranı için (yalnızca ilişki puanı olan karakterlerde). */
+  role?: string;
+  bio?: string;
+  relation?: RelationKey;
+  /** Karakterin tanışıldığı bölüm; o bölüme gelinmeden İlişkiler ekranında görünmez. */
+  metIn?: string;
 }
 
 export interface NotebookEntry {
@@ -110,6 +116,8 @@ export interface HubEvent {
   once?: boolean;
   /** Rastgele seçimde ağırlık (varsayılan 1). */
   weight?: number;
+  /** Verilirse kart yerine bu yan sahne oynanır (side_scenes.json'daki sahnenin id'si). */
+  scene?: string;
 }
 
 /** Tüm içerik dosyalarından derlenmiş hikaye. */
@@ -119,6 +127,8 @@ export interface Story {
   notebook: NotebookEntry[];
   characters: Character[];
   hubEvents: HubEvent[];
+  /** Hub'dan tetiklenen kısa yan sahneler (tuhaf olaylar). Bölüm sırasına girmez; `goto: "hub"` ile biter. */
+  scenes: Chapter[];
 }
 
 /** `next` alanında kullanılabilen özel hedef: heat_overflow sahnesinden kesilen yere dönüş. */

@@ -2,7 +2,7 @@
 // JSON şemaya güvenmez; her alanı tek tek denetler ki bozuk içerik çalışma zamanına ulaşmasın.
 
 import { collectFlagKeys } from './conditions';
-import { HEAT_OVERFLOW_SUFFIX, isChapterData, isCharactersData, isHubEventsData, isNotebookData, type ContentFile } from './story';
+import { HEAT_OVERFLOW_SUFFIX, isChapterData, isCharactersData, isHubEventsData, isNotebookData, isScenesData, type ContentFile } from './story';
 import {
   COMPARE_OPS,
   MINIGAME_TYPES,
@@ -28,6 +28,7 @@ export interface ValidationReport {
   errors: Issue[];
   warnings: Issue[];
   chapterCount: number;
+  sceneCount: number;
   nodeCount: number;
 }
 
@@ -57,7 +58,8 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   const add = (level: IssueLevel, file: string, where: string, message: string) => issues.push({ level, file, where, message });
 
   // --- Dosyaları ayır -------------------------------------------------------
-  const chapters: { file: string; ch: Chapter }[] = [];
+  const chapters: { file: string; ch: Chapter; scene?: boolean }[] = [];
+  const sceneRefs: { file: string; id: string; scene: string }[] = [];
   const notebookIds = new Set<string>();
   const characterIds = new Set<string>();
   /** Koşul/etki denetimi düğümlerden sonra yapılır (flag tabloları o zaman hazır). */
@@ -65,11 +67,19 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   for (const f of files) {
     if (isChapterData(f.data)) {
       chapters.push({ file: f.path, ch: f.data });
+    } else if (isScenesData(f.data)) {
+      f.data.scenes.forEach((sc: unknown, i) => {
+        if (isChapterData(sc)) chapters.push({ file: f.path, ch: sc, scene: true });
+        else add('error', f.path, `scenes[${i}]`, 'Yan sahne id, title, startNode ve nodes içermeli.');
+      });
     } else if (isCharactersData(f.data)) {
       f.data.characters.forEach((c: unknown, i) => {
         if (!isObj(c) || !isStr(c.id) || !isStr(c.name)) add('error', f.path, `characters[${i}]`, 'Karakter id ve name içermeli.');
         else if (characterIds.has(c.id)) add('error', f.path, `characters[${i}]`, `Yinelenen karakter id'si: ${c.id}`);
         else characterIds.add(c.id);
+        if (isObj(c) && c.relation !== undefined && !RELATION_KEYS.includes(c.relation as never)) {
+          add('error', f.path, `characters[${i}]`, `Geçersiz relation anahtarı: ${String(c.relation)}`);
+        }
       });
     } else if (isNotebookData(f.data)) {
       f.data.entries.forEach((e: unknown, i) => {
@@ -98,6 +108,7 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
         if (ev.action !== 'info' && ev.action !== 'radio') add('error', f.path, ev.id, `Geçersiz Hub aksiyonu: ${String(ev.action)}`);
         if (ev.weight !== undefined && (!isNum(ev.weight) || ev.weight <= 0)) add('error', f.path, ev.id, 'weight pozitif olmalı.');
         if (ev.text.length > MAX_NODE_TEXT) add('warning', f.path, ev.id, `Metin uzun (${ev.text.length} > ${MAX_NODE_TEXT} karakter).`);
+        if (ev.scene !== undefined) sceneRefs.push({ file: f.path, id: ev.id, scene: String(ev.scene) });
         deferred.push(() => {
           const w = `hub › ${String(ev.id)}`;
           if (ev.speaker !== undefined && !characterIds.has(ev.speaker as string)) add('error', f.path, w, `Bilinmeyen konuşmacı: ${String(ev.speaker)}`);
@@ -115,12 +126,12 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   const nodeChapter = new Map<string, string>();
   const allNodes = new Map<string, StoryNode>();
   const chapterIds = new Set<string>();
-  for (const { file, ch } of chapters) {
+  for (const { file, ch, scene } of chapters) {
     if (!isStr(ch.id)) add('error', file, '', 'Bölümün id alanı yok.');
     else if (chapterIds.has(ch.id)) add('error', file, ch.id, `Yinelenen bölüm id'si: ${ch.id}`);
     else chapterIds.add(ch.id);
     if (!isStr(ch.title)) add('error', file, ch.id, 'Bölümün title alanı yok.');
-    if (!isNum(ch.startDay) || ch.startDay < 1 || ch.startDay > 30) add('error', file, ch.id, 'startDay 1–30 arasında olmalı.');
+    if (!scene && (!isNum(ch.startDay) || ch.startDay < 1 || ch.startDay > 30)) add('error', file, ch.id, 'startDay 1–30 arasında olmalı.');
 
     for (const [key, node] of Object.entries(ch.nodes)) {
       if (!isObj(node)) {
@@ -229,7 +240,7 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   const edges = new Map<string, string[]>();
   const usesResume = new Set<string>();
 
-  for (const { file, ch } of chapters) {
+  for (const { file, ch, scene } of chapters) {
     let hasCliffhanger = false;
     let overflowCount = 0;
 
@@ -340,11 +351,14 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
       edges.set(id, out);
     }
 
-    if (!hasCliffhanger) add('warning', file, ch.id, 'Bölümde cliffhanger: true olan düğüm yok.');
+    if (!hasCliffhanger && !scene) add('warning', file, ch.id, 'Bölümde cliffhanger: true olan düğüm yok.');
     if (overflowCount > 1) add('error', file, ch.id, `Bölümde birden fazla ${HEAT_OVERFLOW_SUFFIX} düğümü var.`);
   }
 
   for (const check of deferred) check();
+  for (const ref of sceneRefs) {
+    if (!chapters.some((c) => c.scene && c.ch.id === ref.scene)) add('error', ref.file, ref.id, `Böyle bir yan sahne yok: ${ref.scene}`);
+  }
 
   // --- Ulaşılabilirlik -------------------------------------------------------
   const reach = (roots: string[]) => {
@@ -386,7 +400,8 @@ export function validateContent(files: ContentFile[], options: ValidatorOptions 
   return {
     errors: issues.filter((i) => i.level === 'error'),
     warnings: issues.filter((i) => i.level === 'warning'),
-    chapterCount: chapters.length,
+    chapterCount: chapters.filter((c) => !c.scene).length,
+    sceneCount: chapters.filter((c) => c.scene).length,
     nodeCount: allNodes.size,
   };
 }

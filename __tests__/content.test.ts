@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { buildStory, nextChapterId, type ContentFile } from '../src/engine/story';
-import { advance, choose, createInitialState, getCurrentNode, getVisibleChoices, resolveMiniGame, startChapter } from '../src/engine/storyEngine';
+import { advance, choose, createInitialState, enterNode, getCurrentNode, getVisibleChoices, resolveMiniGame, startChapter } from '../src/engine/storyEngine';
 import type { GameState, MiniGameResult, Story } from '../src/engine/types';
 import { validateContent } from '../src/engine/validator';
 import { BACKGROUND_KEYS } from '../src/theme/backgrounds';
@@ -113,5 +113,27 @@ describe('Sezon 1 finali (Gün 30)', () => {
     s = advance(story, s); // c09_gave → intro
     s = advance(story, s); // intro → container (atlanır)
     expect(nodeOf(s)).toBe('c09_rizza_open');
+  });
+});
+
+describe('Yan sahneler (tuhaf olaylar)', () => {
+  it("her sahne rastgele seçimlerle oynanınca Hub'a döner ve bölüm değişmez", () => {
+    expect(story.scenes.length).toBeGreaterThanOrEqual(2);
+    for (const scene of story.scenes) {
+      for (let seed = 1; seed <= 20; seed++) {
+        const rand = rng(seed);
+        const base = createInitialState(story);
+        let s: GameState = enterNode(story, { ...base, chapterId: 's1c04', location: { kind: 'hub' } }, scene.startNode);
+        for (let i = 0; i < 50 && s.location.kind === 'node'; i++) {
+          const node = getCurrentNode(story, s)!;
+          if (node.choices?.length) {
+            const open = getVisibleChoices(node, s).filter((c) => !c.locked);
+            s = choose(story, s, open[Math.floor(rand() * open.length)].choice.id);
+          } else s = advance(story, s);
+        }
+        expect(s.location).toEqual({ kind: 'hub' });
+        expect(s.chapterId).toBe('s1c04');
+      }
+    }
   });
 });

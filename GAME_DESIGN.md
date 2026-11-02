@@ -609,4 +609,10 @@ Her aşama sonunda: `npm run validate`, `npm test`, `npm run build`, GitHub'a pu
 - Pazarlık: ilgi dalgalanır, sabır azalır, 3 tur. En az 2 iyi tur ve hiç kötü tur yoksa başarı, 2 kötü tur başarısız.
 - Frekans Yakalama: kadran parmakla çevrilir (bir tur = 5 MHz). Hedef ±tolerans içinde 2,5 sn tutulmalıdır. Sürenin ilk yarısında başarı, sonra kısmi, süre biterse başarısız.
 
-**Kalan (8. aşama)**: Defter ve İlişkiler ekranları, tuhaf olaylar (Kayıtsız Hasta, İkizin), bölüm sonu özet ekranı, kayıt yuvaları ve bölüm tekrarı arayüzü.
+**8. aşama: Defter, İlişkiler, tuhaf olaylar, bölüm sonu, kayıtlar**
+- Oyun içi menü: durum çubuğundaki menü butonu alt panel açar (Devam, Defter, İlişkiler, Kaydet, Ana menü).
+- Defter: tüm girişler `notebook.json` sırasıyla gösterilir. Açılmamış girişler bulanıktır. Sayfalar kaydırarak ya da ‹ › ile çevrilir. Ekran, en son açılan sayfadan başlar.
+- İlişkiler: karakter bilgileri `characters.json` dosyasındadır (`role`, `bio`, `relation`, `metIn`). Bir karakter, tanışma bölümü geçildiyse ya da o bölümdeyken ilişki puanı değiştiyse tanınmış sayılır. Etiketler: ≤ −40 Düşman, < −5 Güvenmiyor, ≤ 10 Temkinli, < 40 Güveniyor, sonrası Sadık. Kesin sayı gösterilmez; yalnızca kabaca bir konum çubuğu vardır.
+- Tuhaf olaylar: `side_scenes.json` içinde bölüm biçiminde kısa sahnelerdir (`{ "scenes": [...] }`). Hub olayı `scene` alanıyla bir sahneyi başlatır, sahne `goto: "hub"` ile Hub'a döner. Sahne düğümleri bölüm kimliğini (`chapterId`) değiştirmez. Kayıtsız Hasta: Gün 10+, bilgi toplarken (Nil'in hastaneye ilaç ricası). İkizin: Gün 15+. Takip olayları: `radio_patient`, `info_twin_again`. Flag'ler: `met_patient` (talked|asked|fled), `twin_seen` (followed|asked|ignored).
+- Bölüm sonu ekranı: bu bölümde verilen kararlar listelenir; "hatırlanacak" olanlar ◆ ile işaretlidir. Gün, para ve borç da gösterilir. "Diğer oyuncuların %X'i" kısmı MVP'de kapalıdır (sahte yüzde test edenleri yanıltır).
+- Kayıt: otomatik kayda ek olarak 3 yuva vardır (oyun içi menü → Kaydet; ana menü → Bölümler → yükle/sil). Her bölüme girildiğinde başlangıç durumu kontrol noktası olarak saklanır. Ana menü → Bölümler'den ulaşılan bir bölüm başından yeniden oynanabilir; bu, otomatik kaydın üstüne yazar.

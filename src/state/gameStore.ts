@@ -53,6 +53,8 @@ interface GameStore {
   game: GameState | null;
   autosave: SaveSlot | null;
   slots: (SaveSlot | null)[];
+  /** Bölüm başı kontrol noktaları (5.5): bölümü yeniden oynamak için. */
+  checkpoints: Record<string, GameState>;
 
   navigate: (screen: ScreenId) => void;
   updateSettings: (patch: Partial<Settings>) => void;
@@ -63,6 +65,11 @@ interface GameStore {
   choose: (choiceId: string, timedOut?: boolean) => void;
   advance: () => void;
   resolveMiniGame: (result: MiniGameResult, score?: number) => void;
+  saveToSlot: (index: number) => void;
+  loadSlot: (index: number) => void;
+  deleteSlot: (index: number) => void;
+  /** Bölümü kontrol noktasından yeniden başlatır (otomatik kaydın üstüne yazar). */
+  replayChapter: (chapterId: string) => void;
   /** Bölüm sonundan sonraki bölüme geçer; sezon bittiyse ana menüye döner. */
   continueAfterChapter: () => void;
   /** Gösterilen motor olaylarını temizler (kaydı etkilemez). */
@@ -91,9 +98,15 @@ export function saveLabel(game: GameState): string {
   return `Gün ${game.stats.day} · ${chapter?.title ?? game.chapterId}`;
 }
 
+const stripEvents = (game: GameState): GameState => ({ ...game, events: [] });
+
+function toSlot(game: GameState): SaveSlot {
+  return { savedAt: Date.now(), label: saveLabel(game), data: stripEvents(game) };
+}
+
 /** Her sahne geçişinde otomatik kayıt (5.5). Tek seferlik olaylar kayda yazılmaz. */
 function withAutosave(game: GameState) {
-  return { game, autosave: { savedAt: Date.now(), label: saveLabel(game), data: { ...game, events: [] } } };
+  return { game, autosave: toSlot(game) };
 }
 
 export const useGameStore = create<GameStore>()(
@@ -104,7 +117,11 @@ export const useGameStore = create<GameStore>()(
         const game = get().game;
         if (!game) return;
         try {
-          set(withAutosave(fn(game)));
+          const next = fn(game);
+          // Yeni bir bölüme girildiyse başlangıcı kontrol noktası olarak saklanır.
+          const checkpoints =
+            next.chapterId !== game.chapterId ? { ...get().checkpoints, [next.chapterId]: stripEvents(next) } : get().checkpoints;
+          set({ ...withAutosave(next), checkpoints });
         } catch (e) {
           console.error('[hikaye motoru]', e);
         }
@@ -116,13 +133,31 @@ export const useGameStore = create<GameStore>()(
         game: null,
         autosave: null,
         slots: emptySlots(),
+        checkpoints: {},
         sandbox: null,
 
         navigate: (screen) => set({ screen }),
         updateSettings: (patch) => set((s) => ({ settings: { ...s.settings, ...patch } })),
-        resetAllSaves: () => set({ autosave: null, slots: emptySlots(), game: null }),
+        resetAllSaves: () => set({ autosave: null, slots: emptySlots(), checkpoints: {}, game: null }),
 
-        newGame: () => set({ ...withAutosave(createInitialState(story)), screen: 'story' }),
+        newGame: () => {
+          const game = createInitialState(story);
+          set({ ...withAutosave(game), checkpoints: { ...get().checkpoints, [game.chapterId]: stripEvents(game) }, screen: 'story' });
+        },
+        saveToSlot: (index) => {
+          const game = get().game;
+          if (!game) return;
+          set({ slots: get().slots.map((s, i) => (i === index ? toSlot(game) : s)) });
+        },
+        loadSlot: (index) => {
+          const slot = get().slots[index];
+          if (slot) set({ ...withAutosave(normalizeState(slot.data)), screen: 'story' });
+        },
+        deleteSlot: (index) => set({ slots: get().slots.map((s, i) => (i === index ? null : s)) }),
+        replayChapter: (chapterId) => {
+          const cp = get().checkpoints[chapterId];
+          if (cp) set({ ...withAutosave(normalizeState(cp)), screen: 'story' });
+        },
         continueGame: () => {
           const save = get().autosave;
           if (save) set({ game: normalizeState(save.data), screen: 'story' });
@@ -154,14 +189,15 @@ export const useGameStore = create<GameStore>()(
     },
     {
       name: 'kara-defter',
-      version: 2,
+      version: 3,
       storage: createJSONStorage(() => localStorage),
       // Açılışta her zaman ana menüden başlanır; ekran ve canlı oyun kaydedilmez (otomatik kayıt yeterli).
-      partialize: (s) => ({ settings: s.settings, autosave: s.autosave, slots: s.slots }),
-      // Sürüm 1'deki kayıtlar motor öncesine ait; yalnızca ayarlar korunur.
+      partialize: (s) => ({ settings: s.settings, autosave: s.autosave, slots: s.slots, checkpoints: s.checkpoints }),
+      // Sürüm 1'deki kayıtlar motor öncesine ait; yalnızca ayarlar korunur. Sürüm 3 kontrol noktalarını ekledi.
       migrate: (persisted, version) => {
         const p = (persisted ?? {}) as Partial<GameStore>;
-        if (version < 2) return { settings: { ...defaultSettings, ...p.settings }, autosave: null, slots: emptySlots() };
+        if (version < 2) return { settings: { ...defaultSettings, ...p.settings }, autosave: null, slots: emptySlots(), checkpoints: {} };
+        if (version < 3) return { ...p, checkpoints: {} };
         return p;
       },
     },

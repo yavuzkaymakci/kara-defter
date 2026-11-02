@@ -70,6 +70,18 @@
       "text": "Bebeklik fotoğrafının arkasındaki isim. Tanımıyorsun. Ama bu isim seni tanıyor gibi."
     },
     {
+      "id": "nb_patient",
+      "title": "Kayıtsız hasta",
+      "date": "Kayıt yok",
+      "text": "Devlet hastanesi, gece servisi. Kimliği yok, parmak izi yok. Senin ellerin. Bildiği tek kelime senin adın."
+    },
+    {
+      "id": "nb_twin",
+      "title": "İkizin",
+      "date": "Senden önce",
+      "text": "Limanda senin imzan, senin ceketin, senin yevmiyen. Ama sen orada değildin. Kerem de bir keresinde kendini görmüş."
+    },
+    {
       "id": "nb_old_port",
       "title": "1987 — Liman",
       "date": "1987",

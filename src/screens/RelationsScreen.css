@@ -1,0 +1,109 @@
+.relations__list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+}
+
+.person {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+}
+
+.person--unknown {
+  opacity: 0.45;
+}
+
+.person__avatar {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2a3247, #0b0f1a);
+  border: 1px solid rgba(242, 153, 74, 0.35);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--c-accent);
+}
+
+.person__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.person__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.person__top h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.person__role {
+  font-size: 0.8rem;
+  color: var(--c-accent);
+}
+
+.person__body p {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--c-text-dim);
+}
+
+.person__trust {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid currentColor;
+}
+
+.tone-hostile {
+  color: var(--c-danger);
+}
+.tone-cold {
+  color: #c97a6a;
+}
+.tone-neutral {
+  color: var(--c-text-dim);
+}
+.tone-warm {
+  color: var(--c-accent);
+}
+.tone-loyal {
+  color: #50c878;
+}
+
+/* Kesin sayı gösterilmez; yalnızca kabaca bir konum. */
+.person__meter {
+  position: relative;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(229, 72, 77, 0.6), rgba(138, 147, 166, 0.3) 50%, rgba(80, 200, 120, 0.6));
+}
+
+.person__meter span {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-text);
+  transform: translate(-50%, -50%);
+  transition: left 0.6s ease;
+}

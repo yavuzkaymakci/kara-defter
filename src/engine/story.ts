@@ -24,6 +24,10 @@ export function isHubEventsData(data: unknown): data is { hubEvents: HubEvent[] 
   return isRecord(data) && Array.isArray(data.hubEvents);
 }
 
+export function isScenesData(data: unknown): data is { scenes: Chapter[] } {
+  return isRecord(data) && Array.isArray(data.scenes);
+}
+
 /**
  * İçerik dosyalarından hikayeyi derler. `nodes` + `startNode` içeren dosyalar bölümdür,
  * `entries` içeren dosyalar defter girişleri, `characters` içerenler karakter listesi, `hubEvents` içerenler
@@ -34,14 +38,16 @@ export function buildStory(files: ContentFile[]): Story {
   const notebook: NotebookEntry[] = [];
   const characters: Character[] = [];
   const hubEvents: HubEvent[] = [];
+  const scenes: Chapter[] = [];
   for (const f of files) {
     if (isChapterData(f.data)) chapters.push(f.data);
     else if (isNotebookData(f.data)) notebook.push(...f.data.entries);
     else if (isCharactersData(f.data)) characters.push(...f.data.characters);
     else if (isHubEventsData(f.data)) hubEvents.push(...f.data.hubEvents);
+    else if (isScenesData(f.data)) scenes.push(...f.data.scenes);
   }
   chapters.sort((a, b) => a.startDay - b.startDay || a.id.localeCompare(b.id));
-  return { chapters, notebook, characters, hubEvents };
+  return { chapters, notebook, characters, hubEvents, scenes };
 }
 
 interface StoryIndex {
@@ -66,6 +72,11 @@ function indexOf(story: Story): StoryIndex {
         idx.chapterOfNode.set(id, ch.id);
         if (id.endsWith(HEAT_OVERFLOW_SUFFIX)) idx.overflowNodeOfChapter.set(ch.id, id);
       }
+    }
+    // Yan sahnelerin düğümleri bulunabilir ama bir bölüme ait değildir (chapterId değişmez).
+    for (const scene of story.scenes ?? []) {
+      idx.chapters.set(scene.id, scene);
+      for (const [id, node] of Object.entries(scene.nodes)) idx.nodes.set(id, node);
     }
     indexCache.set(story, idx);
   }

@@ -1,0 +1,107 @@
+.notebook {
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(242, 153, 74, 0.08), transparent 60%),
+    linear-gradient(180deg, #120d0a 0%, #0b0f1a 100%);
+}
+
+.notebook__count {
+  margin: calc(-1 * var(--space-3)) 0 var(--space-3);
+  font-size: 0.85rem;
+  color: var(--c-text-dim);
+}
+
+.notebook__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  perspective: 1200px;
+  display: flex;
+}
+
+/* Kâğıt: eski, sararmış; mürekkep koyu. */
+.page {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5) var(--space-5) calc(var(--space-5) + 14px);
+  border-radius: 6px 14px 14px 6px;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 33px, rgba(60, 50, 40, 0.12) 33px 34px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0, transparent 16px),
+    #d8cdb4;
+  color: #1f1a14;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.55),
+    inset 0 0 60px rgba(90, 60, 30, 0.25);
+  transform-origin: left center;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.page__date {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: #7a2e22;
+}
+
+.page__title {
+  font-family: var(--font-hand);
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+
+.page__text {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1.4;
+}
+
+.page--locked {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 33px, rgba(60, 50, 40, 0.1) 33px 34px),
+    #b9ae96;
+}
+
+.page__blur {
+  filter: blur(5px);
+  user-select: none;
+}
+
+.page__num {
+  position: absolute;
+  right: var(--space-4);
+  bottom: var(--space-3);
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  opacity: 0.6;
+}
+
+.notebook__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+  color: var(--c-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.notebook__nav button {
+  width: 72px;
+  height: var(--touch-min);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.notebook__nav button:disabled {
+  opacity: 0.3;
+}

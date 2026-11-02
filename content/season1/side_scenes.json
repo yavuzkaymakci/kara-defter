@@ -1,0 +1,149 @@
+{
+  "scenes": [
+    {
+      "id": "s1x_patient",
+      "title": "Kayıtsız Hasta",
+      "startDay": 10,
+      "startNode": "xp_intro",
+      "nodes": {
+        "xp_intro": {
+          "id": "xp_intro",
+          "text": "Nil, devlet hastanesindeki bir hemşire arkadaşına ilaç götürmeni istiyor. Gece servisi. Koridorda tek bir lamba yanıyor.",
+          "background": "hospital",
+          "mood": "mystery",
+          "next": "xp_nurse"
+        },
+        "xp_nurse": {
+          "id": "xp_nurse",
+          "speaker": "nurse",
+          "text": "Kayıtsız bir hasta var. Üç gündür burada. Kimliği yok, arayanı yok. Sadece bir kelime söylüyor. Gel, bak.",
+          "background": "hospital",
+          "mood": "mystery",
+          "next": "xp_room"
+        },
+        "xp_room": {
+          "id": "xp_room",
+          "text": "Yüzü sargılı, yaşlı bir adam. Elleri seninkine benziyor: aynı yara izi, aynı kırık tırnak. Seni görünce dudakları kıpırdıyor: \"Ege.\"",
+          "background": "hospital",
+          "mood": "mystery",
+          "onEnter": [{ "type": "haptic", "style": "warning" }],
+          "choices": [
+            {
+              "id": "sit",
+              "text": "Yanına otur, konuş",
+              "effects": [
+                { "type": "flag", "key": "met_patient", "value": "talked" },
+                { "type": "remember", "text": "Kayıtsız hasta adını biliyordu." }
+              ],
+              "next": "xp_talk"
+            },
+            {
+              "id": "ask",
+              "text": "Hemşireye kim olduğunu sor",
+              "effects": [{ "type": "flag", "key": "met_patient", "value": "asked" }],
+              "next": "xp_ask"
+            },
+            {
+              "id": "leave",
+              "text": "Hemen çık",
+              "effects": [{ "type": "flag", "key": "met_patient", "value": "fled" }],
+              "next": "xp_leave"
+            }
+          ]
+        },
+        "xp_talk": {
+          "id": "xp_talk",
+          "text": "Elini tutuyorsun. Soğuk. \"Ege,\" diyor yine, sonra çok yavaş: \"Asansörde... ne diyeceksin?\" Hemşire içeri girince gözlerini kapatıyor.",
+          "background": "hospital",
+          "mood": "mystery",
+          "onEnter": [{ "type": "notebook", "entryId": "nb_patient" }],
+          "goto": "hub"
+        },
+        "xp_ask": {
+          "id": "xp_ask",
+          "speaker": "nurse",
+          "text": "Getiren ambulans kayıtlarda yok. Parmak izi sistemde çıkmıyor. Doktor \"Sanki hiç doğmamış\" dedi. Ama sana bakışını gördün mü?",
+          "background": "hospital",
+          "mood": "mystery",
+          "onEnter": [{ "type": "notebook", "entryId": "nb_patient" }],
+          "goto": "hub"
+        },
+        "xp_leave": {
+          "id": "xp_leave",
+          "text": "Koridoru koşarak geçiyorsun. Arkandan, odanın içinden aynı kelime: \"Ege.\" Sonra bir daha. Sonra bir daha.",
+          "background": "hospital",
+          "mood": "danger",
+          "onEnter": [{ "type": "notebook", "entryId": "nb_patient" }],
+          "goto": "hub"
+        }
+      }
+    },
+    {
+      "id": "s1x_twin",
+      "title": "İkizin",
+      "startDay": 15,
+      "startNode": "xt_intro",
+      "nodes": {
+        "xt_intro": {
+          "id": "xt_intro",
+          "speaker": "rizza",
+          "text": "Ne işin var burada? Sabah geldin ya. Vardiyanı bitirdin, yevmiyeni aldın. İmzan da burada.",
+          "background": "port_day",
+          "mood": "mystery",
+          "next": "xt_sign"
+        },
+        "xt_sign": {
+          "id": "xt_sign",
+          "text": "Deftere bakıyorsun. Senin adın, senin imzan. Ama sen bu sabah evdeydin. Kapıdan, senin ceketini giymiş biri çıkıyor.",
+          "background": "port_day",
+          "mood": "mystery",
+          "onEnter": [{ "type": "haptic", "style": "warning" }],
+          "choices": [
+            { "id": "follow", "text": "Peşinden git", "next": "xt_follow" },
+            {
+              "id": "ask",
+              "text": "Rıza'ya onu anlat",
+              "effects": [{ "type": "relation", "key": "rizza_trust", "add": 3 }],
+              "next": "xt_ask"
+            },
+            { "id": "ignore", "text": "Görmezden gel", "next": "xt_ignore" }
+          ]
+        },
+        "xt_follow": {
+          "id": "xt_follow",
+          "text": "İskeleye kadar izliyorsun. Vapur kalkarken dönüp sana el sallıyor; yüzünü sis yüzünden göremiyorsun. Bankta bir not: \"Sıradaki işi de ben yaparım.\"",
+          "background": "ferry_fog",
+          "mood": "mystery",
+          "onEnter": [
+            { "type": "flag", "key": "twin_seen", "value": "followed" },
+            { "type": "notebook", "entryId": "nb_twin" }
+          ],
+          "goto": "hub"
+        },
+        "xt_ask": {
+          "id": "xt_ask",
+          "speaker": "rizza",
+          "text": "Kerem de bir keresinde aynısını söylemişti. Kendini görmüş, kapıdan çıkarken. Bir hafta sonra kayboldu.",
+          "background": "port_day",
+          "mood": "mystery",
+          "onEnter": [
+            { "type": "flag", "key": "twin_seen", "value": "asked" },
+            { "type": "notebook", "entryId": "nb_twin" }
+          ],
+          "goto": "hub"
+        },
+        "xt_ignore": {
+          "id": "xt_ignore",
+          "text": "Yevmiyeni başkasının aldığı bir günü sineye çekiyorsun. Akşam cebinde senin olmayan bir makbuz buluyorsun. Tarihi yarın.",
+          "background": "home_night",
+          "mood": "mystery",
+          "onEnter": [
+            { "type": "flag", "key": "twin_seen", "value": "ignored" },
+            { "type": "notebook", "entryId": "nb_twin" }
+          ],
+          "goto": "hub"
+        }
+      }
+    }
+  ]
+}

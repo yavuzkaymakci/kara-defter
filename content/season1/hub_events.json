@@ -113,6 +113,34 @@
       "once": true
     },
     {
+      "id": "info_hospital",
+      "action": "info",
+      "title": "Kayıtsız Hasta",
+      "text": "Nil'in ricası: hastaneye ilaç.",
+      "scene": "s1x_patient",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 10 }],
+      "once": true,
+      "weight": 3
+    },
+    {
+      "id": "info_twin",
+      "action": "info",
+      "title": "İkizin",
+      "text": "Limanda imzan var.",
+      "scene": "s1x_twin",
+      "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 15 }],
+      "once": true,
+      "weight": 3
+    },
+    {
+      "id": "info_twin_again",
+      "action": "info",
+      "title": "Bakkal",
+      "text": "Bakkal şaşkın: \"Dün de geldin ya, ekmeğini aldın. Parasını da verdin. Unuttun mu?\"",
+      "conditions": [{ "type": "flag", "key": "twin_seen", "exists": true }],
+      "once": true
+    },
+    {
       "id": "radio_kerem_port",
       "action": "radio",
       "title": "Radyo",
@@ -149,6 +177,15 @@
       "speaker": "radio",
       "text": "Ses bir tarih okuyor: otuzu. Senin tarihin. Sonra çok uzaktan bir kahkaha. Kerem'in değil.",
       "conditions": [{ "type": "stat", "key": "day", "op": ">=", "value": 19 }],
+      "once": true
+    },
+    {
+      "id": "radio_patient",
+      "action": "radio",
+      "title": "Radyo",
+      "speaker": "radio",
+      "text": "Bir ses, çok yakından: \"Hastaneye bir daha gitme. Onu henüz tanımamalısın.\"",
+      "conditions": [{ "type": "flag", "key": "met_patient", "exists": true }],
       "once": true
     },
     {

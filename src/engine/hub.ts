@@ -4,7 +4,7 @@
 import { evaluateAll } from './conditions';
 import { applyEffects, ENERGY_PER_DAY } from './effects';
 import { findChapter, nextChapterId } from './story';
-import { startChapter } from './storyEngine';
+import { enterNode, startChapter } from './storyEngine';
 import type { Chapter, GameState, HubEvent, HubEventAction, MiniGameResult, NotebookEntry, Story } from './types';
 
 export const NIGHT_SHIFT_MULTIPLIER = 3;
@@ -149,10 +149,13 @@ export function eligibleHubEvents(story: Story, state: GameState, action: HubEve
   );
 }
 
-function runHubEvent(state: GameState, event: HubEvent): GameState {
+function runHubEvent(story: Story, state: GameState, event: HubEvent): GameState {
   let s = applyEffects(event.effects, state);
   if (s === state) s = { ...state };
   if (event.once) s = { ...s, hub: { ...s.hub, seen: [...s.hub.seen, event.id] } };
+  const scene = event.scene ? findChapter(story, event.scene) : undefined;
+  // Yan sahne: Hub'dan çıkıp sahnenin ilk düğümüne girilir; sahne "goto: hub" ile Hub'a döner.
+  if (scene) return enterNode(story, s, scene.startNode);
   return message(s, event.title, event.text, event.speaker);
 }
 
@@ -163,7 +166,7 @@ export function gatherInfo(story: Story, state: GameState, rand: () => number = 
   const fresh = pool.filter((e) => e.once);
   const event = pickWeighted(fresh.length ? fresh : pool, rand);
   if (!event) return message(s, 'Sokaklar', 'Bugün kimse konuşmak istemiyor. Kapılar yüzüne kapanıyor.');
-  return checkRaid(runHubEvent(s, event));
+  return checkRaid(runHubEvent(story, s, event));
 }
 
 /** "Radyoyu dinle": gece, günde bir kez. Koşula bağlı mesaj; yoksa parazit. */
@@ -173,7 +176,7 @@ export function listenRadio(story: Story, state: GameState, rand: () => number =
   const fresh = pool.filter((e) => e.once);
   const event = pickWeighted(fresh.length ? fresh : pool, rand);
   if (!event) return message(s, 'Radyo', 'Sadece parazit. Uzun, boğuk bir hışırtı. Kapatmaya kıyamıyorsun.');
-  return runHubEvent(s, event);
+  return runHubEvent(story, s, event);
 }
 
 /** "Defteri incele" ile açılabilecek ilk giriş. */

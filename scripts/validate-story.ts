@@ -36,7 +36,7 @@ print('UYARI ', report.warnings);
 
 const errorCount = report.errors.length + parseErrors;
 console.log(
-  `\n${files.length} dosya, ${report.chapterCount} bölüm, ${report.nodeCount} düğüm tarandı: ` +
+  `\n${files.length} dosya, ${report.chapterCount} bölüm, ${report.sceneCount} yan sahne, ${report.nodeCount} düğüm tarandı: ` +
     `${errorCount} hata, ${report.warnings.length} uyarı.`,
 );
 process.exit(errorCount > 0 ? 1 : 0);

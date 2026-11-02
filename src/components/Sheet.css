@@ -1,0 +1,43 @@
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.sheet__body {
+  width: 100%;
+  max-height: 85%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) calc(var(--safe-bottom) + var(--space-4));
+  border-radius: 18px 18px 0 0;
+  background: var(--c-surface);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.sheet__grip {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  margin-bottom: var(--space-2);
+  border-radius: 2px;
+  background: var(--c-line);
+}
+
+.sheet__title {
+  margin-bottom: var(--space-2);
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sheet__note {
+  margin: 0 0 var(--space-2);
+  font-size: 0.9rem;
+  color: var(--c-text-dim);
+}
